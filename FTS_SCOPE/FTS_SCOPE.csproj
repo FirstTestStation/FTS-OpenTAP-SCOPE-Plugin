@@ -1,0 +1,67 @@
+﻿<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="Current">
+
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <DebugWith>Editor</DebugWith>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <!-- OpenTAP packaging: only create .TapPackage on Release builds -->
+  <PropertyGroup>
+    <OpenTapPackageDefinitionPath>package.xml</OpenTapPackageDefinitionPath>
+    <CreateOpenTapPackage>false</CreateOpenTapPackage>
+    <InstallCreatedOpenTapPackage>false</InstallCreatedOpenTapPackage>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <CreateOpenTapPackage>true</CreateOpenTapPackage>
+  </PropertyGroup>
+
+  <!-- Source files: copy to bin output directory -->
+  <ItemGroup>
+    <!-- Instrument XML definitions -->
+    <None Include="ScopeModels\*.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+
+    <!-- Validation TapPlan -->
+    <None Include="Validation\*_Validation.TapPlan">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+
+    <!-- Validation TapSettings -->
+    <None Include="Validation\Scope.TapSettings">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Stage files into Packages\FTS_SCOPE\ so package.xml SourcePaths resolve -->
+  <Target Name="StagePackageFiles" AfterTargets="Build">
+    <ItemGroup>
+      <ScopeModelFiles Include="$(OutDir)ScopeModels\*.xml" />
+      <ValidationFiles Include="$(OutDir)Validation\*.TapPlan" />
+      <ValidationFiles Include="$(OutDir)Validation\*.TapSettings" />
+    </ItemGroup>
+
+    <MakeDir Directories="$(OutDir)Packages\FTS_SCOPE\ScopeModels" />
+    <MakeDir Directories="$(OutDir)Packages\FTS_SCOPE\Validation" />
+
+    <Copy SourceFiles="@(ScopeModelFiles)" DestinationFolder="$(OutDir)Packages\FTS_SCOPE\ScopeModels\" />
+    <Copy SourceFiles="@(ValidationFiles)" DestinationFolder="$(OutDir)Packages\FTS_SCOPE\Validation\" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="OpenTAP" Version="9.32.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ScopeModels\Tektronix_TBS1052B.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

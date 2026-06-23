@@ -1,0 +1,905 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tektronix TBS1052B
+  2-Channel Digital Storage Oscilloscope
+  Bandwidth: 50 MHz
+  Sample Rate: 1 GS/s
+  Interface: USB / RS-232 (USBTMC or RS-232 with USB adapter)
+  SCPI Compliance: IEEE 488.2 / USBTMC
+
+  Warning: Some debug options on the OpenTAP Instruments interface may cause
+           communication errors on this instrument.
+           The following options must be disabled:
+               - Send ViClear on Connect
+               - Send *CLS on Connect
+-->
+
+<ScopeModels>
+  <Scope Model="TBS1052B">
+
+    <CommunicationSettings>
+      <SuccessPrompt></SuccessPrompt>
+      <CommandErrorPrompt></CommandErrorPrompt>
+      <ExecutionErrorPrompt></ExecutionErrorPrompt>
+      <UseOpcSync>true</UseOpcSync>
+    </CommunicationSettings>
+
+    <CommonCommands>
+      <!-- IEEE 488.2 -->
+      <RemoteCommand></RemoteCommand>
+      <LocalCommand></LocalCommand>
+      <WaitCommand>*OPC?</WaitCommand>
+      <ValidationTolerance>0.05</ValidationTolerance>
+      <NbDecimalAfterPoint>3</NbDecimalAfterPoint>
+
+      <!-- Channel Display -->
+      <ChannelDisplayCommand>SEL:{Ch} {Value}</ChannelDisplayCommand>
+      <ChannelDisplayQuery>SEL:{Ch}?</ChannelDisplayQuery>
+
+      <!-- Vertical -->
+      <VerticalScaleCommand>{Ch}:SCA {Value}</VerticalScaleCommand>
+      <VerticalScaleQuery>{Ch}:SCA?</VerticalScaleQuery>
+      <VerticalPositionCommand>{Ch}:POS {Value}</VerticalPositionCommand>
+      <VerticalPositionQuery>{Ch}:POS?</VerticalPositionQuery>
+      <CouplingCommand>{Ch}:COUP {Value}</CouplingCommand>
+      <CouplingQuery>{Ch}:COUP?</CouplingQuery>
+      <ChannelInvertCommand>{Ch}:INV {Value}</ChannelInvertCommand>
+      <ChannelInvertQuery>{Ch}:INV?</ChannelInvertQuery>
+      <ChannelBandwidthCommand>{Ch}:BAND {Value}</ChannelBandwidthCommand>
+      <ChannelBandwidthQuery>{Ch}:BAND?</ChannelBandwidthQuery>
+      <ChannelProbeCommand>{Ch}:PRO {Value}</ChannelProbeCommand>
+      <ChannelProbeQuery>{Ch}:PRO?</ChannelProbeQuery>
+
+        
+      <!-- Horizontal -->
+      <TimebaseScaleCommand>HOR:SCA {Value}</TimebaseScaleCommand>
+      <TimebaseScaleQuery>HOR:SCA?</TimebaseScaleQuery>
+      <TimebasePositionCommand>HOR:POS {Value}</TimebasePositionCommand>
+      <TimebasePositionQuery>HOR:POS?</TimebasePositionQuery>
+
+      <!-- Trigger -->
+      <TriggerSourceCommand>TRIG:MAIN:EDGE:SOU {Value}</TriggerSourceCommand>
+      <TriggerSourceQuery>TRIG:MAIN:EDGE:SOU?</TriggerSourceQuery>
+      <TriggerSlopeCommand>TRIG:MAIN:EDGE:SLO {Value}</TriggerSlopeCommand>
+      <TriggerSlopeQuery>TRIG:MAIN:EDGE:SLO?</TriggerSlopeQuery>
+      <TriggerLevelCommand>TRIG:MAIN:LEV {Value}</TriggerLevelCommand>
+      <TriggerLevelQuery>TRIG:MAIN:LEV?</TriggerLevelQuery>
+      <TriggerModeCommand>TRIG:MAIN:MOD {Value}</TriggerModeCommand>
+      <TriggerModeQuery>TRIG:MAIN:MOD?</TriggerModeQuery>
+
+      <!-- Trigger Edge Coupling -->
+      <TriggerCouplingCommand>TRIG:MAIN:EDGE:COUP {Value}</TriggerCouplingCommand>
+      <TriggerCouplingQuery>TRIG:MAIN:EDGE:COUP?</TriggerCouplingQuery>
+
+      <!-- Trigger Holdoff -->
+      <TriggerHoldoffCommand>TRIG:MAIN:HOLDOFF:VAL {Value}</TriggerHoldoffCommand>
+      <TriggerHoldoffQuery>TRIG:MAIN:HOLDOFF:VAL?</TriggerHoldoffQuery>
+
+      <!-- Trigger Type -->
+      <TriggerTypeCommand>TRIG:MAIN:TYPE {Value}</TriggerTypeCommand>
+      <TriggerTypeQuery>TRIG:MAIN:TYPE?</TriggerTypeQuery>
+
+      <!-- Pulse Width Trigger -->
+      <TriggerPulseSourceCommand>TRIG:MAIN:PUL:SOU {Value}</TriggerPulseSourceCommand>
+      <TriggerPulseSourceQuery>TRIG:MAIN:PUL:SOU?</TriggerPulseSourceQuery>
+      <TriggerPulsePolarityCommand>TRIG:MAIN:PUL:WID:POL {Value}</TriggerPulsePolarityCommand>
+      <TriggerPulsePolarityQuery>TRIG:MAIN:PUL:WID:POL?</TriggerPulsePolarityQuery>
+      <TriggerPulseWhenCommand>TRIG:MAIN:PUL:WID:WHEN {Value}</TriggerPulseWhenCommand>
+      <TriggerPulseWhenQuery>TRIG:MAIN:PUL:WID:WHEN?</TriggerPulseWhenQuery>
+      <TriggerPulseWidthCommand>TRIG:MAIN:PUL:WID:WID {Value}</TriggerPulseWidthCommand>
+      <TriggerPulseWidthQuery>TRIG:MAIN:PUL:WID:WID?</TriggerPulseWidthQuery>
+      <TriggerPulseLevelCommand>TRIG:MAIN:LEV {Value}</TriggerPulseLevelCommand>
+      <TriggerPulseLevelQuery>TRIG:MAIN:LEV?</TriggerPulseLevelQuery>
+
+      <!-- Video Trigger -->
+      <TriggerVideoSourceCommand>TRIG:MAIN:VID:SOU {Value}</TriggerVideoSourceCommand>
+      <TriggerVideoSourceQuery>TRIG:MAIN:VID:SOU?</TriggerVideoSourceQuery>
+      <TriggerVideoSyncCommand>TRIG:MAIN:VID:SYNC {Value}</TriggerVideoSyncCommand>
+      <TriggerVideoSyncQuery>TRIG:MAIN:VID:SYNC?</TriggerVideoSyncQuery>
+      <TriggerVideoPolarityCommand>TRIG:MAIN:VID:POL {Value}</TriggerVideoPolarityCommand>
+      <TriggerVideoPolarityQuery>TRIG:MAIN:VID:POL?</TriggerVideoPolarityQuery>
+      <TriggerVideoLineCommand>TRIG:MAIN:VID:LINE {Value}</TriggerVideoLineCommand>
+      <TriggerVideoLineQuery>TRIG:MAIN:VID:LINE?</TriggerVideoLineQuery>
+      <TriggerVideoStandardCommand>TRIG:MAIN:VID:STAND {Value}</TriggerVideoStandardCommand>
+      <TriggerVideoStandardQuery>TRIG:MAIN:VID:STAND?</TriggerVideoStandardQuery>
+      
+
+      <!-- Acquire -->
+      <AcquireStateCommand NoOpc="true">ACQ:STATE {Mode}</AcquireStateCommand>
+      <AcquireStateQuery>ACQ:STATE?</AcquireStateQuery>
+      <AcquireStopAfterCommand NoOpc="true">ACQ:STOPA {Value}</AcquireStopAfterCommand>
+      <AcquireStopAfterQuery>ACQ:STOPA?</AcquireStopAfterQuery>
+      <AcquireModeCommand>ACQ:MODe {Mode}</AcquireModeCommand>
+      <AcquireModeQueryCommand>ACQuire:MODe?</AcquireModeQueryCommand>
+      <AcquireNumAvgCommand>ACQuire:NUMAVg {Count}</AcquireNumAvgCommand>
+      <AcquireNumAvgQuery>ACQuire:NUMAVg?</AcquireNumAvgQuery>
+      
+      
+      
+      <!-- Measurement -->
+      <MeasureSourceCommand>MEASU:IMM:SOU {Ch}</MeasureSourceCommand>
+      <MeasureTypeCommand>MEASU:IMM:TYP {Value}</MeasureTypeCommand>
+      <MeasureValueQuery>MEASU:IMM:VAL?</MeasureValueQuery>
+      <MeasureUnitsQuery>MEASU:IMM:UNI?</MeasureUnitsQuery>
+
+      <!-- Waveform Transfer — Common -->
+      <WaveformSourceCommand>DAT:SOU {Ch}</WaveformSourceCommand>
+      <WaveformSourceQuery>DAT:SOU?</WaveformSourceQuery>
+      <WaveformStartCommand>DAT:STAR 1</WaveformStartCommand>
+      <WaveformStopCommand>DAT:STOP 2500</WaveformStopCommand>
+      <WaveformStartUploadCommand>DAT:STAR 1</WaveformStartUploadCommand>
+      <WaveformStopUploadCommand>DAT:STOP {Count}</WaveformStopUploadCommand>
+      <WaveformPreambleQuery>WFMPRE?</WaveformPreambleQuery>
+      <WaveformDataQuery>CURVE?</WaveformDataQuery>
+      <WaveformUploadAsciiCommand>CURV {Data}</WaveformUploadAsciiCommand>
+      <WaveformUploadBinaryCommand>CURV</WaveformUploadBinaryCommand>
+
+      <!-- Waveform Transfer — ASCII mode -->
+      <WaveformAsciiEncodingCommand>DAT:ENC ASCII</WaveformAsciiEncodingCommand>
+      <WaveformAsciiWidthCommand>DAT:WID 1</WaveformAsciiWidthCommand>
+
+      <!-- Waveform Transfer — Binary mode (signed 16-bit, MSB first) -->
+      <!-- RIBinary = signed integer binary, big-endian (MSB first)   -->
+      <!-- RPBinary = unsigned integer binary, big-endian              -->
+      <WaveformBinaryEncodingCommand>DAT:ENC RIBINARY</WaveformBinaryEncodingCommand>
+      <WaveformBinaryWidthCommand>DAT:WID 2</WaveformBinaryWidthCommand>>
+
+
+      <!-- Reference Waveform — Save to scope internal memory -->
+      <WaveformDestCommand>DAT:DEST {Ref}</WaveformDestCommand>
+      
+      <!-- To save current channel to REF: set DAT:SOU {Ch}, then SAV:WAV {Ch},REFA -->
+      <RefSaveCommand>SAV:WAVE {Ch},{Ref}</RefSaveCommand>
+      <RefDisplayCommand>SEL:{Ref} {Value}</RefDisplayCommand>
+      <ChannelDisplayOnValue>1</ChannelDisplayOnValue>
+      <ChannelDisplayOffValue>0</ChannelDisplayOffValue>
+      <RefDisplayQuery>SEL:{Ref}?</RefDisplayQuery>
+      <RefSourceCommand>DAT:SOU {Ref}</RefSourceCommand>
+
+      <!-- Math (Arithmetic) -->
+      <MathDisplayCommand>SEL:MATH {Value}</MathDisplayCommand>
+      <MathDisplayQuery>SEL:MATH?</MathDisplayQuery>
+      <MathDefineCommand>MATH:DEFINE {Value}</MathDefineCommand>
+      <MathDefineQuery>MATH:DEFINE?</MathDefineQuery>
+      <MathVerticalScaleCommand>MATH:VER:SCA {Value}</MathVerticalScaleCommand>
+      <MathVerticalScaleQuery>MATH:VER:SCA?</MathVerticalScaleQuery>
+      <MathVerticalPositionCommand>MATH:VER:POS {Value}</MathVerticalPositionCommand>
+      <MathVerticalPositionQuery>MATH:VER:POS?</MathVerticalPositionQuery>
+
+      <!-- FFT (TBS1000B/EDU only — separate from Math) -->
+      <FftDisplayCommand>SEL:FFT {Value}</FftDisplayCommand>
+      <FftDisplayQuery>SEL:FFT?</FftDisplayQuery>
+      <FftSourceCommand>FFT:SOU {Value}</FftSourceCommand>
+      <FftSourceQuery>FFT:SOU?</FftSourceQuery>
+      <FftWindowCommand>FFT:WIN {Value}</FftWindowCommand>
+      <FftWindowQuery>FFT:WIN?</FftWindowQuery>
+      <FftVerticalUnitCommand></FftVerticalUnitCommand>
+      <FftVerticalUnitQuery></FftVerticalUnitQuery>
+      <FftSourceWaveformCommand>FFT:SRCWFM {Value}</FftSourceWaveformCommand>
+      <FftSourceWaveformQuery>FFT:SRCWFM?</FftSourceWaveformQuery>
+      
+      <!-- FFT Vertical Scale — not supported on all models -->
+      <FftVerticalScaleCommand>FFT:VER:SCA {Value}</FftVerticalScaleCommand>
+      <FftVerticalScaleQuery>FFT:VER:SCA?</FftVerticalScaleQuery>
+      <FftVerticalPositionCommand>FFT:VER:POS {Value}</FftVerticalPositionCommand>
+      <FftVerticalPositionQuery>FFT:VER:POS?</FftVerticalPositionQuery>
+      
+      <FftHorizontalScaleCommand>FFT:HOR:SCA {Value}</FftHorizontalScaleCommand>
+      <FftHorizontalScaleQuery>FFT:HOR:SCA?</FftHorizontalScaleQuery>
+      <FftHorizontalPositionCommand>FFT:HOR:POS {Value}</FftHorizontalPositionCommand>
+      <FftHorizontalPositionQuery>FFT:HOR:POS?</FftHorizontalPositionQuery>
+
+
+      <!-- Zoom (TBS1000B only) -->
+      <ZoomStateCommand>ZOOM:STATE {Value}</ZoomStateCommand>
+      <ZoomStateQuery>ZOOM:STATE?</ZoomStateQuery>
+      <ZoomModeCommand>ZOOM:MODE {Value}</ZoomModeCommand>
+      <ZoomModeQuery>ZOOM:MODE?</ZoomModeQuery>
+      <ZoomFactorCommand>ZOOM:FACTOR {Value}</ZoomFactorCommand>
+      <ZoomFactorQuery>ZOOM:FACTOR?</ZoomFactorQuery>
+      <ZoomHorizontalScaleQuery>ZOOM:HORIZONTAL:SCALE?</ZoomHorizontalScaleQuery>
+      <ZoomHorizontalPositionCommand>ZOOM:HORIZONTAL:POSITION {Value}</ZoomHorizontalPositionCommand>
+      <ZoomHorizontalPositionQuery>ZOOM:HORIZONTAL:POSITION?</ZoomHorizontalPositionQuery>
+
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <!-- Cursors                                                         -->
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+
+      <!-- Cursor function (WAVEFORM = time-domain, SCREEN = screen, VBArs = vertical, HBArs = horizontal) -->
+      <CursorFunctionCommand>CURS:FUNC {Value}</CursorFunctionCommand>
+      <CursorFunctionQuery>CURS:FUNC?</CursorFunctionQuery>
+
+      <CursorSourceCommand>CURS:SEL:SOU {Value}</CursorSourceCommand>
+      <CursorSourceQuery>CURS:SEL:SOU?</CursorSourceQuery>
+
+     
+      <!-- Vertical bar (time-domain) cursor positions -->
+      <CursorVBar1PositionCommand>CURS:VBA:POSITION1 {Value}</CursorVBar1PositionCommand>
+      <CursorVBar1PositionQuery>CURS:VBA:POSITION1?</CursorVBar1PositionQuery>
+      <CursorVBar2PositionCommand>CURS:VBA:POSITION2 {Value}</CursorVBar2PositionCommand>
+      <CursorVBar2PositionQuery>CURS:VBA:POSITION2?</CursorVBar2PositionQuery>
+
+      <!-- Vertical bar delta queries (scope computes these) -->
+      <CursorVBarDeltaTimeQuery>CURS:VBA:DELTA?</CursorVBarDeltaTimeQuery>
+      <CursorVBarDeltaFreqQuery>CURS:VBA:HDELTA?</CursorVBarDeltaFreqQuery>
+
+      <!-- Horizontal bar (amplitude) cursor positions -->
+      <CursorHBar1PositionCommand>CURS:HBA:POSITION1 {Value}</CursorHBar1PositionCommand>
+      <CursorHBar1PositionQuery>CURS:HBA:POSITION1?</CursorHBar1PositionQuery>
+      <CursorHBar2PositionCommand>CURS:HBA:POSITION2 {Value}</CursorHBar2PositionCommand>
+      <CursorHBar2PositionQuery>CURS:HBA:POSITION2?</CursorHBar2PositionQuery>
+
+      <!-- Horizontal bar delta (ΔV) -->
+      <CursorHBarDeltaQuery>CURS:HBA:DELTA?</CursorHBarDeltaQuery>
+
+      <!-- FFT cursor (frequency readout at cursor 1) -->
+      <CursorFftPosition1Command>CURS:VBA:POSITION1 {Value}</CursorFftPosition1Command>
+      <CursorFftPosition1Query>CURS:VBA:POSITION1?</CursorFftPosition1Query>
+      <CursorFftPosition2Command>CURS:VBA:POSITION2 {Value}</CursorFftPosition2Command>
+      <CursorFftPosition2Query>CURS:VBA:POSITION2?</CursorFftPosition2Query>
+      <CursorFftAmplitude1Query>CURS:HBA:POSITION1?</CursorFftAmplitude1Query>
+      <CursorFftAmplitude2Query>CURS:HBA:POSITION2?</CursorFftAmplitude2Query>
+      <CursorFftDeltaFreqQuery>CURS:VBA:HDELTA?</CursorFftDeltaFreqQuery>
+      <CursorFftDeltaAmpQuery>CURS:HBA:DELTA?</CursorFftDeltaAmpQuery>
+      
+      <CursorHBarUnitsQuery>CURSor:HBArs:UNIts?</CursorHBarUnitsQuery>
+     <CursorVBarUnitsCommand>CURSor:VBArs:UNIts {Value}</CursorVBarUnitsCommand>
+     <CursorVBarUnitsQuery>CURSor:VBArs:UNIts?</CursorVBarUnitsQuery>
+      
+      <CursorQuery>CURSor?</CursorQuery>
+      <CursorHBarsQuery>CURSor:HBArs?</CursorHBarsQuery>
+      <CursorVBarsQuery>CURSor:VBArs?</CursorVBarsQuery>
+      
+  
+      <!-- Limit Test (TBS1000B only) -->
+      <LimitTestEnableCommand>LIMIT:STATE 1</LimitTestEnableCommand>
+      <LimitTestDisableCommand>LIMIT:STATE 0</LimitTestDisableCommand>
+      <LimitTestStateQuery>LIMIT:STATE?</LimitTestStateQuery>
+      <LimitTestSourceCommand>LIMIT:SOURCE {Ch}</LimitTestSourceCommand>
+      <LimitTestVerticalCommand>LIM:TEMPL:TOL:VERT {Value}</LimitTestVerticalCommand>
+      <LimitTestHorizontalCommand>LIM:TEMPL:TOL:HOR {Value}</LimitTestHorizontalCommand>
+      <LimitTestSaveSourceCommand>LIMIT:TEMPLATE:SAVESOURCE</LimitTestSaveSourceCommand>
+      <LimitTestTemplateSourceCommand>LIMIT:TEMPLATE:SOURCE {Ch}</LimitTestTemplateSourceCommand>
+      <LimitTestPassQuery>LIMIT:RESULT:PASS?</LimitTestPassQuery>
+      <LimitTestFailQuery>LIMIT:RESULT:FAIL?</LimitTestFailQuery>
+      <LimitTestTotalQuery>LIMIT:RESULT:TOTAL?</LimitTestTotalQuery>
+      <LimitTestSaveFirstSourceCommand>LIMIT:TEMPLATE:SAVEFIRSTSource</LimitTestSaveFirstSourceCommand>
+      <LimitTestDualSourceCommand>LIMit:TEMPlate:DUALSOUrce {Ch}</LimitTestDualSourceCommand>
+      <LimitTestSaveSecSourceCommand>LIMit:TEMPLate:SAVESECSource</LimitTestSaveSecSourceCommand>
+      <LimitTestTemplateApplyCommand>LIMIT:TEMPLATE APPLY</LimitTestTemplateApplyCommand>
+      <LimitTestVerticalQuery>LIM:TEMPL:TOL:VERT?</LimitTestVerticalQuery>
+      <LimitTestHorizontalQuery>LIM:TEMPL:TOL:HOR?</LimitTestHorizontalQuery>
+
+      <!--  TBS1000B does not support separate compare and template destination commands; these are combined into the template source command -->
+      <!--
+      <LimitTestCompareCommand>LIMIT:COMPARE {Ref}</LimitTestCompareCommand>
+      <LimitTestCompareQuery>LIMIT:COMPARE?</LimitTestCompareQuery>
+
+      <LimitTestTemplateDestinationCommand>LIMIT:TEMPLATE:DESTINATION {Ref}</LimitTestTemplateDestinationCommand>
+      <LimitTestTemplateDestinationQuery>LIMIT:TEMPLATE:DESTINATION?</LimitTestTemplateDestinationQuery>
+      -->
+
+      <DisplayTypeCommand>DISPLAY:STYLE {Value}</DisplayTypeCommand>
+      <DisplayTypeQuery>DISPLAY:STYLE?</DisplayTypeQuery>
+      <DisplayPersistCommand>DISPLAY:PERSIST {Value}</DisplayPersistCommand>
+      <DisplayPersistQuery>DISPLAY:PERSIST?</DisplayPersistQuery>
+      <DisplayFormatCommand>DISPLAY:FORMAT {Value}</DisplayFormatCommand>
+      <DisplayFormatQuery>DISPLAY:FORMAT?</DisplayFormatQuery>
+
+
+      <!--  Returns all counter frequency parameters in a single response  -->
+      <CounterFreqQuery>COUNTERFreq?</CounterFreqQuery>
+      <CounterStateCommand>COUNTERFreq:{ScpiValue}State {Value}</CounterStateCommand>
+      <CounterStateQuery>COUNTERFreq:{ScpiValue}State?</CounterStateQuery>
+      <CounterLevelCommand>COUNTERFreq:{ScpiValue}Level {Value}</CounterLevelCommand>
+      <CounterLevelQuery>COUNTERFreq:{ScpiValue}Level?</CounterLevelQuery>
+      <CounterValueQuery>COUNTERFreq:{ScpiValue}Value?</CounterValueQuery>
+
+      <!--  ── Internal nonvolatile memory (slots 1–10) ──────────────────────
+       *SAV <NR1>  — saves current setup to slot {Value}
+       *RCL <NR1>  — restores setup from slot {Value}
+       The TBS1052B provides 10 front-panel setup storage locations.
+       ──────────────────────────────────────────────────────────────────   -->
+      <SetupSaveInternalCommand>*SAV {Value}</SetupSaveInternalCommand>
+      <SetupRecallInternalCommand>*RCL {Value}</SetupRecallInternalCommand>
+      <!--  ── USB flash drive (TBS1000B/EDU only) ───────────────────────────
+       SAVe:SETUp <path>   — saves current setup to a .SET file on USB
+       RECAll:SETUp <path> — restores setup from a .SET file on USB
+       {Value} is substituted with the quoted file path at runtime,
+       e.g.  SAVe:SETUp "E:/SETUPS/MYSETUP.SET"
+       ──────────────────────────────────────────────────────────────────   -->
+      <SetupSaveUsbCommand>SAVe:SETUp {Value}</SetupSaveUsbCommand>
+      <SetupRecallUsbCommand>RECAll:SETUp {Value}</SetupRecallUsbCommand>
+
+      <!--  ── State tokens ───────────────────────────────────────────────────
+       {ScpiValue} is replaced by the source SCPI token at runtime.
+       Defined once here — not repeated per source.
+       ──────────────────────────────────────────────────────────────────   -->
+      <SelectCommandTemplate>SEL:{ScpiValue} {Value}</SelectCommandTemplate>
+      <SelectQueryTemplate>SEL:{ScpiValue}?</SelectQueryTemplate>
+
+      <TrendPlotQuery>TRENDPLOT?</TrendPlotQuery>
+      <!--  ── State ──────────────────────────────────────────────────────────
+       RUN / STOP running state of the trend plot engine.
+       ──────────────────────────────────────────────────────────────────   -->
+      <TrendPlotStateCommand>TRENDPLOT:STATE {Value}</TrendPlotStateCommand>
+      <TrendPlotStateQuery>TRENDPLOT:STATE?</TrendPlotStateQuery>
+      <!--  ── Elapsed time (read-only) ───────────────────────────────────────   -->
+      <TrendPlotTimeQuery>TRENDPLOT:TIME?</TrendPlotTimeQuery>
+      <!--  ── Per-channel templates ──────────────────────────────────────────
+       {ScpiValue} → TP1 or TP2   {Value} → command argument
+       ──────────────────────────────────────────────────────────────────   -->
+      <TrendPlotSourceCommand>TRENDPLOT:{ScpiValue}:SOURCE {Value}</TrendPlotSourceCommand>
+      <TrendPlotSourceQuery>TRENDPLOT:{ScpiValue}:SOURCE?</TrendPlotSourceQuery>
+      <TrendPlotTypeCommand>TRENDPLOT:{ScpiValue}:TYPe {Value}</TrendPlotTypeCommand>
+      <TrendPlotTypeQuery>TRENDPLOT:{ScpiValue}:TYPe?</TrendPlotTypeQuery>
+      <!--  ── Per-channel stat queries (read-only) ───────────────────────────   -->
+      <TrendPlotAvgQuery>TRENDPLOT:{ScpiValue}:AVG?</TrendPlotAvgQuery>
+      <TrendPlotMaxQuery>TRENDPLOT:{ScpiValue}:MAX?</TrendPlotMaxQuery>
+      <TrendPlotMinQuery>TRENDPLOT:{ScpiValue}:MIN?</TrendPlotMinQuery>
+      <TrendPlotScaleQuery>TRENDPLOT:{ScpiValue}:SCALE?</TrendPlotScaleQuery>
+      <TrendPlotScaleMaxQuery>TRENDPLOT:{ScpiValue}:SCALEMAX?</TrendPlotScaleMaxQuery>
+      <TrendPlotScaleMinQuery>TRENDPLOT:{ScpiValue}:SCALEMIN?</TrendPlotScaleMinQuery>
+      <TrendPlotUnitsQuery>TRENDPLOT:{ScpiValue}:UNITS?</TrendPlotUnitsQuery>
+     
+      
+
+    </CommonCommands>
+
+    <SelectSources>
+      <Source Name="FFT" ScpiValue="FFT"/>
+      <Source Name="Ch1" ScpiValue="CH1"/>
+      <Source Name="Ch2" ScpiValue="CH2"/>
+      <Source Name="Math" ScpiValue="MATH"/>
+      <Source Name="RefA" ScpiValue="REFA"/>
+      <Source Name="RefB" ScpiValue="REFB"/>
+    </SelectSources>
+    
+
+    <!-- Channels -->
+    <Channels>
+      <Channel Name="CH1" ScpiValue="CH1"  Description="Channel name for vertical setup"/>
+      <Channel Name="CH2" ScpiValue="CH2" Description="Channel name for vertical setup"/>
+    </Channels>
+
+    <ChannelInvertStates>
+      <Definition Name="On"  ScpiValue="ON"  QueryValue="ON" Description="Invert waveform vertically" />
+      <Definition Name="Off" ScpiValue="OFF" QueryValue="OFF" Description="Normal waveform display"     />
+    </ChannelInvertStates>
+
+    <ChannelBandwidthStates>
+      <Definition Name="On"  ScpiValue="ON"  QueryValue="ON" Description="ON sets the channel bandwidth to 20 MHz." />
+      <Definition Name="Off" ScpiValue="OFF" QueryValue="OFF" Description="OFF sets the channel bandwidth to the full bandwidth of the oscilloscope."     />
+    </ChannelBandwidthStates>
+    
+    <ChannelStates>
+  <Definition Name="On"  ScpiValue="ON"  QueryValue="1" Description="Channel display on"  />
+  <Definition Name="Off" ScpiValue="OFF" QueryValue="0" Description="Channel display off" />
+</ChannelStates>
+
+    <MathDisplayStates>
+      <Definition Name="On"  ScpiValue="ON"  QueryValue="1"  Description="Enable math waveform display" />
+      <Definition Name="Off" ScpiValue="OFF" QueryValue="0" Description="Disable math waveform display" />
+    </MathDisplayStates>
+
+    <FftDisplayStates>
+      <Definition Name="On"  ScpiValue="ON"  QueryValue="1"  Description="Enable FFT waveform display" />
+      <Definition Name="Off" ScpiValue="OFF" QueryValue="0" Description="Disable FFT waveform display" />
+    </FftDisplayStates>
+
+    <RefDisplayStates>
+      <Definition Name="On"  ScpiValue="ON"  QueryValue="1"  Description="Enable Reference waveform display" />
+      <Definition Name="Off" ScpiValue="OFF" QueryValue="0" Description="Disable Reference waveform display" />
+    </RefDisplayStates>
+
+
+    <CounterStates>
+      <Definition Name="On"  ScpiValue="ON"  QueryValue="1"  Description="Enable Counter display" />
+      <Definition Name="Off" ScpiValue="OFF" QueryValue="0" Description="Disable Counter display" />
+    </CounterStates>
+    
+    
+    <CounterChannels>
+<Channel Name="Ch1" ScpiValue="CH1"/>
+<Channel Name="Ch2" ScpiValue="CH2"/>
+</CounterChannels>
+
+    <LimitChannels>
+      <Channel Name="Ch1" ScpiValue="CH1"/>
+      <Channel Name="Ch2" ScpiValue="CH2"/>
+      <Channel Name="Math" ScpiValue="MATH"/>
+    </LimitChannels>
+    
+
+    <AcquireStates>
+      <State Name="On"   ScpiValue="ON"/>
+      <State Name="Off"   ScpiValue="OFF"/>
+      <State Name="Run"   ScpiValue="RUN"/>
+      <State Name="Stop"  ScpiValue="STOP"/>
+    </AcquireStates>
+
+    <AcquireStopAfterModes>
+      <Mode Name="RunStop" ScpiValue="RUNSTOP"/>
+      <Mode Name="Sequence" ScpiValue="SEQUENCE"/>
+    </AcquireStopAfterModes>
+    
+    
+
+    <!-- Reference Memory Slots -->
+    <RefMemories>
+      <Ref Name="REFA" ScpiValue="REFA" Description="Reference memory slot A" />
+      <Ref Name="REFB" ScpiValue="REFB" Description="Reference memory slot B" />
+    </RefMemories>
+
+    <!-- Acquire Modes -->
+    <AcquireModes>
+      <Mode Name="Sample"  ScpiValue="SAMPLE"  Description="Sample" />
+      <Mode Name="Peak Detect"  ScpiValue="PEAKDETECT"  Description="Peak Detect" />
+      <Mode Name="Average" ScpiValue="AVERAGE" Description="Average" />
+    </AcquireModes>
+
+    <!-- Coupling Modes -->
+    <CouplingModes>
+      <Mode Name="DC"  ScpiValue="DC"  Description="DC coupling — passes all frequencies including DC" />
+      <Mode Name="AC"  ScpiValue="AC"  Description="AC coupling — blocks DC component" />
+      <Mode Name="GND" ScpiValue="GND" Description="Ground — disconnects input, shows 0V reference" />
+    </CouplingModes>
+
+    <!-- Math (Arithmetic) Definitions -->
+    <MathDefinitions>
+      <Definition Name="CH1 + CH2" ScpiValue="CH1 + CH2" Description="Sum of Channel 1 and Channel 2" />
+      <Definition Name="CH1 - CH2" ScpiValue="CH1 - CH2" Description="Channel 1 minus Channel 2" />
+      <Definition Name="CH2 - CH1" ScpiValue="CH2 - CH1" Description="Channel 2 minus Channel 1" />
+      <Definition Name="CH1 x CH2" ScpiValue="CH1 * CH2" Description="Channel 1 multiply Channel 2" />
+    </MathDefinitions>
+
+    <TrendPlotSources>
+      <Source Name="Ch1" ScpiValue="CH1"/>
+      <Source Name="Ch2" ScpiValue="CH2"/>
+      <Source Name="Math" ScpiValue="MATH"/>
+      <Source Name="Ch1+Ch2" ScpiValue="CH1CH2"/>
+      <Source Name="Ch2+Ch1" ScpiValue="CH2CH1"/>
+      <Source Name="Ch1+Math" ScpiValue="CH1MATH"/>
+      <Source Name="Math+Ch1" ScpiValue="MATHCH1"/>
+      <Source Name="Ch2+Math" ScpiValue="CH2MATH"/>
+      <Source Name="Math+Ch2" ScpiValue="MATHCH2"/>
+    </TrendPlotSources>
+    
+
+    <!-- Trigger Sources -->
+    <TriggerSources>
+      <Source Name="CH1" ScpiValue="CH1" Description="Trigger on Channel 1" />
+      <Source Name="CH2" ScpiValue="CH2" Description="Trigger on Channel 2" />
+      <Source Name="EXT" ScpiValue="EXT" Description="External trigger input" />
+      <Source Name="EXT/5" ScpiValue="EXT5" Description="External trigger input divided by 5" />
+      <Source Name="AC LINE" ScpiValue="LINE" Description="Trigger on AC line frequency" />
+    </TriggerSources>
+
+    <!-- Trigger Slopes -->
+    <TriggerSlopes>
+      <Slope Name="Rise" ScpiValue="RISE" Description="Trigger on rising edge" />
+      <Slope Name="Fall" ScpiValue="FALL" Description="Trigger on falling edge" />
+    </TriggerSlopes>
+
+    <!-- Trigger Modes -->
+    <TriggerModes>
+      <Mode Name="Auto"   ScpiValue="AUTO"   Description="Triggers automatically even without a valid trigger event" />
+      <Mode Name="Normal" ScpiValue="NORM"   Description="Triggers only on valid trigger events" />
+      <Mode Name="Single" ScpiValue="SINGLE" Description="Captures a single trigger event then stops" />
+    </TriggerModes>
+
+    <!-- Trigger Edge Couplings -->
+    <TriggerCouplings>
+      <Coupling Name="DC"       ScpiValue="DC"      Description="DC coupling — all frequencies pass" />
+      <Coupling Name="AC"       ScpiValue="AC"      Description="AC coupling — blocks DC component" />
+      <Coupling Name="HF Rej"   ScpiValue="HFREJ"   Description="High-frequency rejection filter" />
+      <Coupling Name="LF Rej"   ScpiValue="LFREJ"   Description="Low-frequency rejection filter" />
+      <Coupling Name="Noise Rej" ScpiValue="NOISEREJ" Description="Noise rejection — reduces sensitivity" />
+    </TriggerCouplings>
+
+    <!-- Trigger Types -->
+    <TriggerTypes>
+      <Type Name="Edge"  ScpiValue="EDGE"  Description="Trigger on a signal edge crossing the threshold" />
+      <Type Name="Video" ScpiValue="VIDEO" Description="Trigger on NTSC, PAL, or SECAM video sync pulses" />
+      <Type Name="Pulse" ScpiValue="PULSE" Description="Trigger on a pulse width condition" />
+    </TriggerTypes>
+
+    <!-- Pulse Trigger Polarity -->
+    <PulseTriggerPolarities>
+      <Polarity Name="Positive" ScpiValue="POSITIVE" Description="Trigger on positive (high) pulse" />
+      <Polarity Name="Negative" ScpiValue="NEGATIVE" Description="Trigger on negative (low) pulse" />
+    </PulseTriggerPolarities>
+
+    <!-- Pulse Trigger When Conditions -->
+    <PulseTriggerWhens>
+      <When Name="Equal"    ScpiValue="EQUAL"  Description="Trigger when pulse width equals threshold (±5%)" />
+      <When Name="Not Equal" ScpiValue="NOTE"  Description="triggers when a pulse trailing edge occurs before the specified width," />
+      <When Name="Inside"    ScpiValue="IN"     Description="triggers on the trailing edge of any pulses that are narrower than the specified width." />
+      <When Name="Outside"   ScpiValue="OUT"     Description="(greater than; also called time-out trigger) triggers when a pulse continues longer that the specified width." />
+    </PulseTriggerWhens>
+
+    <!-- Video Trigger Sync -->
+    <VideoTriggerSyncs>
+      <Sync Name="All Lines"  ScpiValue="LINE"  Description="Trigger on all lines" />
+      <Sync Name="All Fields" ScpiValue="FIELD" Description="Trigger on all fields" />
+      <Sync Name="Odd Field"  ScpiValue="ODD"  Description="Trigger on odd fields only" />
+      <Sync Name="Even Field" ScpiValue="EVEN" Description="Trigger on even fields only" />
+      <Sync Name="Line Num"   ScpiValue="LINEN"   Description="Trigger on a specific line number" />
+    </VideoTriggerSyncs>
+
+    <!-- Video Trigger Polarity -->
+    <VideoTriggerPolarities>
+      <Polarity Name="Normal"   ScpiValue="NORMAL"   Description="Positive sync — standard video" />
+      <Polarity Name="Inverted" ScpiValue="INVERT" Description="Negative sync — inverted video" />
+    </VideoTriggerPolarities>
+
+    <!-- Video Standards -->
+    <VideoStandards>
+      <Standard Name="NTSC"  ScpiValue="NTSC"  Description="525-line, 60 Hz (North America, Japan)" />
+      <Standard Name="PAL"   ScpiValue="PAL"   Description="625-line, 50 Hz (Europe, Asia)" />
+    </VideoStandards>
+    
+    
+    <!-- FFT Window Functions -->
+    <FftWindows>
+      <Window Name="Rectangular" ScpiValue="RECTANGULAR" Description="No windowing — best frequency resolution, high spectral leakage" />
+      <Window Name="Hanning"     ScpiValue="HANNING"     Description="Good for continuous signals — smooth roll-off" />
+      <Window Name="Flattop" ScpiValue="FLATTOP" Description="Best magnitude accuracy," />
+    </FftWindows>
+
+    <!-- FFT Vertical Units -->
+    <FftVerticalUnits>
+      <Unit Name="dBV RMS"  ScpiValue="DBVRMS"  Description="Decibels relative to 1 V RMS" />
+      <Unit Name="Linear RMS" ScpiValue="LINEARRMS" Description="Linear RMS volts" />
+    </FftVerticalUnits>
+
+    <ZoomState>
+      <Mode Name="On"  ScpiValue="ON"  Description="Enable zoom window (time-domain only)" />
+      <Mode Name="Off" ScpiValue="OFF" Description="Disable zoom window" />
+    </ZoomState>
+    
+    <ZoomFactor>
+      <Unit Name="X1"  ScpiValue="X1"  Description="X1 Zoom" />
+      <Unit Name="X2"  ScpiValue="X2"  Description="X2 Zoom" />
+      <Unit Name="X5"  ScpiValue="X5"  Description="X5 Zoom" />
+      <Unit Name="X10"  ScpiValue="X10"  Description="X10 Zoom" />
+    </ZoomFactor>
+
+    <ProbeAttenuation>
+      <Unit Name="X1"  ScpiValue="1"  Description="X1 attenuation factor" />
+      <Unit Name="X10"  ScpiValue="10"  Description="X10 attenuation factor" />
+      <Unit Name="X20"  ScpiValue="20"  Description="X20 attenuation factor" />
+      <Unit Name="X50"  ScpiValue="50"  Description="X50 attenuation factor" />
+      <Unit Name="X100"  ScpiValue="100"  Description="X100 attenuation factor" />
+      <Unit Name="X500"  ScpiValue="500"  Description="X500 attenuation factor" />
+      <Unit Name="X1000"  ScpiValue="1000"  Description="X1000 attenuation factor" />
+      
+    </ProbeAttenuation>
+
+    <AverageNumber>
+      <Unit Name="4"  ScpiValue="4"  Description="4 Samples" />
+      <Unit Name="16"  ScpiValue="16"  Description="16 Samples" />
+      <Unit Name="64"  ScpiValue="64"  Description="64 Samples" />
+      <Unit Name="128"  ScpiValue="128"  Description="128 Samples" />
+    </AverageNumber>
+    
+
+    <FftSourceWfm>
+      <Mode Name="On"  ScpiValue="ON"  Description="Enable Source waveform display" />
+      <Mode Name="Off" ScpiValue="OFF" Description="Disable Source waveform display" />
+    </FftSourceWfm>
+    
+
+    <FftZoomFactors>
+      <Factor Name="X1"  ScpiValue="1"  Description="No zoom — full spectrum view" />
+      <Factor Name="X2"  ScpiValue="2"  Description="2× horizontal magnification" />
+      <Factor Name="X5"  ScpiValue="5"  Description="5× horizontal magnification" />
+      <Factor Name="X10" ScpiValue="10" Description="10× horizontal magnification" />
+    </FftZoomFactors>
+   
+    <ZoomMode>
+      <Mode Name="Scale"  ScpiValue="SCALE"  Description="Zoom on Vertical Scale" />
+      <Mode Name="Position"  ScpiValue="POSITION"  Description="Zoom on Horizontal Position" />
+    </ZoomMode>
+
+    <CursorSources>
+      <Source Name="Ch1"  ScpiValue="CH1"  Description="Channel 1"/>
+      <Source Name="Ch2"  ScpiValue="CH2"  Description="Channel 2"/>
+      <Source Name="Math" ScpiValue="MATH" Description="Math waveform"/>
+      <Source Name="FFT"  ScpiValue="FFT"  Description="FFT waveform"/>
+      <Source Name="RefA" ScpiValue="REFA" Description="Reference waveform A"/>
+      <Source Name="RefB" ScpiValue="REFB" Description="Reference waveform B"/>
+    </CursorSources>
+    
+    <CursorFunctions>
+      <Function Name="Off"      ScpiValue="OFF"      Description="Cursors disabled" />
+      <Function Name="VBars"    ScpiValue="VBARS"    Description="Vertical bar cursors — measure ΔT and 1/ΔT" />
+      <Function Name="HBars"    ScpiValue="HBARS"    Description="Horizontal bar cursors — measure ΔV" />
+    </CursorFunctions>
+    
+    <VBarUnits>
+  <Unit Name="Seconds" ScpiValue="SECOnds" QueryValue="SECONDS"   Description="Time-domain — cursor positions and ΔT in seconds, 1/ΔT in Hz" />
+  <Unit Name="Hertz"   ScpiValue="HERtz"   QueryValue="HERTZ"     Description="FFT / frequency mode — cursor positions and Δfreq in Hz, 1/Δfreq in seconds" />
+</VBarUnits>
+    
+    <!-- Display Type Definitions -->
+    <DisplayTypes>
+      <Definition Name="Vectors"  ScpiValue="VECTORS" Description="Connected dot waveform display" />
+      <Definition Name="Dots"     ScpiValue="DOTS"    Description="Individual sample dots only"    />
+    </DisplayTypes>
+
+    <!-- Display Persist Definitions -->
+    <DisplayPersists>
+      <Definition Name="Off"      ScpiValue="OFF" QueryValue="0"  Description="No persistence"       />
+      <Definition Name="1 sec"    ScpiValue="1"   QueryValue="1"  Description="1 second persistence" />
+      <Definition Name="2 sec"    ScpiValue="2"   QueryValue="2"  Description="2 second persistence" />
+      <Definition Name="5 sec"    ScpiValue="5"   QueryValue="5"  Description="5 second persistence" />
+      <Definition Name="Infinite" ScpiValue="INF" QueryValue="99" Description="Infinite persistence" />
+    </DisplayPersists>
+    
+
+    <!-- Display Format Definitions -->
+    <DisplayFormats>
+      <Definition Name="YT" ScpiValue="YT" Description="Voltage vs Time (normal mode)" />
+      <Definition Name="XY" ScpiValue="XY" Description="Channel 1 vs Channel 2"        />
+    </DisplayFormats>
+
+    <TrendPlotStates>
+      <Definition Name="Run" ScpiValue="RUN" QueryValue="RUN" Description="Start trend plot"/>
+      <Definition Name="Stop" ScpiValue="STOP" QueryValue="STOP" Description="Stop trend plot"/>
+    </TrendPlotStates>
+
+    <TrendPlotChannels>
+      <Channel Name="TP1" ScpiValue="TP1"/>
+      <Channel Name="TP2" ScpiValue="TP2"/>
+    </TrendPlotChannels>
+    
+    
+
+    <!-- Timebase Divisions (reference values, s/div) -->
+    <TimebaseDivisions>
+      <Division Name="5 ns/div"   ScpiValue="5E-9"   Description="5 nanoseconds per division" />
+      <Division Name="10 ns/div"  ScpiValue="10E-9"  Description="10 nanoseconds per division" />
+      <Division Name="25 ns/div"  ScpiValue="25E-9"  Description="25 nanoseconds per division" />
+      <Division Name="50 ns/div"  ScpiValue="50E-9"  Description="50 nanoseconds per division" />
+      <Division Name="100 ns/div" ScpiValue="100E-9" Description="100 nanoseconds per division" />
+      <Division Name="250 ns/div" ScpiValue="250E-9" Description="250 nanoseconds per division" />
+      <Division Name="500 ns/div" ScpiValue="500E-9" Description="500 nanoseconds per division" />
+      <Division Name="1 us/div"   ScpiValue="1E-6"   Description="1 microsecond per division" />
+      <Division Name="2.5 us/div" ScpiValue="2.5E-6" Description="2.5 microseconds per division" />
+      <Division Name="5 us/div"   ScpiValue="5E-6"   Description="5 microseconds per division" />
+      <Division Name="10 us/div"  ScpiValue="10E-6"  Description="10 microseconds per division" />
+      <Division Name="25 us/div"  ScpiValue="25E-6"  Description="25 microseconds per division" />
+      <Division Name="50 us/div"  ScpiValue="50E-6"  Description="50 microseconds per division" />
+      <Division Name="100 us/div" ScpiValue="100E-6" Description="100 microseconds per division" />
+      <Division Name="250 us/div" ScpiValue="250E-6" Description="250 microseconds per division" />
+      <Division Name="500 us/div" ScpiValue="500E-6" Description="500 microseconds per division" />
+      <Division Name="1 ms/div"   ScpiValue="1E-3"   Description="1 millisecond per division" />
+      <Division Name="2.5 ms/div" ScpiValue="2.5E-3" Description="2.5 milliseconds per division" />
+      <Division Name="5 ms/div"   ScpiValue="5E-3"   Description="5 milliseconds per division" />
+      <Division Name="10 ms/div"  ScpiValue="10E-3"  Description="10 milliseconds per division" />
+      <Division Name="25 ms/div"  ScpiValue="25E-3"  Description="25 milliseconds per division" />
+      <Division Name="50 ms/div"  ScpiValue="50E-3"  Description="50 milliseconds per division" />
+      <Division Name="100 ms/div" ScpiValue="100E-3" Description="100 milliseconds per division" />
+      <Division Name="250 ms/div" ScpiValue="250E-3" Description="250 milliseconds per division" />
+      <Division Name="500 ms/div" ScpiValue="500E-3" Description="500 milliseconds per division" />
+      <Division Name="1 s/div"    ScpiValue="1"      Description="1 second per division" />
+      <Division Name="2.5 s/div"  ScpiValue="2.5"    Description="2.5 seconds per division" />
+      <Division Name="5 s/div"    ScpiValue="5"      Description="5 seconds per division" />
+      <Division Name="10 s/div"   ScpiValue="10"     Description="10 seconds per division" />
+      <Division Name="25 s/div"   ScpiValue="25"     Description="25 seconds per division" />
+      <Division Name="50 s/div"   ScpiValue="50"     Description="50 seconds per division" />
+    </TimebaseDivisions>
+
+    <!-- Voltage Divisions (reference values, V/div) -->
+    <VoltageDivisions>
+      <Division Name="2 mV/div"  ScpiValue="2E-3"  Description="2 mvolts per division. Range +/- 1000 divs" />
+      <Division Name="5 mV/div"  ScpiValue="5E-3"  Description="5 millivolts per division. Range +/- 400 divs" />
+      <Division Name="10 mV/div" ScpiValue="10E-3" Description="10 millivolts per division. Range +/- 200 divs" />
+      <Division Name="20 mV/div" ScpiValue="20E-3" Description="20 millivolts per division. Range +/- 100 divs" />
+      <Division Name="50 mV/div" ScpiValue="50E-3" Description="50 millivolts per division. Range +/- 40 divs" />
+      <Division Name="100 mV/div" ScpiValue="100E-3" Description="100 millivolts per division. Range +/- 20 divs" />
+      <Division Name="200 mV/div" ScpiValue="200E-3" Description="200 millivolts per division. Range +/- 10 divs" />
+      <Division Name="500 mV/div" ScpiValue="500E-3" Description="500 millivolts per division. Range +/- 100 divs" />
+      <Division Name="1 V/div"   ScpiValue="1"     Description="1 volt per division. Range +/- 50 divs" />
+      <Division Name="2 V/div"   ScpiValue="2"     Description="2 volts per division. Range +/- 25 divs" />
+      <Division Name="5 V/div"   ScpiValue="5"     Description="5 volts per division. Range +/- 10 divs" />
+    </VoltageDivisions>
+
+    <!-- Math Voltage Divisions (reference values, V/div) -->
+    <MathDivisions>
+      <Division Name="100 mV/div" ScpiValue="100E-3" Description="100 millivolts per division" />
+      <Division Name="200 mV/div" ScpiValue="200E-3" Description="200 millivolts per division" />
+      <Division Name="500 mV/div" ScpiValue="500E-3" Description="500 millivolts per division" />
+      <Division Name="1 V/div"   ScpiValue="1"     Description="1 volt per division" />
+      <Division Name="2 V/div"   ScpiValue="2"     Description="2 volts per division" />
+      <Division Name="5 V/div"   ScpiValue="5"     Description="5 volts per division" />
+      <Division Name="10 V/div"   ScpiValue="10"     Description="10 volt per division" />
+      <Division Name="20 V/div"   ScpiValue="20"     Description="20 volts per division" />
+      <Division Name="50 V/div"   ScpiValue="50"     Description="50 volts per division" />
+      <Division Name="5 V/div"   ScpiValue="5"     Description="5 volts per division" />
+      <Division Name="100 V/div"   ScpiValue="100"     Description="100 volt per division" />
+      <Division Name="200 V/div"   ScpiValue="200"     Description="200 volts per division" />
+      <Division Name="500 V/div"   ScpiValue="500"     Description="500 volts per division" />
+      <Division Name="1000 V/div"   ScpiValue="1000"     Description="1000 volt per division" />
+    </MathDivisions>
+    
+
+    <!-- Measurement Parameters -->
+    <MeasureParameters>
+    <!--  ── Basic amplitude ──────────────────────────────────────────────  -->
+    <Parameter Name="Amplitude" ScpiValue="AMplitude" Description="V"/>
+    <Parameter Name="Peak-Peak" ScpiValue="PK2pk" Description="V"/>
+    <Parameter Name="RMS" ScpiValue="RMS" Description="V"/>
+    <Parameter Name="CRMs" ScpiValue="CRMs" Description="V"/>
+    <Parameter Name="High" ScpiValue="High" Description="V"/>
+    <Parameter Name="Low" ScpiValue="LOW" Description="V"/>
+    <Parameter Name="Max" ScpiValue="MAXImum" Description="V"/>
+    <Parameter Name="Min" ScpiValue="MINImum" Description="V"/>
+    <Parameter Name="Mean" ScpiValue="MEAN" Description="V"/>
+    <Parameter Name="CMean" ScpiValue="CMEAN" Description="V"/>
+    <Parameter Name="Cursor Mean" ScpiValue="CURSORMean" Description="V"/>
+    <Parameter Name="Cursor RMS" ScpiValue="CURSORRms" Description="V"/>
+    <!--  ── Frequency / period ───────────────────────────────────────────  -->
+    <Parameter Name="Frequency" ScpiValue="FREQuency" Description="Hz"/>
+    <Parameter Name="Period" ScpiValue="PERIod" Description="s"/>
+    <!--  ── Timing ───────────────────────────────────────────────────────  -->
+    <Parameter Name="Rise Time" ScpiValue="RISe" Description="s"/>
+    <Parameter Name="Fall Time" ScpiValue="FALL" Description="s"/>
+    <Parameter Name="Pos Width" ScpiValue="PWIdth" Description="s"/>
+    <Parameter Name="Neg Width" ScpiValue="NWIdth" Description="s"/>
+    <Parameter Name="Burst Width" ScpiValue="BURSTWIDth" Description="s"/>
+    <!--  ── Duty cycle ───────────────────────────────────────────────────  -->
+    <Parameter Name="Pos Duty Cycle" ScpiValue="PDUTy" Description="%"/>
+    <Parameter Name="Neg Duty Cycle" ScpiValue="NDUty" Description="%"/>
+    <!--  ── Overshoot ────────────────────────────────────────────────────  -->
+    <Parameter Name="Pos Overshoot" ScpiValue="POVERshoot" Description="%"/>
+    <Parameter Name="Neg Overshoot" ScpiValue="NOVERshoot" Description="%"/>
+    <!--  ── Phase / delay ────────────────────────────────────────────────  -->
+    <Parameter Name="Phase" ScpiValue="PHAse" Description="°"/>
+    <Parameter Name="Delay RR" ScpiValue="DELAYRR" Description="s"/>
+    <Parameter Name="Delay RF" ScpiValue="DELAYRF" Description="s"/>
+    <Parameter Name="Delay FR" ScpiValue="DELAYFR" Description="s"/>
+    <Parameter Name="Delay FF" ScpiValue="DELAYFF" Description="s"/>
+    <!--  ── Area ─────────────────────────────────────────────────────────  -->
+    <Parameter Name="Area" ScpiValue="AREA" Description="V·s"/>
+    <Parameter Name="Cycle Area" ScpiValue="CAREA" Description="V·s"/>
+    <!--  ── Edge / pulse counts ──────────────────────────────────────────  -->
+    <Parameter Name="Pos Pulse Count" ScpiValue="PPULSECount" Description=""/>
+    <Parameter Name="Neg Pulse Count" ScpiValue="NPULSECount" Description=""/>
+    <Parameter Name="Rise Edge Count" ScpiValue="REDGECount" Description=""/>
+    <Parameter Name="Fall Edge Count" ScpiValue="FEDGECount" Description=""/>
+    <!--  ── None ─────────────────────────────────────────────────────────  -->
+    <Parameter Name="None" ScpiValue="NONe" Description=""/>
+    </MeasureParameters>
+    
+  
+
+    <TrendPlotTypes>
+      <Type Name="None" ScpiValue="NONe"/>
+      <Type Name="Frequency" ScpiValue="FREQuency"/>
+      <Type Name="Period" ScpiValue="PERIod"/>
+      <Type Name="Mean" ScpiValue="MEAN"/>
+      <Type Name="Peak-to-Peak" ScpiValue="PK2pk"/>
+      <Type Name="RMS" ScpiValue="RMS"/>
+      <Type Name="CRMs" ScpiValue="CRMs"/>
+      <Type Name="Rise" ScpiValue="RISe"/>
+      <Type Name="Fall" ScpiValue="FALL"/>
+      <Type Name="Pos Width" ScpiValue="PWIdth"/>
+      <Type Name="Neg Width" ScpiValue="NWIdth"/>
+      <Type Name="Maximum" ScpiValue="MAXImum"/>
+      <Type Name="Minimum" ScpiValue="MINImum"/>
+      <Type Name="Amplitude" ScpiValue="AMplitude"/>
+      <Type Name="High" ScpiValue="High"/>
+      <Type Name="Low" ScpiValue="LOW"/>
+      <Type Name="Pos Duty" ScpiValue="PDUTy"/>
+      <Type Name="Neg Duty" ScpiValue="NDUty"/>
+      <Type Name="Phase" ScpiValue="PHAse"/>
+      <Type Name="Pos Overshoot" ScpiValue="POVERshoot"/>
+      <Type Name="Neg Overshoot" ScpiValue="NOVERshoot"/>
+      <Type Name="Cursor RMS" ScpiValue="CURSORRms"/>
+      <Type Name="Cursor Mean" ScpiValue="CURSORMean"/>
+      <Type Name="CMean" ScpiValue="CMEAN"/>
+      <Type Name="Burst Width" ScpiValue="BURSTWIDth"/>
+      <Type Name="Area" ScpiValue="AREA"/>
+      <Type Name="Cycle Area" ScpiValue="CAREA"/>
+      <Type Name="Delay RR" ScpiValue="DELAYRR"/>
+      <Type Name="Delay RF" ScpiValue="DELAYRF"/>
+      <Type Name="Delay FR" ScpiValue="DELAYFR"/>
+      <Type Name="Delay FF" ScpiValue="DELAYFF"/>
+      <Type Name="Pos Pulse Count" ScpiValue="PPULSECount"/>
+      <Type Name="Neg Pulse Count" ScpiValue="NPULSECount"/>
+      <Type Name="Rise Edge Count" ScpiValue="REDGECount"/>
+      <Type Name="Fall Edge Count" ScpiValue="FEDGECount"/>
+    </TrendPlotTypes>
+
+    <!-- Predefined Commands (no parameters) -->
+    <Commands>
+      <Command Name="TRIGGER FORCE"     Scpi="TRIG FORCe"        Description="Forces a trigger event to occur." />
+      <Command Name="*RST"             Scpi="*RST"             Description="Reset to factory defaults" />
+      <Command Name="*CLS"             Scpi="*CLS"             Description="Clear status registers and error queue" />
+      <Command Name="FACTORY"          Scpi="FACTORY"          Description="Reset to factory defaults" />
+      <Command Name="LOCK"          Scpi="LOCK"          Description="Lock the front panel" />
+      <Command Name="UNLOCK"          Scpi="UNLOCK"          Description="Unlocks the front panel." />
+      <Command Name="DATA INIT"      Scpi="DATA INIT"          Description="Reinitializes the waveform data settings to their factory defaults.." />
+      <Command Name="ACQ:STATE RUN"    Scpi="ACQ:STATE RUN"    Description="Start continuous acquisition" />
+      <Command Name="ACQ:STATE STOP"   Scpi="ACQ:STATE STOP"   Description="Stop acquisition" />
+      <Command Name="ACQ:STOPA SEQ"    Scpi="ACQ:STOPA SEQ"    Description="Single sequence acquisition" />
+      <Command Name="MEASU:IMM:TYP FREQ"  Scpi="MEASU:IMM:TYP FREQ"  Description="Set immediate measurement to Frequency" />
+      <Command Name="MEASU:IMM:TYP PK2"   Scpi="MEASU:IMM:TYP PK2"   Description="Set immediate measurement to Peak-to-Peak" />
+      <Command Name="MEASU:IMM:TYP RMS"   Scpi="MEASU:IMM:TYP RMS"   Description="Set immediate measurement to RMS" />
+      <Command Name="MEASU:IMM:TYP AMPL"  Scpi="MEASU:IMM:TYP AMPL"  Description="Set immediate measurement to Amplitude" />
+      <Command Name="SEL:CH1 ON"       Scpi="SEL:CH1 ON"       Description="Enable display of CH1" />
+      <Command Name="SEL:CH1 OFF"      Scpi="SEL:CH1 OFF"      Description="Disable display of CH1" />
+      <Command Name="SEL:CH2 ON"       Scpi="SEL:CH2 ON"       Description="Enable display of CH2" />
+      <Command Name="SEL:CH2 OFF"      Scpi="SEL:CH2 OFF"      Description="Disable display of CH2" />
+      <Command Name="TRIG:MAIN:MOD AUTO"   Scpi="TRIG:MAIN:MOD AUTO"   Description="Set trigger mode to Auto" />
+      <Command Name="TRIG:MAIN:MOD NORM"   Scpi="TRIG:MAIN:MOD NORM"   Description="Set trigger mode to Normal" />
+      <Command Name="TRIG:MAIN:EDGE:SLO RISE" Scpi="TRIG:MAIN:EDGE:SLO RISE" Description="Set trigger slope to Rise" />
+      <Command Name="TRIG:MAIN:EDGE:SLO FALL" Scpi="TRIG:MAIN:EDGE:SLO FALL" Description="Set trigger slope to Fall" />
+    </Commands>
+
+    <!-- Parameterized Commands -->
+    <CommandsWithParam>
+      <Command Name="Date"            Scpi="DATE {Value}"               Description="Sets the oscilloscope date value."           ParamLabel="Date (e.g. 2024-06-05)" />
+      <Command Name="Time"            Scpi="TIME {Value}"               Description="Sets the oscilloscope time value."           ParamLabel="Time (e.g. 12:34:56)" />
+      <Command Name="REM"            Scpi="REM {Value}"               Description="Specifies a comment. Ignored by Oscilloscope"  ParamLabel="Comment" />
+      <Command Name="VerticalScale"   Scpi="{Ch}:SCA {Value}"           Description="Set vertical scale (V/div) for a channel"    ParamLabel="Channel:Scale (e.g. CH1:1)" />
+      <Command Name="HorizontalScale" Scpi="HOR:SCA {Value}"            Description="Set horizontal timebase scale (s/div)"       ParamLabel="Scale (s/div, e.g. 1E-3)" />
+      <Command Name="TriggerLevel"    Scpi="TRIG:MAIN:LEV {Value}"      Description="Set trigger level (V)"                       ParamLabel="Level (V)" />
+      <Command Name="TriggerSource"   Scpi="TRIG:MAIN:EDGE:SOU {Value}" Description="Set trigger source (CH1, CH2, EXT, LINE)"    ParamLabel="Source" />
+      <Command Name="Coupling"        Scpi="{Ch}:COUP {Value}"          Description="Set channel coupling (DC, AC, GND)"          ParamLabel="Channel:Coupling (e.g. CH1:DC)" />
+      <Command Name="MeasureSource"   Scpi="MEASU:IMM:SOU {Value}"      Description="Set immediate measurement source channel"    ParamLabel="Channel (e.g. CH1)" />
+      <Command Name="MeasureType"     Scpi="MEASU:IMM:TYP {Value}"      Description="Set immediate measurement type"              ParamLabel="Type (e.g. FREQ, PK2, RMS)" />
+    </CommandsWithParam>
+
+    <!-- Predefined Queries -->
+    <Queries>
+      <Query Name="*IDN?"               Scpi="*IDN?"               Description="Query instrument identification string" />
+      <Query Name="*TST?"               Scpi="*TST?"               Description="Self-test — expect 0 for pass" />
+      <Query Name="*OPC?"               Scpi="*OPC?"               Description="Operation complete — expect 1" />
+      <Query Name="*ESR?"               Scpi="*ESR?"               Description="Event Status Register — expect 0" />
+      <Query Name="*STB?"               Scpi="*STB?"               Description="Status Byte Register" />
+      <Query Name="DATE?"               Scpi="DATE?"               Description="Query the oscilloscope date value" />
+      <Query Name="TIME?"               Scpi="TIME?"               Description="Query the oscilloscope time value" />
+      <Query Name="SYST:ERR?"           Scpi="ALLEV?"              Description="Query and clear all events — expect No events" />
+      <Query Name="ERRLOG:FIRST?"       Scpi="ERRLOG:FIRST?"       Description="Returns the first entry in the error log," />
+      <Query Name="ERRLOG:NEXT?"        Scpi="ERRLOG:NEXT?"        Description="Returns the next entry in the error log," />
+      <Query Name="EVENT?"              Scpi="EVENT?"              Description="Event code about the results of the last *ESR?" />
+      <Query Name="EVMSG?"              Scpi="EVM?"                Description="Event message about the results of the last *ESR?" />
+      <Query Name="EVQTY?"              Scpi="EVQ?"                Description="Returns the number of event codes that are in the Event Queue." />
+      <Query Name="BUSY?"               Scpi="BUSY?"               Description="Query if the instrument is busy" />
+      <Query Name="LOCK?"               Scpi="LOCK?"               Description="Query if the front panel is locked" />
+      <Query Name="SET?"                Scpi="SET?"                Description="Returns most oscilloscope settings." />
+      <Query Name="SELECT?"             Scpi="SEL?"                Description="Returns the display status of all waveforms." />
+      <Query Name="CH1?"                Scpi="CH1?"                Description="Returns the current oscilloscope vertical settings." />
+      <Query Name="CH2?"                Scpi="CH2?"                Description="Returns the current oscilloscope vertical settings." />
+      <Query Name="MATH?"               Scpi="MATH?"                Description="Returns the definition for the math waveform." />
+      <Query Name="RS232?"              Scpi="RS232?"               Description="Query RS232 settings." />
+      <Query Name="CAL?"                Scpi="CAL?"                 Description="Perform an internal self-calibration and return status" />
+      <Query Name="ACQ:STATE?"          Scpi="ACQ:STATE?"          Description="Query acquisition state (0=STOP, 1=RUN)" />
+      <Query Name="TRIGGER?"            Scpi="TRIG?"               Description="Returns the current trigger settings" />
+      <Query Name="CURSOR?"             Scpi="CURSOR?"             Description="Returns the current cursor settings" />
+      <Query Name="DATA?"               Scpi="DATA?"               Description="Queries the format and location of the waveform data" />
+      <Query Name="DISPLAY?"            Scpi="DISPLAY?"            Description="Queries the display settings of the oscilloscope" />
+      <Query Name="WAVEFORM?"           Scpi="WAVF?"               Description="Queries the waveform data" />
+      <Query Name="TRIG:STATE?"         Scpi="TRIG:STATE?"         Description="Returns the current state of the triggering system." />
+      <Query Name="TRIG:MAIN:MOD?"      Scpi="TRIG:MAIN:MOD?"      Description="Query trigger mode" />
+      <Query Name="TRIG:MAIN:EDGE:SOU?" Scpi="TRIG:MAIN:EDGE:SOU?" Description="Query trigger source" />
+      <Query Name="TRIG:MAIN:EDGE:SLO?" Scpi="TRIG:MAIN:EDGE:SLO?" Description="Query trigger slope" />
+      <Query Name="TRIG:MAIN:LEV?"      Scpi="TRIG:MAIN:LEV?"      Description="Query trigger level (V)" />
+      <Query Name="HOR:MAin?"           Scpi="HOR:MAI?"            Description="Query all settings for the oscilloscope main time base." />
+      <Query Name="HOR:RecordLength?"   Scpi="HOR:RECO?"            Description="Query the number of acquisition data points." />
+      <Query Name="CH1:SCA?"            Scpi="CH1:SCA?"            Description="Query CH1 vertical scale (V/div)" />
+      <Query Name="CH2:SCA?"            Scpi="CH2:SCA?"            Description="Query CH2 vertical scale (V/div)" />
+      <Query Name="CH1:COUP?"           Scpi="CH1:COUP?"           Description="Query CH1 coupling mode" />
+      <Query Name="CH2:COUP?"           Scpi="CH2:COUP?"           Description="Query CH2 coupling mode" />
+      <Query Name="SEL:CH1?"            Scpi="SEL:CH1?"            Description="Query CH1 display state (0=OFF, 1=ON)" />
+      <Query Name="SEL:CH2?"            Scpi="SEL:CH2?"            Description="Query CH2 display state (0=OFF, 1=ON)" />
+      <Query Name="MEASU:IMM:VAL?"      Scpi="MEASU:IMM:VAL?"      Description="Query immediate measurement value" />
+      <Query Name="MEASU:IMM:UNI?"      Scpi="MEASU:IMM:UNI?"      Description="Query immediate measurement unit" />
+      <Query Name="MEASU:IMM:TYP?"      Scpi="MEASU:IMM:TYP?"      Description="Query immediate measurement type" />
+    </Queries>
+
+  </Scope>
+</ScopeModels>
