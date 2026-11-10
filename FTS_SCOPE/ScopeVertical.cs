@@ -179,7 +179,7 @@ namespace FTS_SCOPE
             var def = ScopeScpiRepository.GetDefinition(Scope.Model)
                 ?? throw new Exception($"No definition found for model '{Scope.Model}'.");
 
-            var ch = def.Channels.FirstOrDefault(c => c.Name == ChannelName)
+            var ch = FindItem(def.Channels, ChannelName)
                 ?? throw new Exception($"Channel '{ChannelName}' not found for model '{Scope.Model}'.");
 
             bool ok = true;

@@ -166,7 +166,7 @@ namespace FTS_SCOPE
             // ── 1. Set Acquire Mode ────────────────────────────────────────
             if (AcquireMode.IsEnabled && !string.IsNullOrEmpty(cc.AcquireModeCommand))
             {
-                var modeItem = def.AcquireModes.FirstOrDefault(m => m.Name == AcquireMode.Value)
+                var modeItem = FindItem(def.AcquireModes, AcquireMode.Value)
                     ?? throw new Exception($"Acquire mode '{AcquireMode.Value}' not found for model '{Scope.Model}'.");
 
                 string cmd = cc.AcquireModeCommand.Replace("{Mode}", modeItem.ScpiValue);
@@ -177,7 +177,7 @@ namespace FTS_SCOPE
             if (AcquireMode.IsEnabled && IsAverageMode &&
                 NumAverage.IsEnabled && !string.IsNullOrEmpty(cc.AcquireNumAvgCommand))
             {
-                var avgItem = def.AverageNumber.FirstOrDefault(a => a.Name == NumAverage.Value)
+                var avgItem = FindItem(def.AverageNumber, NumAverage.Value)
                     ?? throw new Exception($"Average count '{NumAverage.Value}' not found for model '{Scope.Model}'.");
 
                 string cmd = cc.AcquireNumAvgCommand.Replace("{Count}", avgItem.ScpiValue);
@@ -187,7 +187,7 @@ namespace FTS_SCOPE
             // ── 3. Set Stop After (RunStop / Sequence) ─────────────────────
             if (StopAfter.IsEnabled && !string.IsNullOrEmpty(cc.AcquireStopAfterCommand))
             {
-                var stopItem = def.AcquireStopAfterModes.FirstOrDefault(m => m.Name == StopAfter.Value)
+                var stopItem = FindItem(def.AcquireStopAfterModes, StopAfter.Value)
                     ?? throw new Exception($"StopAfter mode '{StopAfter.Value}' not found for model '{Scope.Model}'.");
 
                 string cmd = cc.AcquireStopAfterCommand.Replace("{Value}", stopItem.ScpiValue);
@@ -198,7 +198,7 @@ namespace FTS_SCOPE
             // NoOpc="true" in XML — ExecuteCommand skips *OPC? automatically
             if (AcquireState.IsEnabled && !string.IsNullOrEmpty(cc.AcquireStateCommand))
             {
-                var stateItem = def.AcquireStates.FirstOrDefault(s => s.Name == AcquireState.Value)
+                var stateItem = FindItem(def.AcquireStates, AcquireState.Value)
                     ?? throw new Exception($"Acquire state '{AcquireState.Value}' not found for model '{Scope.Model}'.");
 
                 string cmd = cc.AcquireStateCommand.Replace("{Mode}", stateItem.ScpiValue);

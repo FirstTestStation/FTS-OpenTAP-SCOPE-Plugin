@@ -73,28 +73,12 @@ namespace FTS_SCOPE
         // Resolved against the XML CursorFunctions ScpiValue so the check is
         // model-generic — no hardcoded "VBars" / "HBars" strings here.
         [Browsable(false)]
-        public bool IsVBarMode
-        {
-            get
-            {
-                var fn = ScopeScpiRepository.GetDefinition(_scope?.Model)
-                    ?.CursorFunctions.FirstOrDefault(f => f.Name == CursorFunction);
-                return fn != null &&
-                       fn.ScpiValue.IndexOf("VBAR", StringComparison.OrdinalIgnoreCase) >= 0;
-            }
-        }
+        public bool IsVBarMode =>
+            FindItem(ScopeScpiRepository.GetDefinition(_scope?.Model)?.CursorFunctions, CursorFunction)?.Alias == "VBars";
 
         [Browsable(false)]
-        public bool IsHBarMode
-        {
-            get
-            {
-                var fn = ScopeScpiRepository.GetDefinition(_scope?.Model)
-                    ?.CursorFunctions.FirstOrDefault(f => f.Name == CursorFunction);
-                return fn != null &&
-                       fn.ScpiValue.IndexOf("HBAR", StringComparison.OrdinalIgnoreCase) >= 0;
-            }
-        }
+        public bool IsHBarMode =>
+            FindItem(ScopeScpiRepository.GetDefinition(_scope?.Model)?.CursorFunctions, CursorFunction)?.Alias == "HBars";
 
         private void NotifyAll()
         {
@@ -436,7 +420,7 @@ namespace FTS_SCOPE
             // ── 1. Set cursor source ───────────────────────────────────────
             if (CursorSource.IsEnabled && !string.IsNullOrEmpty(cc.CursorSourceCommand))
             {
-                var srcDef = def.CursorSources.FirstOrDefault(s => s.Name == CursorSource.Value)
+                var srcDef = FindItem(def.CursorSources, CursorSource.Value)
                     ?? throw new Exception(
                         $"Cursor source '{CursorSource.Value}' not found in CursorSources. " +
                         $"Available: {string.Join(", ", def.CursorSources.Select(s => s.Name))}");
@@ -450,7 +434,7 @@ namespace FTS_SCOPE
             }
 
             // ── 2. Set cursor function ─────────────────────────────────────
-            var funcDef = def.CursorFunctions.FirstOrDefault(f => f.Name == CursorFunction)
+            var funcDef = FindItem(def.CursorFunctions, CursorFunction)
                 ?? throw new Exception(
                     $"Cursor function '{CursorFunction}' not found in XML. " +
                     $"Available: {string.Join(", ", def.CursorFunctions.Select(f => f.Name))}");
@@ -465,7 +449,7 @@ namespace FTS_SCOPE
             // ── 3. Set VBar units ──────────────────────────────────────────
             if (VBarUnits.IsEnabled && !string.IsNullOrEmpty(cc.CursorVBarUnitsCommand))
             {
-                var unitDef = def.VBarUnits.FirstOrDefault(u => u.Name == VBarUnits.Value)
+                var unitDef = FindItem(def.VBarUnits, VBarUnits.Value)
                     ?? throw new Exception(
                         $"VBar unit '{VBarUnits.Value}' not found in VBarUnits definition. " +
                         $"Available: {string.Join(", ", def.VBarUnits.Select(u => u.Name))}");

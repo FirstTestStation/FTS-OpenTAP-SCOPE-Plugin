@@ -6,14 +6,13 @@
       <ChildTestSteps>
         <TestStep type="FTS_SCOPE.ScopeCommand" Id="00000002-0000-0000-0000-000000000002">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedCommand>*RST - Reset to factory defaults</SelectedCommand>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
           <ScpiCommand>*RST</ScpiCommand>
-          <SelectedParamCommand></SelectedParamCommand>
-          <ScpiParamTemplate></ScpiParamTemplate>
           <ParameterValue></ParameterValue>
           <ParameterValue2></ParameterValue2>
           <Validate>false</Validate>
-          <SelectedQuery></SelectedQuery>
           <ValidationQuery></ValidationQuery>
           <ExpectedResponse></ExpectedResponse>
           <Name Metadata="Step Name">1.1 - Command: *RST - factory reset (Default Setup)</Name>
@@ -77,8 +76,8 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeQuery" Id="2600e1bd-7e9f-43ae-b65f-b7aeada7d9b1">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedQuery></SelectedQuery>
-          <ScpiQuery>TRIG:STATE?</ScpiQuery>
+          <SelectedQueryAlias>Trigger Settings</SelectedQueryAlias>
+          <ScpiQuery>TRIG?</ScpiQuery>
           <CheckResponse>true</CheckResponse>
           <CheckMode>String</CheckMode>
           <StringMatch>Contains</StringMatch>
@@ -157,7 +156,7 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeQuery" Id="cd7f2bb7-db9f-4fa6-b710-9eb338a69d32">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedQuery></SelectedQuery>
+          <SelectedQueryAlias>Trigger State</SelectedQueryAlias>
           <ScpiQuery>TRIG:STATE?</ScpiQuery>
           <CheckResponse>true</CheckResponse>
           <CheckMode>String</CheckMode>
@@ -345,14 +344,13 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeCommand" Id="00000003-0000-0000-0000-000000000009">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedCommand>TRIG FORCe - Forces a trigger event to occur.</SelectedCommand>
+          <CommandAlias>Force Trigger</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
           <ScpiCommand>TRIG FORCe</ScpiCommand>
-          <SelectedParamCommand></SelectedParamCommand>
-          <ScpiParamTemplate></ScpiParamTemplate>
           <ParameterValue></ParameterValue>
           <ParameterValue2></ParameterValue2>
           <Validate>false</Validate>
-          <SelectedQuery></SelectedQuery>
           <ValidationQuery></ValidationQuery>
           <ExpectedResponse></ExpectedResponse>
           <Name Metadata="Step Name">3.9 - Command: TRIG FORCe - complete Single acquisition</Name>
@@ -1411,7 +1409,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000001">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>5 ns/div</TimebaseDivision>
+              <TimebaseDivisionAlias>5 ns/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1422,7 +1420,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000002">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>10 ns/div</TimebaseDivision>
+              <TimebaseDivisionAlias>10 ns/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1433,7 +1431,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000003">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>25 ns/div</TimebaseDivision>
+              <TimebaseDivisionAlias>20 ns-25 ns/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1444,7 +1442,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000004">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>50 ns/div</TimebaseDivision>
+              <TimebaseDivisionAlias>50 ns/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1455,7 +1453,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000005">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>100 ns/div</TimebaseDivision>
+              <TimebaseDivisionAlias>100 ns/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1466,7 +1464,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000006">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 ns/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 ns-250 ns/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1477,7 +1475,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000007">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>500 ns/div</TimebaseDivision>
+              <TimebaseDivisionAlias>500 ns/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1493,7 +1491,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000008">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>1 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>1 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1504,7 +1502,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000009">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>2.5 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>2 us-2.5 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1515,7 +1513,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000010">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>5 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>5 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1526,7 +1524,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000011">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>10 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>10 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1537,7 +1535,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000012">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>25 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>20 us-25 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1548,7 +1546,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000013">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>50 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>50 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1559,7 +1557,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000014">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>100 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>100 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1570,7 +1568,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000015">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1581,7 +1579,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000016">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>500 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>500 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1597,7 +1595,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000017">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>1 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1608,7 +1606,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000018">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>2.5 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>2 ms-2.5 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1619,7 +1617,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000019">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>5 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>5 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1630,7 +1628,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000020">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>10 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>10 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1641,7 +1639,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000021">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>25 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>20 ms-25 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1652,7 +1650,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000022">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>50 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>50 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1663,7 +1661,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000023">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>100 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>100 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1674,7 +1672,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000024">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 ms-250 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1685,7 +1683,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000025">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>500 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>500 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1701,7 +1699,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000026">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>1 s/div</TimebaseDivision>
+              <TimebaseDivisionAlias>1 s/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1712,7 +1710,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000027">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>2.5 s/div</TimebaseDivision>
+              <TimebaseDivisionAlias>2 s-2.5 s/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1723,7 +1721,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000028">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>5 s/div</TimebaseDivision>
+              <TimebaseDivisionAlias>5 s/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1734,7 +1732,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000029">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>10 s/div</TimebaseDivision>
+              <TimebaseDivisionAlias>10 s/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1745,7 +1743,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000030">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>25 s/div</TimebaseDivision>
+              <TimebaseDivisionAlias>20 s-25 s/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1756,7 +1754,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000031">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>50 s/div</TimebaseDivision>
+              <TimebaseDivisionAlias>50 s/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1767,7 +1765,7 @@ Click OK to begin the exhaustive validation.</Message>
             <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000032">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>1 ms/div</TimebaseDivision>
+              <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -3887,7 +3885,7 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
       </ChildTestSteps>
     </TestStep>
-    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="117089ac-46da-4730-b208-c40dd5bf7226">
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="117089ac-46da-4730-b208-c40dd5bf7226" OpenTap.Visibility="Visible">
       <Name Metadata="Step Name">9 - Select Source</Name>
       <ChildTestSteps>
         <TestStep type="FTS_SCOPE.ScopeSelectSource" Id="00000009-0000-0000-0000-000000000001">
@@ -3930,7 +3928,7 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
       </ChildTestSteps>
     </TestStep>
-    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="d7e63b07-3a18-4397-859c-9fcf6c58d8aa">
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="d7e63b07-3a18-4397-859c-9fcf6c58d8aa" OpenTap.Visibility="Visible">
       <Name Metadata="Step Name">10 - Math</Name>
       <ChildTestSteps>
         <TestStep type="FTS_SCOPE.ScopeMath" Id="00000010-0000-0000-0000-000000000001">
@@ -4538,12 +4536,13 @@ Click OK to begin the exhaustive validation.</Message>
         <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="ec4314a0-eb2c-4419-ad5d-dee7eda1245f">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <SetTimebaseScale>true</SetTimebaseScale>
-          <TimebaseDivision>1 ms/div</TimebaseDivision>
+          <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
           <Position>
             <Value>0</Value>
             <IsEnabled>false</IsEnabled>
           </Position>
           <ChannelName>CH1</ChannelName>
+          <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
           <VertScale>
             <Value>2 V/div</Value>
             <IsEnabled>true</IsEnabled>
@@ -4739,7 +4738,7 @@ Click OK to begin the exhaustive validation.</Message>
             <Value>2</Value>
             <IsEnabled>true</IsEnabled>
           </TriggerLevel>
-          <SettleTimeMs>3500</SettleTimeMs>
+          <SettleTimeMs>4500</SettleTimeMs>
           <ReadFrequency>true</ReadFrequency>
           <ValidateFrequency>true</ValidateFrequency>
           <FrequencyLow>950</FrequencyLow>
@@ -4806,14 +4805,13 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeCommand" Id="68f2af67-8093-477c-85b0-304601714132">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedCommand>*RST - Reset to factory defaults</SelectedCommand>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
           <ScpiCommand>*RST</ScpiCommand>
-          <SelectedParamCommand></SelectedParamCommand>
-          <ScpiParamTemplate></ScpiParamTemplate>
           <ParameterValue></ParameterValue>
           <ParameterValue2></ParameterValue2>
           <Validate>false</Validate>
-          <SelectedQuery></SelectedQuery>
           <ValidationQuery></ValidationQuery>
           <ExpectedResponse></ExpectedResponse>
           <Name Metadata="Step Name">14.5 - Scope Default Setup after Counter</Name>
@@ -4827,12 +4825,13 @@ Click OK to begin the exhaustive validation.</Message>
         <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="703e1a61-1dc4-4f76-a4a7-0455bedebc27">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <SetTimebaseScale>true</SetTimebaseScale>
-          <TimebaseDivision>1 ms/div</TimebaseDivision>
+          <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
           <Position>
             <Value>0</Value>
             <IsEnabled>false</IsEnabled>
           </Position>
           <ChannelName>CH1</ChannelName>
+          <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
           <VertScale>
             <Value>2 V/div</Value>
             <IsEnabled>true</IsEnabled>
@@ -4880,7 +4879,7 @@ Click OK to begin the exhaustive validation.</Message>
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <Action>SaveChannelToRef</Action>
           <ChannelName>CH1</ChannelName>
-          <RefSlot>REFA</RefSlot>
+          <RefSlotAlias>REFA</RefSlotAlias>
           <SetRefDisplay>
             <Value>On</Value>
             <IsEnabled>true</IsEnabled>
@@ -4894,7 +4893,7 @@ Click OK to begin the exhaustive validation.</Message>
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <Action>DownloadRefToFile</Action>
           <ChannelName>CH1</ChannelName>
-          <RefSlot>REFA</RefSlot>
+          <RefSlotAlias>REFA</RefSlotAlias>
           <SetRefDisplay>
             <Value>On</Value>
             <IsEnabled>true</IsEnabled>
@@ -4970,7 +4969,7 @@ Click OK to begin the exhaustive validation.</Message>
         <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="fc917709-b8b6-4c3f-980c-98579216d7ad">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <SetTimebaseScale>true</SetTimebaseScale>
-          <TimebaseDivision>2.5 ms/div</TimebaseDivision>
+          <TimebaseDivisionAlias>2 ms-2.5 ms/div</TimebaseDivisionAlias>
           <Position>
             <Value>0</Value>
             <IsEnabled>false</IsEnabled>
@@ -4982,7 +4981,7 @@ Click OK to begin the exhaustive validation.</Message>
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <Action>SaveChannelToRef</Action>
           <ChannelName>CH1</ChannelName>
-          <RefSlot>REFB</RefSlot>
+          <RefSlotAlias>REFB</RefSlotAlias>
           <SetRefDisplay>
             <Value>On</Value>
             <IsEnabled>true</IsEnabled>
@@ -4996,7 +4995,7 @@ Click OK to begin the exhaustive validation.</Message>
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <Action>DownloadRefToFile</Action>
           <ChannelName>CH1</ChannelName>
-          <RefSlot>REFB</RefSlot>
+          <RefSlotAlias>REFB</RefSlotAlias>
           <SetRefDisplay>
             <Value>On</Value>
             <IsEnabled>true</IsEnabled>
@@ -5048,7 +5047,7 @@ Click OK to begin the exhaustive validation.</Message>
         <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="de82bcbb-36a2-4ea2-b83e-e6c12b70806c">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <SetTimebaseScale>true</SetTimebaseScale>
-          <TimebaseDivision>5 ms/div</TimebaseDivision>
+          <TimebaseDivisionAlias>5 ms/div</TimebaseDivisionAlias>
           <Position>
             <Value>0</Value>
             <IsEnabled>false</IsEnabled>
@@ -5069,7 +5068,7 @@ Click OK to begin the exhaustive validation.</Message>
         <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="f999a46a-34ef-44c1-9eba-958b862c23ab">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <SetTimebaseScale>true</SetTimebaseScale>
-          <TimebaseDivision>10 ms/div</TimebaseDivision>
+          <TimebaseDivisionAlias>10 ms/div</TimebaseDivisionAlias>
           <Position>
             <Value>0</Value>
             <IsEnabled>false</IsEnabled>
@@ -5090,7 +5089,7 @@ Click OK to begin the exhaustive validation.</Message>
         <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="3661b6f4-3c23-4878-9a60-aae1a3a0b6e8">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <SetTimebaseScale>true</SetTimebaseScale>
-          <TimebaseDivision>1 ms/div</TimebaseDivision>
+          <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
           <Position>
             <Value>0</Value>
             <IsEnabled>false</IsEnabled>
@@ -5120,7 +5119,7 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeQuery" Id="01c33db6-5331-421f-abc1-8bf1cc718b8a">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedQuery></SelectedQuery>
+          <SelectedQueryAlias></SelectedQueryAlias>
           <ScpiQuery>HOR:SCA?</ScpiQuery>
           <CheckResponse>true</CheckResponse>
           <CheckMode>Regex</CheckMode>
@@ -5144,7 +5143,7 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeQuery" Id="4f33a968-d7c0-4ebd-94c5-085bfb20da1e">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedQuery></SelectedQuery>
+          <SelectedQueryAlias></SelectedQueryAlias>
           <ScpiQuery>HOR:SCA?</ScpiQuery>
           <CheckResponse>true</CheckResponse>
           <CheckMode>Regex</CheckMode>
@@ -5168,7 +5167,7 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeQuery" Id="390b1916-b3bd-4adc-961b-158bd4db42ef">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedQuery></SelectedQuery>
+          <SelectedQueryAlias></SelectedQueryAlias>
           <ScpiQuery>HOR:SCA?</ScpiQuery>
           <CheckResponse>true</CheckResponse>
           <CheckMode>Regex</CheckMode>
@@ -5187,14 +5186,13 @@ Click OK to begin the exhaustive validation.</Message>
       <ChildTestSteps>
         <TestStep type="FTS_SCOPE.ScopeCommand" Id="c70c490c-4a47-4eee-83e0-1d42612c02a1">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedCommand>*RST - Reset to factory defaults</SelectedCommand>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
           <ScpiCommand>*RST</ScpiCommand>
-          <SelectedParamCommand></SelectedParamCommand>
-          <ScpiParamTemplate></ScpiParamTemplate>
           <ParameterValue></ParameterValue>
           <ParameterValue2></ParameterValue2>
           <Validate>false</Validate>
-          <SelectedQuery></SelectedQuery>
           <ValidationQuery></ValidationQuery>
           <ExpectedResponse></ExpectedResponse>
           <Name Metadata="Step Name">17.1 - Scope Default Setup before limit</Name>
@@ -5203,12 +5201,13 @@ Click OK to begin the exhaustive validation.</Message>
         <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="6c7069f7-b031-4d6d-8c03-381cc2c06996">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <SetTimebaseScale>true</SetTimebaseScale>
-          <TimebaseDivision>1 ms/div</TimebaseDivision>
+          <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
           <Position>
             <Value>0</Value>
             <IsEnabled>false</IsEnabled>
           </Position>
           <ChannelName>CH1</ChannelName>
+          <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
           <VertScale>
             <Value>2 V/div</Value>
             <IsEnabled>true</IsEnabled>
@@ -5260,7 +5259,7 @@ Click OK to begin the exhaustive validation.</Message>
             <Value>Ch2</Value>
             <IsEnabled>true</IsEnabled>
           </DualSource>
-          <CompareReference>REFA</CompareReference>
+          <CompareReferenceAlias>REFA</CompareReferenceAlias>
           <VerticalTolerance>
             <Value>50</Value>
             <IsEnabled>true</IsEnabled>
@@ -5289,7 +5288,7 @@ Click OK to begin the exhaustive validation.</Message>
             <Value>CH2</Value>
             <IsEnabled>false</IsEnabled>
           </DualSource>
-          <CompareReference>REFA</CompareReference>
+          <CompareReferenceAlias>REFA</CompareReferenceAlias>
           <VerticalTolerance>
             <Value>50</Value>
             <IsEnabled>true</IsEnabled>
@@ -5352,7 +5351,7 @@ Click OK to begin the exhaustive validation.</Message>
             <Value>Ch2</Value>
             <IsEnabled>true</IsEnabled>
           </DualSource>
-          <CompareReference>REFA</CompareReference>
+          <CompareReferenceAlias>REFA</CompareReferenceAlias>
           <VerticalTolerance>
             <Value>50</Value>
             <IsEnabled>true</IsEnabled>
@@ -5381,7 +5380,7 @@ Click OK to begin the exhaustive validation.</Message>
             <Value>CH2</Value>
             <IsEnabled>false</IsEnabled>
           </DualSource>
-          <CompareReference>REFA</CompareReference>
+          <CompareReferenceAlias>REFA</CompareReferenceAlias>
           <VerticalTolerance>
             <Value>50</Value>
             <IsEnabled>true</IsEnabled>
@@ -5404,14 +5403,13 @@ Click OK to begin the exhaustive validation.</Message>
         </TestStep>
         <TestStep type="FTS_SCOPE.ScopeCommand" Id="509f1ba8-f899-4c0d-b2e7-5f4d9a076250">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedCommand>*RST - Reset to factory defaults</SelectedCommand>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
           <ScpiCommand>*RST</ScpiCommand>
-          <SelectedParamCommand></SelectedParamCommand>
-          <ScpiParamTemplate></ScpiParamTemplate>
           <ParameterValue></ParameterValue>
           <ParameterValue2></ParameterValue2>
           <Validate>false</Validate>
-          <SelectedQuery></SelectedQuery>
           <ValidationQuery></ValidationQuery>
           <ExpectedResponse></ExpectedResponse>
           <Name Metadata="Step Name">17.8 - Scope Default Setup after limit</Name>
@@ -5635,14 +5633,13 @@ Click OK to begin the exhaustive validation.</Message>
       <ChildTestSteps>
         <TestStep type="FTS_SCOPE.ScopeCommand" Id="00000018-0000-0000-0000-000000000001">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
-          <SelectedCommand>*RST</SelectedCommand>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
           <ScpiCommand></ScpiCommand>
-          <SelectedParamCommand></SelectedParamCommand>
-          <ScpiParamTemplate></ScpiParamTemplate>
           <ParameterValue></ParameterValue>
           <ParameterValue2></ParameterValue2>
           <Validate>false</Validate>
-          <SelectedQuery></SelectedQuery>
           <ValidationQuery></ValidationQuery>
           <ExpectedResponse></ExpectedResponse>
           <Name Metadata="Step Name">19.1 - Command: *RST - final reset</Name>
@@ -5653,6 +5650,5 @@ Click OK to begin the exhaustive validation.</Message>
   </Steps>
   <Package.Dependencies>
     <Package Name="OpenTAP" Version="^9.32.3+026697de" />
-    <Package Name="FTS_SCOPE" Version="^1.0.0" />
   </Package.Dependencies>
 </TestPlan>

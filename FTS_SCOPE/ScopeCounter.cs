@@ -145,7 +145,7 @@ namespace FTS_SCOPE
                 return;
             }
 
-            var chDef = def.CounterChannels.FirstOrDefault(c => c.Name == CounterChannel)
+            var chDef = FindItem(def.CounterChannels, CounterChannel)
                 ?? throw new Exception(
                     $"Counter channel '{CounterChannel}' not found in XML. " +
                     $"Available: {string.Join(", ", def.CounterChannels.Select(c => c.Name))}");
@@ -156,7 +156,7 @@ namespace FTS_SCOPE
             // ── 1. Counter State ───────────────────────────────────────────
             if (SetCounterDisplay.IsEnabled && !string.IsNullOrEmpty(cc.CounterStateCommand))
             {
-                var stateDef = def.CounterStates.FirstOrDefault(d => d.Name == SetCounterDisplay.Value)
+                var stateDef = FindItem(def.CounterStates, SetCounterDisplay.Value)
                     ?? throw new Exception($"Counter state '{SetCounterDisplay.Value}' not found.");
 
                 ok &= Scope.ScpiCommandValidated(

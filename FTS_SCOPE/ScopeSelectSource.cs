@@ -105,7 +105,7 @@ namespace FTS_SCOPE
             }
 
             // ── Resolve target state from XML ──────────────────────────────
-            var target = def.ChannelStates.FirstOrDefault(s => s.Name == SetState.Value)
+            var target = FindItem(def.ChannelStates, SetState.Value)
                 ?? throw new Exception(
                     $"Channel state '{SetState.Value}' not found. " +
                     $"Available: {string.Join(", ", def.ChannelStates.Select(s => s.Name))}");
@@ -114,7 +114,7 @@ namespace FTS_SCOPE
 
             foreach (var srcName in SelectedSources)
             {
-                var srcDef = def.SelectSources.FirstOrDefault(s => s.Name == srcName)
+                var srcDef = FindItem(def.SelectSources, srcName)
                     ?? throw new Exception(
                         $"Source '{srcName}' not found in XML definition. " +
                         $"Available: {string.Join(", ", def.SelectSources.Select(s => s.Name))}");

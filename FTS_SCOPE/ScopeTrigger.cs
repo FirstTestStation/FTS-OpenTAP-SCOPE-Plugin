@@ -286,7 +286,7 @@ namespace FTS_SCOPE
                     ok &= ApplyPulseWhen(Scope, def, PulseWhen.Value);
 
                 if (PulseWidth.IsEnabled)
-                    ok &= ApplyPulseWidth(Scope, def, PulseWidth.Value);
+                    ok &= ApplyPulseWidth(Scope, def, PulseWidth.Value, PulseWhen.IsEnabled ? PulseWhen.Value : null);
             }
 
             // ── Video ──────────────────────────────────────────────────────

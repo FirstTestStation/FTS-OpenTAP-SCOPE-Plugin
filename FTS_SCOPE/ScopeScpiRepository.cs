@@ -494,6 +494,7 @@ GetDefinition(model)?.SelectSources ?? Enumerable.Empty<ScopeXmlItem>();
                 def.Channels.Add(new ScopeChannel
                 {
                     Name = ch.Attribute("Name")?.Value,
+                    Alias = ch.Attribute("Alias")?.Value,
                     ScpiValue = ch.Attribute("ScpiValue")?.Value
                 });
 
@@ -502,6 +503,7 @@ GetDefinition(model)?.SelectSources ?? Enumerable.Empty<ScopeXmlItem>();
                 def.RefMemories.Add(new ScopeRefMemory
                 {
                     Name = r.Attribute("Name")?.Value,
+                    Alias = r.Attribute("Alias")?.Value,
                     ScpiValue = r.Attribute("ScpiValue")?.Value,
                     Description = r.Attribute("Description")?.Value
                 });
@@ -567,6 +569,7 @@ GetDefinition(model)?.SelectSources ?? Enumerable.Empty<ScopeXmlItem>();
                 def.Commands.Add(new ScopeCommandDef
                 {
                     Name = cmd.Attribute("Name")?.Value,
+                    Alias = cmd.Attribute("Alias")?.Value,
                     Scpi = cmd.Attribute("Scpi")?.Value,
                     Description = cmd.Attribute("Description")?.Value
                 });
@@ -576,6 +579,7 @@ GetDefinition(model)?.SelectSources ?? Enumerable.Empty<ScopeXmlItem>();
                 def.CommandsWithParam.Add(new ScopeParamCommand
                 {
                     Name = cmd.Attribute("Name")?.Value,
+                    Alias = cmd.Attribute("Alias")?.Value,
                     Scpi = cmd.Attribute("Scpi")?.Value,
                     Description = cmd.Attribute("Description")?.Value,
                     ParamLabel = cmd.Attribute("ParamLabel")?.Value,
@@ -587,6 +591,7 @@ GetDefinition(model)?.SelectSources ?? Enumerable.Empty<ScopeXmlItem>();
                 def.Queries.Add(new ScopeQueryDef
                 {
                     Name = qry.Attribute("Name")?.Value,
+                    Alias = qry.Attribute("Alias")?.Value,
                     Scpi = qry.Attribute("Scpi")?.Value,
                     Description = qry.Attribute("Description")?.Value
                 });
@@ -601,6 +606,7 @@ GetDefinition(model)?.SelectSources ?? Enumerable.Empty<ScopeXmlItem>();
                 list.Add(new ScopeXmlItem
                 {
                     Name = item.Attribute("Name")?.Value,
+                    Alias = item.Attribute("Alias")?.Value,
                     ScpiValue = item.Attribute("ScpiValue")?.Value,
                     QueryValue = item.Attribute("QueryValue")?.Value,
                     Description = item.Attribute("Description")?.Value,

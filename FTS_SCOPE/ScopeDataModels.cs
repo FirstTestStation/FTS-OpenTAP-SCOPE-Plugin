@@ -4,6 +4,13 @@ using System.Xml.Linq;
 
 namespace FTS_SCOPE
 {
+    /// <summary>XML item selectable in a TapPlan: the Alias is what the plan stores.</summary>
+    public interface IScopeAliased
+    {
+        string Name { get; }
+        string Alias { get; }
+    }
+
     public class ScopeDefinition
     {
         public string Model { get; set; }
@@ -88,23 +95,29 @@ namespace FTS_SCOPE
 
     }
 
-    public class ScopeXmlItem
+    public class ScopeXmlItem : IScopeAliased
     {
         public string Name { get; set; }
+        private string _alias;
+        public string Alias { get => string.IsNullOrEmpty(_alias) ? Name : _alias; set => _alias = value; }      // standard name stored in the TapPlan (defaults to Name)
         public string ScpiValue { get; set; }
         public string QueryValue { get; set; }
         public string Description { get; set; }
     }
 
-    public class ScopeChannel
+    public class ScopeChannel : IScopeAliased
     {
         public string Name { get; set; }       // e.g. "CH1"
+        private string _alias;
+        public string Alias { get => string.IsNullOrEmpty(_alias) ? Name : _alias; set => _alias = value; }      // standard name stored in the TapPlan (defaults to Name)
         public string ScpiValue { get; set; }  // e.g. "CH1"
     }
 
-    public class ScopeRefMemory
+    public class ScopeRefMemory : IScopeAliased
     {
         public string Name { get; set; }       // e.g. "REFA"
+        private string _alias;
+        public string Alias { get => string.IsNullOrEmpty(_alias) ? Name : _alias; set => _alias = value; }      // standard name stored in the TapPlan (defaults to Name)
         public string ScpiValue { get; set; }  // e.g. "REFA"
         public string Description { get; set; }
     }
@@ -414,16 +427,20 @@ namespace FTS_SCOPE
 
     }
 
-    public class ScopeCommandDef
+    public class ScopeCommandDef : IScopeAliased
     {
         public string Name { get; set; }
+        private string _alias;
+        public string Alias { get => string.IsNullOrEmpty(_alias) ? Name : _alias; set => _alias = value; }      // standard name stored in the TapPlan (defaults to Name)
         public string Scpi { get; set; }
         public string Description { get; set; }
     }
 
-    public class ScopeParamCommand
+    public class ScopeParamCommand : IScopeAliased
     {
         public string Name { get; set; }
+        private string _alias;
+        public string Alias { get => string.IsNullOrEmpty(_alias) ? Name : _alias; set => _alias = value; }      // standard name stored in the TapPlan (defaults to Name)
         public string Scpi { get; set; }
         public string Description { get; set; }
         public string ParamLabel { get; set; }
@@ -431,9 +448,11 @@ namespace FTS_SCOPE
         public bool HasTwoParams => !string.IsNullOrEmpty(Scpi) && Scpi.Contains("{Value2}");
     }
 
-    public class ScopeQueryDef
+    public class ScopeQueryDef : IScopeAliased
     {
         public string Name { get; set; }
+        private string _alias;
+        public string Alias { get => string.IsNullOrEmpty(_alias) ? Name : _alias; set => _alias = value; }      // standard name stored in the TapPlan (defaults to Name)
         public string Scpi { get; set; }
         public string Description { get; set; }
     }

@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Xml.Serialization;
 using System.Text;
 
 namespace FTS_SCOPE
@@ -43,6 +44,8 @@ namespace FTS_SCOPE
                 OnPropertyChanged(nameof(IsDisplayRefVisible));
             }
         }
+
+        private ScopeDefinition Def => ScopeScpiRepository.GetDefinition(_scope?.Model);
 
         private ScopeCommonCommands _cc;
         private ScopeCommonCommands CC =>
@@ -120,7 +123,22 @@ namespace FTS_SCOPE
             Description: "Scope reference memory slot (REFA or REFB).")]
         [EnabledIf(nameof(IsRefSlotVisible), true, HideIfDisabled = true)]
         [AvailableValues(nameof(AvailableRefMemories))]
-        public string RefSlot { get; set; } = "REFA";
+        [Browsable(true)]   // still set by plans saved before aliases (XmlIgnore without Browsable would skip it)
+        [XmlIgnore]
+        public string RefSlot
+        {
+            get => NameOfAlias(Def?.RefMemories, _refSlotAlias);
+            set => _refSlotAlias = AliasOfName(Def?.RefMemories, value);
+        }
+        private string _refSlotAlias = "REFA";
+
+        // Saved in the TapPlan: the alias (standard name), whatever the instrument model.
+        [Browsable(false)]
+        public string RefSlotAlias
+        {
+            get => _refSlotAlias;
+            set => _refSlotAlias = value;
+        }
 
         [Display("Display Reference", Group: "Setup", Order: 5,
             Description: "Turn the REF waveform display on or off after saving or uploading.\n" +
@@ -180,7 +198,7 @@ namespace FTS_SCOPE
             ScopeChannel ch = null;
             if (IsChannelActionVisible)
             {
-                ch = def.Channels.FirstOrDefault(c => c.Name == ChannelName)
+                ch = FindItem(def.Channels, ChannelName)
                     ?? throw new Exception(
                         $"Channel '{ChannelName}' not found in definition. " +
                         $"Available: {string.Join(", ", def.Channels.Select(c => c.Name))}");
@@ -210,7 +228,7 @@ namespace FTS_SCOPE
             ScopeRefMemory ref_ = null;
             if (IsRefSlotVisible)
             {
-                ref_ = def.RefMemories.FirstOrDefault(r => r.Name == RefSlot)
+                ref_ = FindItem(def.RefMemories, RefSlot)
                     ?? throw new Exception(
                         $"Reference slot '{RefSlot}' not found in definition. " +
                         $"Available: {string.Join(", ", def.RefMemories.Select(r => r.Name))}");
@@ -396,8 +414,7 @@ namespace FTS_SCOPE
             if (!SetRefDisplay.IsEnabled || string.IsNullOrEmpty(cc.RefDisplayCommand))
                 return;
 
-            var displayState = def.RefDisplayStates
-                .FirstOrDefault(d => d.Name == SetRefDisplay.Value)
+            var displayState = FindItem(def.RefDisplayStates, SetRefDisplay.Value)
                 ?? throw new Exception(
                     $"Ref display state '{SetRefDisplay.Value}' not found. " +
                     $"Available: {string.Join(", ", def.RefDisplayStates.Select(d => d.Name))}");

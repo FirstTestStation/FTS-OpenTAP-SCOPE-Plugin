@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
+using System.Xml.Serialization;
 using System.Threading;
 
 namespace FTS_SCOPE
@@ -37,6 +38,8 @@ namespace FTS_SCOPE
                 NotifyAll();
             }
         }
+
+        private ScopeDefinition Def => ScopeScpiRepository.GetDefinition(_scope?.Model);
 
         private ScopeCommonCommands _cc;
         private ScopeCommonCommands CC =>
@@ -185,7 +188,22 @@ namespace FTS_SCOPE
         [EnabledIf(nameof(IsLimitTestSupported), true, HideIfDisabled = true)]
         [EnabledIf(nameof(IsCompareSupported), true, HideIfDisabled = true)]
         [AvailableValues(nameof(AvailableRefMemories))]
-        public string CompareReference { get; set; } = "REFA";
+        [Browsable(true)]   // still set by plans saved before aliases (XmlIgnore without Browsable would skip it)
+        [XmlIgnore]
+        public string CompareReference
+        {
+            get => NameOfAlias(Def?.RefMemories, _compareReferenceAlias);
+            set => _compareReferenceAlias = AliasOfName(Def?.RefMemories, value);
+        }
+        private string _compareReferenceAlias = "REFA";
+
+        // Saved in the TapPlan: the alias (standard name), whatever the instrument model.
+        [Browsable(false)]
+        public string CompareReferenceAlias
+        {
+            get => _compareReferenceAlias;
+            set => _compareReferenceAlias = value;
+        }
 
         #endregion
 
@@ -358,7 +376,7 @@ namespace FTS_SCOPE
             }
 
             // Resolve primary source channel from LimitChannels (CH1, CH2, MATH)
-            var ch = def.LimitChannels.FirstOrDefault(c => c.Name == SourceChannel)
+            var ch = FindItem(def.LimitChannels, SourceChannel)
                 ?? throw new Exception(
                     $"Source channel '{SourceChannel}' not found in LimitChannels. " +
                     $"Available: {string.Join(", ", def.LimitChannels.Select(c => c.Name))}");
@@ -367,7 +385,7 @@ namespace FTS_SCOPE
             ScopeXmlItem dualCh = null;
             if (IsDualSourceSupported && DualSource.IsEnabled)
             {
-                dualCh = def.LimitChannels.FirstOrDefault(c => c.Name == DualSource.Value)
+                dualCh = FindItem(def.LimitChannels, DualSource.Value)
                     ?? throw new Exception(
                         $"Dual source channel '{DualSource.Value}' not found in LimitChannels. " +
                         $"Available: {string.Join(", ", def.LimitChannels.Select(c => c.Name))}");
@@ -378,7 +396,7 @@ namespace FTS_SCOPE
             ScopeRefMemory refMem = null;
             if (IsCompareSupported)
             {
-                refMem = def.RefMemories.FirstOrDefault(r => r.Name == CompareReference)
+                refMem = FindItem(def.RefMemories, CompareReference)
                     ?? throw new Exception(
                         $"Reference '{CompareReference}' not found in definition. " +
                         $"Available: {string.Join(", ", def.RefMemories.Select(r => r.Name))}");

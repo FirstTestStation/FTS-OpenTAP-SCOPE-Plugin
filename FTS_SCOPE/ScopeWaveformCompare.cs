@@ -285,7 +285,7 @@ namespace FTS_SCOPE
 
             var cc = def.CommonCommands;
 
-            var ch = def.Channels.FirstOrDefault(c => c.Name == ChannelName)
+            var ch = FindItem(def.Channels, ChannelName)
                 ?? throw new Exception($"Channel '{ChannelName}' not found.");
 
             // ── 1. Validate golden file ────────────────────────────────────

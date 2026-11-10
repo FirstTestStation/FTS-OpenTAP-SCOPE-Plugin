@@ -277,8 +277,7 @@ namespace FTS_SCOPE
             // ── 1. FFT Display on/off ──────────────────────────────
             if (SetFftDisplay.IsEnabled && !string.IsNullOrEmpty(cc.FftDisplayCommand))
             {
-                var displayState = def.FftDisplayStates
-                    .FirstOrDefault(d => d.Name == SetFftDisplay.Value)
+                var displayState = FindItem(def.FftDisplayStates, SetFftDisplay.Value)
                     ?? throw new Exception($"FFT display state '{SetFftDisplay.Value}' not found.");    
                 ok &= Scope.ScpiCommandValidated(
                     cc.FftDisplayCommand.Replace("{Value}", displayState.ScpiValue),
@@ -292,7 +291,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.FftSourceCommand))
                 {
-                    var ch = def.Channels.FirstOrDefault(c => c.Name == FftSource.Value)
+                    var ch = FindItem(def.Channels, FftSource.Value)
                         ?? throw new Exception(
                             $"FFT source channel '{FftSource.Value}' not found in definition.");
 
@@ -311,8 +310,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.FftSourceWaveformCommand))
                 {
-                    var wfmMode = def.FftSourceWfm.FirstOrDefault(
-                        m => m.Name == FftSourceWaveform.Value)
+                    var wfmMode = FindItem(def.FftSourceWfm, FftSourceWaveform.Value)
                         ?? throw new Exception(
                             $"FftSourceWfm entry '{FftSourceWaveform.Value}' not found in XML. " +
                             $"Available: {string.Join(", ", def.FftSourceWfm.Select(m => m.Name))}");
@@ -330,7 +328,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.FftWindowCommand))
                 {
-                    var win = def.FftWindows.FirstOrDefault(w => w.Name == FftWindow.Value)
+                    var win = FindItem(def.FftWindows, FftWindow.Value)
                         ?? throw new Exception(
                             $"FFT window '{FftWindow.Value }' not found in definition.");
 
@@ -347,8 +345,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.FftVerticalUnitCommand))
                 {
-                    var unitDef = def.FftVerticalUnits.FirstOrDefault(
-                        u => u.Name == FftVerticalUnit.Value)
+                    var unitDef = FindItem(def.FftVerticalUnits, FftVerticalUnit.Value)
                         ?? throw new Exception(
                             $"FFT vertical unit '{FftVerticalUnit.Value}' not found in definition.");
 
@@ -365,8 +362,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.FftHorizontalScaleCommand))
                 {
-                    var factor = def.FftZoomFactors.FirstOrDefault(
-                        z => z.Name == FftZoomHScale.Value)
+                    var factor = FindItem(def.FftZoomFactors, FftZoomHScale.Value)
                         ?? throw new Exception(
                             $"Zoom factor '{FftZoomHScale.Value}' not found in ZoomFactor list. " +
                             $"Available: {string.Join(", ", def.ZoomFactor.Select(z => z.Name))}");
@@ -405,8 +401,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.FftVerticalScaleCommand))
                 {
-                    var factor = def.FftZoomFactors.FirstOrDefault(
-                        z => z.Name == FftZoomVScale.Value)
+                    var factor = FindItem(def.FftZoomFactors, FftZoomVScale.Value)
                         ?? throw new Exception(
                             $"Zoom factor '{FftZoomVScale}' not found in ZoomFactor list. " +
                             $"Available: {string.Join(", ", def.ZoomFactor.Select(z => z.Name))}");

@@ -85,10 +85,10 @@ namespace FTS_SCOPE
                 ?? throw new Exception($"No definition found for model '{Scope.Model}'.");
 
             var cc = def.CommonCommands;
-            var ch = def.Channels.FirstOrDefault(c => c.Name == ChannelName)
+            var ch = FindItem(def.Channels, ChannelName)
                 ?? throw new Exception($"Channel '{ChannelName}' not found.");
 
-            var param = def.MeasureParameters.FirstOrDefault(p => p.Name == MeasureParameter)
+            var param = FindItem(def.MeasureParameters, MeasureParameter)
                 ?? throw new Exception($"Measure parameter '{MeasureParameter}' not found.");
 
             // Set measurement source and type
@@ -108,7 +108,8 @@ namespace FTS_SCOPE
                 return;
             }
 
-            string raw = Scope.ExecuteCommand(cc.MeasureValueQuery, expectQuery: true);
+            // {Value} is the measurement type on models whose query carries it (e.g. MEAS:{Value}?)
+            string raw = Scope.ExecuteCommand(cc.MeasureValueQuery.Replace("{Value}", param.ScpiValue), expectQuery: true);
 
             if (string.IsNullOrWhiteSpace(raw))
             {

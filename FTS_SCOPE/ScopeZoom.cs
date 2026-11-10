@@ -159,7 +159,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.ZoomStateCommand))
                 {
-                    var state = def.ZoomState.FirstOrDefault(m => m.Name == ZoomState.Value)
+                    var state = FindItem(def.ZoomState, ZoomState.Value)
                         ?? throw new Exception(
                             $"Zoom state '{ZoomState.Value}' not found in definition.");
 
@@ -178,7 +178,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.ZoomModeCommand))
                 {
-                    var mode = def.ZoomMode.FirstOrDefault(m => m.Name == ZoomMode.Value)
+                    var mode = FindItem(def.ZoomMode, ZoomMode.Value)
                         ?? throw new Exception(
                             $"Zoom mode '{ZoomMode.Value}' not found in definition.");
 
@@ -197,7 +197,7 @@ namespace FTS_SCOPE
             {
                 if (!string.IsNullOrEmpty(cc.ZoomFactorCommand))
                 {
-                    var factor = def.ZoomFactor.FirstOrDefault(z => z.Name == ZoomFactor.Value  )
+                    var factor = FindItem(def.ZoomFactor, ZoomFactor.Value)
                         ?? throw new Exception(
                             $"Zoom factor '{ZoomFactor}' not found in definition.");
 
@@ -247,7 +247,10 @@ namespace FTS_SCOPE
             {
                 var stateRaw = Scope.ScpiQuery(cc.ZoomStateQuery);
 
-                zoomIsOn = stateRaw?.Trim().Equals("ON", StringComparison.OrdinalIgnoreCase) == true;
+                // "On" resolves to this model's own value (ON on Tektronix, WIND on Keysight)
+                var onItem = FindItem(def.ZoomState, "On");
+                string onValue = !string.IsNullOrEmpty(onItem?.QueryValue) ? onItem.QueryValue : onItem?.ScpiValue ?? "ON";
+                zoomIsOn = stateRaw?.Trim().Equals(onValue, StringComparison.OrdinalIgnoreCase) == true;
             }
 
             if (zoomIsOn && !string.IsNullOrEmpty(cc.ZoomHorizontalScaleQuery))

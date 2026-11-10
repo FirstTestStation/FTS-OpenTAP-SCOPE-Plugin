@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Xml.Serialization;
 
 namespace FTS_SCOPE
 {
@@ -36,6 +37,8 @@ namespace FTS_SCOPE
                     TimebaseDivision = available.First();
             }
         }
+
+        private ScopeDefinition Def => ScopeScpiRepository.GetDefinition(_scope?.Model);
 
         private ScopeCommonCommands _cc;
         private ScopeCommonCommands CC =>
@@ -73,7 +76,22 @@ namespace FTS_SCOPE
         [EnabledIf(nameof(SetTimebaseScale), true)]
         [EnabledIf(nameof(IsTimebaseScaleSupported), true, HideIfDisabled = true)]
         [AvailableValues(nameof(AvailableTimebaseDivisions))]
-        public string TimebaseDivision { get; set; } = "1 ms/div";
+        [Browsable(true)]   // still set by plans saved before aliases (XmlIgnore without Browsable would skip it)
+        [XmlIgnore]
+        public string TimebaseDivision
+        {
+            get => NameOfAlias(Def?.TimebaseDivisions, _timebaseDivisionAlias);
+            set => _timebaseDivisionAlias = AliasOfName(Def?.TimebaseDivisions, value);
+        }
+        private string _timebaseDivisionAlias = "1 ms/div";
+
+        // Saved in the TapPlan: the alias (standard name), whatever the instrument model.
+        [Browsable(false)]
+        public string TimebaseDivisionAlias
+        {
+            get => _timebaseDivisionAlias;
+            set => _timebaseDivisionAlias = value;
+        }
 
         [Display("Position (s)", Group: "Horizontal Position", Order: 3.0,
             Description: "Enable and set horizontal trigger position offset.")]

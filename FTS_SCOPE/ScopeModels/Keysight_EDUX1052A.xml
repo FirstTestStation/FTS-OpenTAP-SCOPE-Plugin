@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Keysight EDUX1052A
+  2-Channel Education Oscilloscope (InfiniiVision 1200 X-Series platform)
+  Bandwidth: 50 MHz
+  Sample Rate: 1 GSa/s, Memory: 200 kpts
+  Interface: USB (USBTMC)
+  SCPI Compliance: IEEE 488.2 (Keysight InfiniiVision 1200 X-Series and EDUX1052A/G Programmer's Guide)
+
+  Source: programmer's guide, version 02.12.0000.
+  Not in the programmer's guide (verify on the instrument): timebase range 5 ns/div to 50 s/div.
+
+  Not available on this model: segmented memory, mask/limit test, waveform generator (EDUX1052G only),
+  trend plot. Unsupported commands are left empty (empty = unsupported).
+
+  Alias attribute: the standard, instrument-independent name stored in the TapPlan.
+  Name = label of the instrument-specific entry, ScpiValue / Scpi = what is sent to this instrument.
+  Aliases are shared with Tektronix_TBS1052B.xml. Differing numeric steps are paired as
+  "<Keysight value>-<Tektronix value>" (e.g. 20 ns-25 ns/div).
+
+  Placeholders specific to this model: {Value} in MeasureValueQuery (measurement type), {When} in
+  TriggerPulseWidthCommand (selected Pulse When), {Mode} for run/stop (RUN / STOP).
+-->
+
+<ScopeModels>
+  <Scope Model="EDUX1052A">
+
+    <CommunicationSettings>
+      <SuccessPrompt></SuccessPrompt>
+      <CommandErrorPrompt></CommandErrorPrompt>
+      <ExecutionErrorPrompt></ExecutionErrorPrompt>
+      <UseOpcSync>true</UseOpcSync>
+    </CommunicationSettings>
+
+    <CommonCommands>
+      <!-- No remote/local command (use :SYSTem:LOCK for front panel lock). -->
+      <RemoteCommand></RemoteCommand>
+      <LocalCommand></LocalCommand>
+      <WaitCommand>*OPC?</WaitCommand>
+      <ValidationTolerance>0.05</ValidationTolerance>
+      <NbDecimalAfterPoint>3</NbDecimalAfterPoint>
+      <ChannelDisplayCommand>{Ch}:DISP {Value}</ChannelDisplayCommand>
+      <ChannelDisplayQuery>{Ch}:DISP?</ChannelDisplayQuery>
+      <VerticalScaleCommand>{Ch}:SCAL {Value}</VerticalScaleCommand>
+      <VerticalScaleQuery>{Ch}:SCAL?</VerticalScaleQuery>
+      <!-- Keysight OFFSet is in VOLTS (Tektronix POSition is in divisions). -->
+      <VerticalPositionCommand>{Ch}:OFFS {Value}</VerticalPositionCommand>
+      <VerticalPositionQuery>{Ch}:OFFS?</VerticalPositionQuery>
+      <CouplingCommand>{Ch}:COUP {Value}</CouplingCommand>
+      <CouplingQuery>{Ch}:COUP?</CouplingQuery>
+      <ChannelInvertCommand>{Ch}:INV {Value}</ChannelInvertCommand>
+      <ChannelInvertQuery>{Ch}:INV?</ChannelInvertQuery>
+      <!-- Bandwidth limit is 25 MHz on this model. -->
+      <ChannelBandwidthCommand>{Ch}:BWL {Value}</ChannelBandwidthCommand>
+      <ChannelBandwidthQuery>{Ch}:BWL?</ChannelBandwidthQuery>
+      <ChannelProbeCommand>{Ch}:PROB {Value}</ChannelProbeCommand>
+      <ChannelProbeQuery>{Ch}:PROB?</ChannelProbeQuery>
+      <TimebaseScaleCommand>TIM:SCAL {Value}</TimebaseScaleCommand>
+      <TimebaseScaleQuery>TIM:SCAL?</TimebaseScaleQuery>
+      <!-- Keysight POSition is a time in seconds (Tektronix HOR:POS is a percentage). -->
+      <TimebasePositionCommand>TIM:POS {Value}</TimebasePositionCommand>
+      <TimebasePositionQuery>TIM:POS?</TimebasePositionQuery>
+      <TriggerSourceCommand>TRIG:EDGE:SOUR {Value}</TriggerSourceCommand>
+      <TriggerSourceQuery>TRIG:EDGE:SOUR?</TriggerSourceQuery>
+      <TriggerSlopeCommand>TRIG:EDGE:SLOP {Value}</TriggerSlopeCommand>
+      <TriggerSlopeQuery>TRIG:EDGE:SLOP?</TriggerSlopeQuery>
+      <TriggerLevelCommand>TRIG:EDGE:LEV {Value}</TriggerLevelCommand>
+      <TriggerLevelQuery>TRIG:EDGE:LEV?</TriggerLevelQuery>
+      <!-- Keysight trigger sweep is AUTO or NORMal only; Single is the root command :SINGle (see Commands). -->
+      <TriggerModeCommand>TRIG:SWE {Value}</TriggerModeCommand>
+      <TriggerModeQuery>TRIG:SWE?</TriggerModeQuery>
+      <!-- HF reject and noise reject are separate commands (:TRIGger:HFReject, :TRIGger:NREJect), not listed here. -->
+      <TriggerCouplingCommand>TRIG:EDGE:COUP {Value}</TriggerCouplingCommand>
+      <TriggerCouplingQuery>TRIG:EDGE:COUP?</TriggerCouplingQuery>
+      <TriggerHoldoffCommand>TRIG:HOLD {Value}</TriggerHoldoffCommand>
+      <TriggerHoldoffQuery>TRIG:HOLD?</TriggerHoldoffQuery>
+      <TriggerTypeCommand>TRIG:MODE {Value}</TriggerTypeCommand>
+      <TriggerTypeQuery>TRIG:MODE?</TriggerTypeQuery>
+      <!-- Pulse width trigger = :TRIGger:GLITch on this scope. -->
+      <TriggerPulseSourceCommand>TRIG:GLIT:SOUR {Value}</TriggerPulseSourceCommand>
+      <TriggerPulseSourceQuery>TRIG:GLIT:SOUR?</TriggerPulseSourceQuery>
+      <TriggerPulsePolarityCommand>TRIG:GLIT:POL {Value}</TriggerPulsePolarityCommand>
+      <TriggerPulsePolarityQuery>TRIG:GLIT:POL?</TriggerPulsePolarityQuery>
+      <TriggerPulseWhenCommand>TRIG:GLIT:QUAL {Value}</TriggerPulseWhenCommand>
+      <TriggerPulseWhenQuery>TRIG:GLIT:QUAL?</TriggerPulseWhenQuery>
+      <!-- {When} = ScpiValue of the selected Pulse When (LESS or GRE): Keysight has one width command per qualifier. -->
+      <TriggerPulseWidthCommand>TRIG:GLIT:{When} {Value}</TriggerPulseWidthCommand>
+      <TriggerPulseWidthQuery>TRIG:GLIT:{When}?</TriggerPulseWidthQuery>
+      <TriggerPulseLevelCommand>TRIG:GLIT:LEV {Value}</TriggerPulseLevelCommand>
+      <TriggerPulseLevelQuery>TRIG:GLIT:LEV?</TriggerPulseLevelQuery>
+      <TriggerVideoSourceCommand>TRIG:TV:SOUR {Value}</TriggerVideoSourceCommand>
+      <TriggerVideoSourceQuery>TRIG:TV:SOUR?</TriggerVideoSourceQuery>
+      <TriggerVideoSyncCommand>TRIG:TV:MODE {Value}</TriggerVideoSyncCommand>
+      <TriggerVideoSyncQuery>TRIG:TV:MODE?</TriggerVideoSyncQuery>
+      <TriggerVideoPolarityCommand>TRIG:TV:POL {Value}</TriggerVideoPolarityCommand>
+      <TriggerVideoPolarityQuery>TRIG:TV:POL?</TriggerVideoPolarityQuery>
+      <TriggerVideoLineCommand>TRIG:TV:LINE {Value}</TriggerVideoLineCommand>
+      <TriggerVideoLineQuery>TRIG:TV:LINE?</TriggerVideoLineQuery>
+      <TriggerVideoStandardCommand>TRIG:TV:STAN {Value}</TriggerVideoStandardCommand>
+      <TriggerVideoStandardQuery>TRIG:TV:STAN?</TriggerVideoStandardQuery>
+      <!-- Run/stop are the root commands :RUN and :STOP (AcquireStates ScpiValue = RUN / STOP). No state query: read :OPERegister:CONDition? (bit 3 = running), see Queries. -->
+      <AcquireStateCommand>{Mode}</AcquireStateCommand>
+      <AcquireStateQuery></AcquireStateQuery>
+      <!-- Single acquisition is the root command :SINGle (AcquireStopAfterModes ScpiValue = RUN / SING). -->
+      <AcquireStopAfterCommand>{Value}</AcquireStopAfterCommand>
+      <AcquireStopAfterQuery></AcquireStopAfterQuery>
+      <AcquireModeCommand>ACQ:TYPE {Mode}</AcquireModeCommand>
+      <AcquireModeQuery>ACQ:TYPE?</AcquireModeQuery>
+      <AcquireNumAvgCommand>ACQ:COUN {Count}</AcquireNumAvgCommand>
+      <AcquireNumAvgQuery>ACQ:COUN?</AcquireNumAvgQuery>
+      <MeasureSourceCommand>MEAS:SOUR {Ch}</MeasureSourceCommand>
+      <!-- No "set type" command on Keysight: the type is part of the query. -->
+      <MeasureTypeCommand></MeasureTypeCommand>
+      <!-- {Value} is replaced by the selected MeasureParameters ScpiValue (e.g. VPP); the source comes from MEAS:SOUR. -->
+      <MeasureValueQuery>MEAS:{Value}?</MeasureValueQuery>
+      <!-- No unit query on Keysight: the unit is given by MeasureParameters Description. -->
+      <MeasureUnitsQuery></MeasureUnitsQuery>
+      <WaveformSourceCommand>WAV:SOUR {Ch}</WaveformSourceCommand>
+      <WaveformSourceQuery>WAV:SOUR?</WaveformSourceQuery>
+      <!-- No start/stop point commands: use :WAVeform:POINts. -->
+      <WaveformStartCommand></WaveformStartCommand>
+      <!-- Number of points (NORMal mode allows 100, 250, 500, 1000). -->
+      <WaveformStopCommand>WAV:POIN 1000</WaveformStopCommand>
+      <WaveformStartUploadCommand></WaveformStartUploadCommand>
+      <WaveformStopUploadCommand></WaveformStopUploadCommand>
+      <WaveformPreambleQuery>WAV:PRE?</WaveformPreambleQuery>
+      <WaveformDataQuery>WAV:DATA?</WaveformDataQuery>
+      <!-- Waveform upload to a reference memory is not available over SCPI on this scope. -->
+      <WaveformUploadAsciiCommand></WaveformUploadAsciiCommand>
+      <WaveformUploadBinaryCommand></WaveformUploadBinaryCommand>
+      <WaveformAsciiEncodingCommand>WAV:FORM ASC</WaveformAsciiEncodingCommand>
+      <WaveformAsciiWidthCommand></WaveformAsciiWidthCommand>
+      <!-- WORD = 16 bits (Tektronix RIBINARY width 2). -->
+      <WaveformBinaryEncodingCommand>WAV:FORM WORD</WaveformBinaryEncodingCommand>
+      <WaveformBinaryWidthCommand></WaveformBinaryWidthCommand>
+      <WaveformDestCommand></WaveformDestCommand>
+      <!-- Reference waveform save needs :SAVE:WMEMory:SOURce + :SAVE:WMEMory[:STARt] "file": not mapped. -->
+      <RefSaveCommand></RefSaveCommand>
+      <RefDisplayCommand>{Ref}:DISP {Value}</RefDisplayCommand>
+      <ChannelDisplayOnValue>1</ChannelDisplayOnValue>
+      <ChannelDisplayOffValue>0</ChannelDisplayOffValue>
+      <RefDisplayQuery>{Ref}:DISP?</RefDisplayQuery>
+      <RefSourceCommand>WAV:SOUR {Ref}</RefSourceCommand>
+      <MathDisplayCommand>FUNC:DISP {Value}</MathDisplayCommand>
+      <MathDisplayQuery>FUNC:DISP?</MathDisplayQuery>
+      <!-- MathDefinitions ScpiValue is a compound command (SOUR1 ..;SOUR2 ..;OPER ..), QueryValue is the :FUNCtion:OPERation? answer. -->
+      <MathDefineCommand>FUNC:{Value}</MathDefineCommand>
+      <MathDefineQuery>FUNC:OPER?</MathDefineQuery>
+      <MathVerticalScaleCommand>FUNC:SCAL {Value}</MathVerticalScaleCommand>
+      <MathVerticalScaleQuery>FUNC:SCAL?</MathVerticalScaleQuery>
+      <MathVerticalPositionCommand>FUNC:OFFS {Value}</MathVerticalPositionCommand>
+      <MathVerticalPositionQuery>FUNC:OFFS?</MathVerticalPositionQuery>
+      <FftDisplayCommand>FFT:DISP {Value}</FftDisplayCommand>
+      <FftDisplayQuery>FFT:DISP?</FftDisplayQuery>
+      <FftSourceCommand>FFT:SOUR1 {Value}</FftSourceCommand>
+      <FftSourceQuery>FFT:SOUR1?</FftSourceQuery>
+      <FftWindowCommand>FFT:WIND {Value}</FftWindowCommand>
+      <FftWindowQuery>FFT:WIND?</FftWindowQuery>
+      <FftVerticalUnitCommand>FFT:VTYP {Value}</FftVerticalUnitCommand>
+      <FftVerticalUnitQuery>FFT:VTYP?</FftVerticalUnitQuery>
+      <FftSourceWaveformCommand></FftSourceWaveformCommand>
+      <FftSourceWaveformQuery></FftSourceWaveformQuery>
+      <FftVerticalScaleCommand>FFT:SCAL {Value}</FftVerticalScaleCommand>
+      <FftVerticalScaleQuery>FFT:SCAL?</FftVerticalScaleQuery>
+      <FftVerticalPositionCommand>FFT:OFFS {Value}</FftVerticalPositionCommand>
+      <FftVerticalPositionQuery>FFT:OFFS?</FftVerticalPositionQuery>
+      <!-- Keysight FFT horizontal axis is SPAN / CENTer in Hz (not a zoom factor): see CommandsWithParam FftSpan / FftCenter. -->
+      <FftHorizontalScaleCommand></FftHorizontalScaleCommand>
+      <FftHorizontalScaleQuery></FftHorizontalScaleQuery>
+      <FftHorizontalPositionCommand></FftHorizontalPositionCommand>
+      <FftHorizontalPositionQuery></FftHorizontalPositionQuery>
+      <!-- Zoom = timebase WINDow mode (ZoomState ScpiValue WIND / MAIN). -->
+      <ZoomStateCommand>TIM:MODE {Value}</ZoomStateCommand>
+      <ZoomStateQuery>TIM:MODE?</ZoomStateQuery>
+      <ZoomModeCommand></ZoomModeCommand>
+      <ZoomModeQuery></ZoomModeQuery>
+      <!-- Keysight zoom is an absolute window scale: see CommandsWithParam ZoomHorizontalScale. -->
+      <ZoomFactorCommand></ZoomFactorCommand>
+      <ZoomFactorQuery></ZoomFactorQuery>
+      <ZoomHorizontalScaleQuery>TIM:WIND:SCAL?</ZoomHorizontalScaleQuery>
+      <ZoomHorizontalPositionCommand>TIM:WIND:POS {Value}</ZoomHorizontalPositionCommand>
+      <ZoomHorizontalPositionQuery>TIM:WIND:POS?</ZoomHorizontalPositionQuery>
+      <!-- MANual shows X and Y cursors together: VBars and HBars share the same ScpiValue. -->
+      <CursorFunctionCommand>MARK:MODE {Value}</CursorFunctionCommand>
+      <CursorFunctionQuery>MARK:MODE?</CursorFunctionQuery>
+      <CursorSourceCommand>MARK:X1Y1 {Value};:MARK:X2Y2 {Value}</CursorSourceCommand>
+      <CursorSourceQuery>MARK:X1Y1?</CursorSourceQuery>
+      <CursorVBar1PositionCommand>MARK:X1P {Value}</CursorVBar1PositionCommand>
+      <CursorVBar1PositionQuery>MARK:X1P?</CursorVBar1PositionQuery>
+      <CursorVBar2PositionCommand>MARK:X2P {Value}</CursorVBar2PositionCommand>
+      <CursorVBar2PositionQuery>MARK:X2P?</CursorVBar2PositionQuery>
+      <CursorVBarDeltaTimeQuery>MARK:XDEL?</CursorVBarDeltaTimeQuery>
+      <!-- No 1/delta-X query on Keysight. -->
+      <CursorVBarDeltaFreqQuery></CursorVBarDeltaFreqQuery>
+      <CursorHBar1PositionCommand>MARK:Y1P {Value}</CursorHBar1PositionCommand>
+      <CursorHBar1PositionQuery>MARK:Y1P?</CursorHBar1PositionQuery>
+      <CursorHBar2PositionCommand>MARK:Y2P {Value}</CursorHBar2PositionCommand>
+      <CursorHBar2PositionQuery>MARK:Y2P?</CursorHBar2PositionQuery>
+      <CursorHBarDeltaQuery>MARK:YDEL?</CursorHBarDeltaQuery>
+      <CursorFftPosition1Command>MARK:X1P {Value}</CursorFftPosition1Command>
+      <CursorFftPosition1Query>MARK:X1P?</CursorFftPosition1Query>
+      <CursorFftPosition2Command>MARK:X2P {Value}</CursorFftPosition2Command>
+      <CursorFftPosition2Query>MARK:X2P?</CursorFftPosition2Query>
+      <CursorFftAmplitude1Query>MARK:Y1P?</CursorFftAmplitude1Query>
+      <CursorFftAmplitude2Query>MARK:Y2P?</CursorFftAmplitude2Query>
+      <CursorFftDeltaFreqQuery>MARK:XDEL?</CursorFftDeltaFreqQuery>
+      <CursorFftDeltaAmpQuery>MARK:YDEL?</CursorFftDeltaAmpQuery>
+      <CursorHBarUnitsQuery>MARK:YUN?</CursorHBarUnitsQuery>
+      <CursorVBarUnitsCommand>MARK:XUN {Value}</CursorVBarUnitsCommand>
+      <CursorVBarUnitsQuery>MARK:XUN?</CursorVBarUnitsQuery>
+      <CursorQuery>MARK:MODE?</CursorQuery>
+      <CursorHBarsQuery></CursorHBarsQuery>
+      <CursorVBarsQuery></CursorVBarsQuery>
+      <!-- EDUX1052A has no mask/limit test: all limit test commands are unsupported. -->
+      <LimitTestEnableCommand></LimitTestEnableCommand>
+      <LimitTestDisableCommand></LimitTestDisableCommand>
+      <LimitTestStateQuery></LimitTestStateQuery>
+      <LimitTestSourceCommand></LimitTestSourceCommand>
+      <LimitTestVerticalCommand></LimitTestVerticalCommand>
+      <LimitTestHorizontalCommand></LimitTestHorizontalCommand>
+      <LimitTestSaveSourceCommand></LimitTestSaveSourceCommand>
+      <LimitTestTemplateSourceCommand></LimitTestTemplateSourceCommand>
+      <LimitTestPassQuery></LimitTestPassQuery>
+      <LimitTestFailQuery></LimitTestFailQuery>
+      <LimitTestTotalQuery></LimitTestTotalQuery>
+      <LimitTestSaveFirstSourceCommand></LimitTestSaveFirstSourceCommand>
+      <LimitTestDualSourceCommand></LimitTestDualSourceCommand>
+      <LimitTestSaveSecSourceCommand></LimitTestSaveSecSourceCommand>
+      <LimitTestTemplateApplyCommand></LimitTestTemplateApplyCommand>
+      <LimitTestVerticalQuery></LimitTestVerticalQuery>
+      <LimitTestHorizontalQuery></LimitTestHorizontalQuery>
+      <!-- Keysight only supports vectors (:DISPlay:VECTors ON). -->
+      <DisplayTypeCommand></DisplayTypeCommand>
+      <DisplayTypeQuery></DisplayTypeQuery>
+      <DisplayPersistCommand>DISP:PERS {Value}</DisplayPersistCommand>
+      <DisplayPersistQuery>DISP:PERS?</DisplayPersistQuery>
+      <!-- YT = MAIN, XY = XY (shares :TIMebase:MODE with the zoom state). -->
+      <DisplayFormatCommand>TIM:MODE {Value}</DisplayFormatCommand>
+      <DisplayFormatQuery>TIM:MODE?</DisplayFormatQuery>
+      <CounterFreqQuery>MEAS:COUN?</CounterFreqQuery>
+      <!-- The counter is a measurement on Keysight: no on/off state. -->
+      <CounterStateCommand></CounterStateCommand>
+      <CounterStateQuery></CounterStateQuery>
+      <CounterLevelCommand></CounterLevelCommand>
+      <CounterLevelQuery></CounterLevelQuery>
+      <CounterValueQuery>MEAS:COUN? {ScpiValue}</CounterValueQuery>
+      <SetupSaveInternalCommand>*SAV {Value}</SetupSaveInternalCommand>
+      <SetupRecallInternalCommand>*RCL {Value}</SetupRecallInternalCommand>
+      <!-- Value is a quoted file name, e.g. "setup1.scp". -->
+      <SetupSaveUsbCommand>SAVE:SET:STAR {Value}</SetupSaveUsbCommand>
+      <SetupRecallUsbCommand>REC:SET:STAR {Value}</SetupRecallUsbCommand>
+      <SelectCommandTemplate>{ScpiValue}:DISP {Value}</SelectCommandTemplate>
+      <SelectQueryTemplate>{ScpiValue}:DISP?</SelectQueryTemplate>
+      <!-- Trend plot is Tektronix-specific: unsupported. -->
+      <TrendPlotQuery></TrendPlotQuery>
+      <TrendPlotStateCommand></TrendPlotStateCommand>
+      <TrendPlotStateQuery></TrendPlotStateQuery>
+      <TrendPlotTimeQuery></TrendPlotTimeQuery>
+      <TrendPlotSourceCommand></TrendPlotSourceCommand>
+      <TrendPlotSourceQuery></TrendPlotSourceQuery>
+      <TrendPlotTypeCommand></TrendPlotTypeCommand>
+      <TrendPlotTypeQuery></TrendPlotTypeQuery>
+      <TrendPlotAvgQuery></TrendPlotAvgQuery>
+      <TrendPlotMaxQuery></TrendPlotMaxQuery>
+      <TrendPlotMinQuery></TrendPlotMinQuery>
+      <TrendPlotScaleQuery></TrendPlotScaleQuery>
+      <TrendPlotScaleMaxQuery></TrendPlotScaleMaxQuery>
+      <TrendPlotScaleMinQuery></TrendPlotScaleMinQuery>
+      <TrendPlotUnitsQuery></TrendPlotUnitsQuery>
+    </CommonCommands>
+
+    <SelectSources>
+      <Source Name="FFT" Alias="FFT" ScpiValue="FFT" />
+      <Source Name="Ch1" Alias="Ch1" ScpiValue="CHAN1" />
+      <Source Name="Ch2" Alias="Ch2" ScpiValue="CHAN2" />
+      <Source Name="Math" Alias="Math" ScpiValue="FUNC" />
+      <Source Name="RefA" Alias="RefA" ScpiValue="WMEM1" />
+      <Source Name="RefB" Alias="RefB" ScpiValue="WMEM2" />
+    </SelectSources>
+
+    <Channels>
+      <Channel Name="CH1" Alias="CH1" ScpiValue="CHAN1" Description="Channel name for vertical setup" />
+      <Channel Name="CH2" Alias="CH2" ScpiValue="CHAN2" Description="Channel name for vertical setup" />
+    </Channels>
+
+    <ChannelInvertStates>
+      <Definition Name="On" Alias="On" ScpiValue="ON" QueryValue="1" Description="Invert waveform vertically" />
+      <Definition Name="Off" Alias="Off" ScpiValue="OFF" QueryValue="0" Description="Normal waveform display" />
+    </ChannelInvertStates>
+
+    <ChannelBandwidthStates>
+      <Definition Name="On" Alias="On" ScpiValue="ON" QueryValue="1" Description="ON limits the channel bandwidth to 25 MHz." />
+      <Definition Name="Off" Alias="Off" ScpiValue="OFF" QueryValue="0" Description="OFF sets the channel bandwidth to the full bandwidth of the oscilloscope." />
+    </ChannelBandwidthStates>
+
+    <ChannelStates>
+      <Definition Name="On" Alias="On" ScpiValue="ON" QueryValue="1" Description="Channel display on" />
+      <Definition Name="Off" Alias="Off" ScpiValue="OFF" QueryValue="0" Description="Channel display off" />
+    </ChannelStates>
+
+    <MathDisplayStates>
+      <Definition Name="On" Alias="On" ScpiValue="ON" QueryValue="1" Description="Enable math waveform display" />
+      <Definition Name="Off" Alias="Off" ScpiValue="OFF" QueryValue="0" Description="Disable math waveform display" />
+    </MathDisplayStates>
+
+    <FftDisplayStates>
+      <Definition Name="On" Alias="On" ScpiValue="ON" QueryValue="1" Description="Enable FFT waveform display" />
+      <Definition Name="Off" Alias="Off" ScpiValue="OFF" QueryValue="0" Description="Disable FFT waveform display" />
+    </FftDisplayStates>
+
+    <RefDisplayStates>
+      <Definition Name="On" Alias="On" ScpiValue="ON" QueryValue="1" Description="Enable Reference waveform display" />
+      <Definition Name="Off" Alias="Off" ScpiValue="OFF" QueryValue="0" Description="Disable Reference waveform display" />
+    </RefDisplayStates>
+
+    <CounterStates>
+      <!-- not supported on this model -->
+    </CounterStates>
+
+    <CounterChannels>
+      <Channel Name="Ch1" Alias="Ch1" ScpiValue="CHAN1" />
+      <Channel Name="Ch2" Alias="Ch2" ScpiValue="CHAN2" />
+    </CounterChannels>
+
+    <LimitChannels>
+      <!-- not supported on this model -->
+    </LimitChannels>
+
+    <AcquireStates>
+      <State Name="On" Alias="On" ScpiValue="RUN" />
+      <State Name="Off" Alias="Off" ScpiValue="STOP" />
+      <State Name="Run" Alias="Run" ScpiValue="RUN" />
+      <State Name="Stop" Alias="Stop" ScpiValue="STOP" />
+    </AcquireStates>
+
+    <AcquireStopAfterModes>
+      <Mode Name="RunStop" Alias="RunStop" ScpiValue="RUN" />
+      <Mode Name="Sequence" Alias="Sequence" ScpiValue="SING" />
+    </AcquireStopAfterModes>
+
+    <RefMemories>
+      <Ref Name="WMEM1" Alias="REFA" ScpiValue="WMEM1" Description="Reference memory slot A (WMEMory1)" />
+      <Ref Name="WMEM2" Alias="REFB" ScpiValue="WMEM2" Description="Reference memory slot B (WMEMory2)" />
+    </RefMemories>
+
+    <AcquireModes>
+      <Mode Name="Sample" Alias="Sample" ScpiValue="NORM" Description="Sample" />
+      <Mode Name="Peak Detect" Alias="Peak Detect" ScpiValue="PEAK" Description="Peak Detect" />
+      <Mode Name="Average" Alias="Average" ScpiValue="AVER" Description="Average" />
+      <Mode Name="High Resolution" Alias="High Resolution" ScpiValue="HRES" Description="High resolution (Keysight only)" />
+    </AcquireModes>
+
+    <CouplingModes>
+      <Mode Name="DC" Alias="DC" ScpiValue="DC" Description="DC coupling — passes all frequencies including DC" />
+      <Mode Name="AC" Alias="AC" ScpiValue="AC" Description="AC coupling — blocks DC component" />
+    </CouplingModes>
+
+    <MathDefinitions>
+      <Definition Name="CH1 + CH2" Alias="CH1 + CH2" ScpiValue="SOUR1 CHAN1;SOUR2 CHAN2;OPER ADD" QueryValue="ADD" Description="Sum of Channel 1 and Channel 2" />
+      <Definition Name="CH1 - CH2" Alias="CH1 - CH2" ScpiValue="SOUR1 CHAN1;SOUR2 CHAN2;OPER SUBT" QueryValue="SUBT" Description="Channel 1 minus Channel 2" />
+      <Definition Name="CH2 - CH1" Alias="CH2 - CH1" ScpiValue="SOUR1 CHAN2;SOUR2 CHAN1;OPER SUBT" QueryValue="SUBT" Description="Channel 2 minus Channel 1" />
+      <Definition Name="CH1 x CH2" Alias="CH1 x CH2" ScpiValue="SOUR1 CHAN1;SOUR2 CHAN2;OPER MULT" QueryValue="MULT" Description="Channel 1 multiply Channel 2" />
+    </MathDefinitions>
+
+    <TrendPlotSources>
+      <!-- not supported on this model -->
+    </TrendPlotSources>
+
+    <TriggerSources>
+      <Source Name="CH1" Alias="CH1" ScpiValue="CHAN1" Description="Trigger on Channel 1" />
+      <Source Name="CH2" Alias="CH2" ScpiValue="CHAN2" Description="Trigger on Channel 2" />
+      <Source Name="EXT" Alias="EXT" ScpiValue="EXT" Description="External trigger input" />
+      <Source Name="AC LINE" Alias="AC LINE" ScpiValue="LINE" Description="Trigger on AC line frequency" />
+    </TriggerSources>
+
+    <TriggerSlopes>
+      <Slope Name="Rise" Alias="Rise" ScpiValue="POS" Description="Trigger on rising edge" />
+      <Slope Name="Fall" Alias="Fall" ScpiValue="NEG" Description="Trigger on falling edge" />
+      <Slope Name="Either" Alias="Either" ScpiValue="EITH" Description="Trigger on either edge (Keysight only)" />
+    </TriggerSlopes>
+
+    <TriggerModes>
+      <Mode Name="Auto" Alias="Auto" ScpiValue="AUTO" Description="Triggers automatically even without a valid trigger event" />
+      <Mode Name="Normal" Alias="Normal" ScpiValue="NORM" Description="Triggers only on valid trigger events" />
+    </TriggerModes>
+
+    <TriggerCouplings>
+      <Coupling Name="DC" Alias="DC" ScpiValue="DC" Description="DC coupling — all frequencies pass" />
+      <Coupling Name="AC" Alias="AC" ScpiValue="AC" Description="AC coupling — blocks DC component" />
+      <Coupling Name="LF Rej" Alias="LF Rej" ScpiValue="LFR" Description="Low-frequency rejection filter" />
+    </TriggerCouplings>
+
+    <TriggerTypes>
+      <Type Name="Edge" Alias="Edge" ScpiValue="EDGE" Description="Trigger on a signal edge crossing the threshold" />
+      <Type Name="Video" Alias="Video" ScpiValue="TV" Description="Trigger on NTSC, PAL, PAL-M or SECAM video sync pulses" />
+      <Type Name="Pulse" Alias="Pulse" ScpiValue="GLIT" Description="Trigger on a pulse width condition (GLITch)" />
+    </TriggerTypes>
+
+    <PulseTriggerPolarities>
+      <Polarity Name="Positive" Alias="Positive" ScpiValue="POS" Description="Trigger on positive (high) pulse" />
+      <Polarity Name="Negative" Alias="Negative" ScpiValue="NEG" Description="Trigger on negative (low) pulse" />
+    </PulseTriggerPolarities>
+
+    <PulseTriggerWhens>
+      <When Name="Less Than" Alias="Less Than" ScpiValue="LESS" Description="Trigger on pulses narrower than the specified width" />
+      <When Name="Greater Than" Alias="Greater Than" ScpiValue="GRE" Description="Trigger on pulses wider than the specified width" />
+    </PulseTriggerWhens>
+
+    <VideoTriggerSyncs>
+      <Sync Name="All Lines" Alias="All Lines" ScpiValue="ALIN" Description="Trigger on all lines" />
+      <Sync Name="All Fields" Alias="All Fields" ScpiValue="AFI" Description="Trigger on all fields" />
+      <Sync Name="Odd Field" Alias="Odd Field" ScpiValue="FIE1" Description="Trigger on field 1" />
+      <Sync Name="Even Field" Alias="Even Field" ScpiValue="FIE2" Description="Trigger on field 2" />
+      <Sync Name="Line Num" Alias="Line Num" ScpiValue="LFI1" Description="Trigger on a specific line number of field 1 (:TRIGger:TV:LINE)" />
+    </VideoTriggerSyncs>
+
+    <VideoTriggerPolarities>
+      <Polarity Name="Normal" Alias="Normal" ScpiValue="POS" Description="Positive sync — standard video" />
+      <Polarity Name="Inverted" Alias="Inverted" ScpiValue="NEG" Description="Negative sync — inverted video" />
+    </VideoTriggerPolarities>
+
+    <VideoStandards>
+      <Standard Name="NTSC" Alias="NTSC" ScpiValue="NTSC" Description="525-line, 60 Hz (North America, Japan)" />
+      <Standard Name="PAL" Alias="PAL" ScpiValue="PAL" Description="625-line, 50 Hz (Europe, Asia)" />
+      <Standard Name="PALM" Alias="PALM" ScpiValue="PALM" Description="PAL-M (Keysight only)" />
+      <Standard Name="SECAM" Alias="SECAM" ScpiValue="SEC" Description="SECAM (Keysight only)" />
+    </VideoStandards>
+
+    <FftWindows>
+      <Window Name="Rectangular" Alias="Rectangular" ScpiValue="RECT" Description="No windowing — best frequency resolution, high spectral leakage" />
+      <Window Name="Hanning" Alias="Hanning" ScpiValue="HANN" Description="Good for continuous signals — smooth roll-off" />
+      <Window Name="Flattop" Alias="Flattop" ScpiValue="FLAT" Description="Best magnitude accuracy" />
+      <Window Name="Blackman-Harris" Alias="Blackman-Harris" ScpiValue="BHAR" Description="Lowest spectral leakage (Keysight only)" />
+    </FftWindows>
+
+    <FftVerticalUnits>
+      <Unit Name="dBV RMS" Alias="dBV RMS" ScpiValue="DEC" Description="Decibels relative to 1 V RMS" />
+      <Unit Name="Linear RMS" Alias="Linear RMS" ScpiValue="VRMS" Description="Linear RMS volts" />
+    </FftVerticalUnits>
+
+    <ZoomState>
+      <Mode Name="On" Alias="On" ScpiValue="WIND" Description="Enable zoom window (timebase WINDow mode)" />
+      <Mode Name="Off" Alias="Off" ScpiValue="MAIN" Description="Disable zoom window (timebase MAIN mode)" />
+    </ZoomState>
+
+    <ZoomFactor>
+      <!-- not supported on this model -->
+    </ZoomFactor>
+
+    <ProbeAttenuation>
+      <Unit Name="X1" Alias="X1" ScpiValue="1" Description="X1 attenuation factor" />
+      <Unit Name="X10" Alias="X10" ScpiValue="10" Description="X10 attenuation factor" />
+      <Unit Name="X20" Alias="X20" ScpiValue="20" Description="X20 attenuation factor" />
+      <Unit Name="X50" Alias="X50" ScpiValue="50" Description="X50 attenuation factor" />
+      <Unit Name="X100" Alias="X100" ScpiValue="100" Description="X100 attenuation factor" />
+      <Unit Name="X500" Alias="X500" ScpiValue="500" Description="X500 attenuation factor" />
+      <Unit Name="X1000" Alias="X1000" ScpiValue="1000" Description="X1000 attenuation factor" />
+    </ProbeAttenuation>
+
+    <AverageNumber>
+      <Unit Name="4" Alias="4" ScpiValue="4" Description="4 Samples" />
+      <Unit Name="16" Alias="16" ScpiValue="16" Description="16 Samples" />
+      <Unit Name="64" Alias="64" ScpiValue="64" Description="64 Samples" />
+      <Unit Name="128" Alias="128" ScpiValue="128" Description="128 Samples" />
+    </AverageNumber>
+
+    <FftSourceWfm>
+      <!-- not supported on this model -->
+    </FftSourceWfm>
+
+    <FftZoomFactors>
+      <!-- not supported on this model -->
+    </FftZoomFactors>
+
+    <ZoomMode>
+      <!-- not supported on this model -->
+    </ZoomMode>
+
+    <CursorSources>
+      <Source Name="Ch1" Alias="Ch1" ScpiValue="CHAN1" Description="Channel 1" />
+      <Source Name="Ch2" Alias="Ch2" ScpiValue="CHAN2" Description="Channel 2" />
+      <Source Name="Math" Alias="Math" ScpiValue="FUNC" Description="Math waveform" />
+      <Source Name="FFT" Alias="FFT" ScpiValue="FFT" Description="FFT waveform" />
+      <Source Name="RefA" Alias="RefA" ScpiValue="WMEM1" Description="Reference waveform A" />
+      <Source Name="RefB" Alias="RefB" ScpiValue="WMEM2" Description="Reference waveform B" />
+    </CursorSources>
+
+    <CursorFunctions>
+      <Function Name="Off" Alias="Off" ScpiValue="OFF" Description="Cursors disabled" />
+      <Function Name="VBars" Alias="VBars" ScpiValue="MAN" Description="Manual cursors — X cursors (ΔT and 1/ΔT); Y cursors are shown too" />
+      <Function Name="HBars" Alias="HBars" ScpiValue="MAN" Description="Manual cursors — Y cursors (ΔV); X cursors are shown too" />
+    </CursorFunctions>
+
+    <VBarUnits>
+      <Unit Name="Seconds" Alias="Seconds" ScpiValue="SEC" QueryValue="SEC" Description="Time-domain — cursor positions and ΔT in seconds" />
+      <Unit Name="Hertz" Alias="Hertz" ScpiValue="HERT" QueryValue="HERT" Description="FFT / frequency mode — cursor positions and Δfreq in Hz" />
+    </VBarUnits>
+
+    <DisplayTypes>
+      <!-- not supported on this model -->
+    </DisplayTypes>
+
+    <DisplayPersists>
+      <Definition Name="Off" Alias="Off" ScpiValue="MIN" QueryValue="MIN" Description="Minimum persistence" />
+      <Definition Name="1 sec" Alias="1 sec" ScpiValue="1" QueryValue="1" Description="1 second persistence" />
+      <Definition Name="2 sec" Alias="2 sec" ScpiValue="2" QueryValue="2" Description="2 second persistence" />
+      <Definition Name="5 sec" Alias="5 sec" ScpiValue="5" QueryValue="5" Description="5 second persistence" />
+      <Definition Name="Infinite" Alias="Infinite" ScpiValue="INF" QueryValue="INF" Description="Infinite persistence" />
+    </DisplayPersists>
+
+    <DisplayFormats>
+      <Definition Name="YT" Alias="YT" ScpiValue="MAIN" Description="Voltage vs Time (normal mode)" />
+      <Definition Name="XY" Alias="XY" ScpiValue="XY" Description="Channel 1 vs Channel 2" />
+    </DisplayFormats>
+
+    <TrendPlotStates>
+      <!-- not supported on this model -->
+    </TrendPlotStates>
+
+    <TrendPlotChannels>
+      <!-- not supported on this model -->
+    </TrendPlotChannels>
+
+    <TimebaseDivisions>
+      <Division Name="5 ns/div" Alias="5 ns/div" ScpiValue="5E-9" Description="5 ns per division" />
+      <Division Name="10 ns/div" Alias="10 ns/div" ScpiValue="10E-9" Description="10 ns per division" />
+      <Division Name="20 ns/div" Alias="20 ns-25 ns/div" ScpiValue="20E-9" Description="20 ns per division" />
+      <Division Name="50 ns/div" Alias="50 ns/div" ScpiValue="50E-9" Description="50 ns per division" />
+      <Division Name="100 ns/div" Alias="100 ns/div" ScpiValue="100E-9" Description="100 ns per division" />
+      <Division Name="200 ns/div" Alias="200 ns-250 ns/div" ScpiValue="200E-9" Description="200 ns per division" />
+      <Division Name="500 ns/div" Alias="500 ns/div" ScpiValue="500E-9" Description="500 ns per division" />
+      <Division Name="1 us/div" Alias="1 us/div" ScpiValue="1E-6" Description="1 us per division" />
+      <Division Name="2 us/div" Alias="2 us-2.5 us/div" ScpiValue="2E-6" Description="2 us per division" />
+      <Division Name="5 us/div" Alias="5 us/div" ScpiValue="5E-6" Description="5 us per division" />
+      <Division Name="10 us/div" Alias="10 us/div" ScpiValue="10E-6" Description="10 us per division" />
+      <Division Name="20 us/div" Alias="20 us-25 us/div" ScpiValue="20E-6" Description="20 us per division" />
+      <Division Name="50 us/div" Alias="50 us/div" ScpiValue="50E-6" Description="50 us per division" />
+      <Division Name="100 us/div" Alias="100 us/div" ScpiValue="100E-6" Description="100 us per division" />
+      <Division Name="200 us/div" Alias="200 us-250 us/div" ScpiValue="200E-6" Description="200 us per division" />
+      <Division Name="500 us/div" Alias="500 us/div" ScpiValue="500E-6" Description="500 us per division" />
+      <Division Name="1 ms/div" Alias="1 ms/div" ScpiValue="1E-3" Description="1 ms per division" />
+      <Division Name="2 ms/div" Alias="2 ms-2.5 ms/div" ScpiValue="2E-3" Description="2 ms per division" />
+      <Division Name="5 ms/div" Alias="5 ms/div" ScpiValue="5E-3" Description="5 ms per division" />
+      <Division Name="10 ms/div" Alias="10 ms/div" ScpiValue="10E-3" Description="10 ms per division" />
+      <Division Name="20 ms/div" Alias="20 ms-25 ms/div" ScpiValue="20E-3" Description="20 ms per division" />
+      <Division Name="50 ms/div" Alias="50 ms/div" ScpiValue="50E-3" Description="50 ms per division" />
+      <Division Name="100 ms/div" Alias="100 ms/div" ScpiValue="100E-3" Description="100 ms per division" />
+      <Division Name="200 ms/div" Alias="200 ms-250 ms/div" ScpiValue="200E-3" Description="200 ms per division" />
+      <Division Name="500 ms/div" Alias="500 ms/div" ScpiValue="500E-3" Description="500 ms per division" />
+      <Division Name="1 s/div" Alias="1 s/div" ScpiValue="1" Description="1 s per division" />
+      <Division Name="2 s/div" Alias="2 s-2.5 s/div" ScpiValue="2" Description="2 s per division" />
+      <Division Name="5 s/div" Alias="5 s/div" ScpiValue="5" Description="5 s per division" />
+      <Division Name="10 s/div" Alias="10 s/div" ScpiValue="10" Description="10 s per division" />
+      <Division Name="20 s/div" Alias="20 s-25 s/div" ScpiValue="20" Description="20 s per division" />
+      <Division Name="50 s/div" Alias="50 s/div" ScpiValue="50" Description="50 s per division" />
+    </TimebaseDivisions>
+
+    <VoltageDivisions>
+      <Division Name="1 mV/div" Alias="1 mV/div" ScpiValue="1E-3" Description="1 mV per division" />
+      <Division Name="2 mV/div" Alias="2 mV/div" ScpiValue="2E-3" Description="2 mV per division" />
+      <Division Name="5 mV/div" Alias="5 mV/div" ScpiValue="5E-3" Description="5 mV per division" />
+      <Division Name="10 mV/div" Alias="10 mV/div" ScpiValue="10E-3" Description="10 mV per division" />
+      <Division Name="20 mV/div" Alias="20 mV/div" ScpiValue="20E-3" Description="20 mV per division" />
+      <Division Name="50 mV/div" Alias="50 mV/div" ScpiValue="50E-3" Description="50 mV per division" />
+      <Division Name="100 mV/div" Alias="100 mV/div" ScpiValue="100E-3" Description="100 mV per division" />
+      <Division Name="200 mV/div" Alias="200 mV/div" ScpiValue="200E-3" Description="200 mV per division" />
+      <Division Name="500 mV/div" Alias="500 mV/div" ScpiValue="500E-3" Description="500 mV per division" />
+      <Division Name="1 V/div" Alias="1 V/div" ScpiValue="1" Description="1 V per division" />
+      <Division Name="2 V/div" Alias="2 V/div" ScpiValue="2" Description="2 V per division" />
+      <Division Name="5 V/div" Alias="5 V/div" ScpiValue="5" Description="5 V per division" />
+    </VoltageDivisions>
+
+    <MathDivisions>
+      <Division Name="100 mV/div" Alias="100 mV/div" ScpiValue="100E-3" />
+      <Division Name="200 mV/div" Alias="200 mV/div" ScpiValue="200E-3" />
+      <Division Name="500 mV/div" Alias="500 mV/div" ScpiValue="500E-3" />
+      <Division Name="1 V/div" Alias="1 V/div" ScpiValue="1" />
+      <Division Name="2 V/div" Alias="2 V/div" ScpiValue="2" />
+      <Division Name="5 V/div" Alias="5 V/div" ScpiValue="5" />
+      <Division Name="10 V/div" Alias="10 V/div" ScpiValue="10" />
+      <Division Name="20 V/div" Alias="20 V/div" ScpiValue="20" />
+      <Division Name="50 V/div" Alias="50 V/div" ScpiValue="50" />
+      <Division Name="100 V/div" Alias="100 V/div" ScpiValue="100" />
+      <Division Name="200 V/div" Alias="200 V/div" ScpiValue="200" />
+      <Division Name="500 V/div" Alias="500 V/div" ScpiValue="500" />
+      <Division Name="1000 V/div" Alias="1000 V/div" ScpiValue="1000" />
+    </MathDivisions>
+
+    <MeasureParameters>
+      <Parameter Name="Amplitude" Alias="Amplitude" ScpiValue="VAMPlitude" Description="V" />
+      <Parameter Name="Peak-Peak" Alias="Peak-Peak" ScpiValue="VPP" Description="V" />
+      <Parameter Name="RMS" Alias="RMS" ScpiValue="VRMS" Description="V" />
+      <Parameter Name="High" Alias="High" ScpiValue="VTOP" Description="V" />
+      <Parameter Name="Low" Alias="Low" ScpiValue="VBASe" Description="V" />
+      <Parameter Name="Max" Alias="Max" ScpiValue="VMAX" Description="V" />
+      <Parameter Name="Min" Alias="Min" ScpiValue="VMIN" Description="V" />
+      <Parameter Name="Mean" Alias="Mean" ScpiValue="VAVerage" Description="V" />
+      <Parameter Name="Std Dev" Alias="Std Dev" ScpiValue="SDEViation" Description="V" />
+      <Parameter Name="Frequency" Alias="Frequency" ScpiValue="FREQuency" Description="Hz" />
+      <Parameter Name="Period" Alias="Period" ScpiValue="PERiod" Description="s" />
+      <Parameter Name="Rise Time" Alias="Rise Time" ScpiValue="RISetime" Description="s" />
+      <Parameter Name="Fall Time" Alias="Fall Time" ScpiValue="FALLtime" Description="s" />
+      <Parameter Name="Pos Width" Alias="Pos Width" ScpiValue="PWIDth" Description="s" />
+      <Parameter Name="Neg Width" Alias="Neg Width" ScpiValue="NWIDth" Description="s" />
+      <Parameter Name="Pos Duty Cycle" Alias="Pos Duty Cycle" ScpiValue="DUTYcycle" Description="%" />
+      <Parameter Name="Neg Duty Cycle" Alias="Neg Duty Cycle" ScpiValue="NDUTy" Description="%" />
+      <Parameter Name="Pos Overshoot" Alias="Pos Overshoot" ScpiValue="OVERshoot" Description="%" />
+      <Parameter Name="Preshoot" Alias="Preshoot" ScpiValue="PREShoot" Description="%" />
+      <Parameter Name="Phase" Alias="Phase" ScpiValue="PHASe" Description="°" />
+      <Parameter Name="Delay" Alias="Delay" ScpiValue="DELay" Description="s" />
+      <Parameter Name="Pos Pulse Count" Alias="Pos Pulse Count" ScpiValue="PPULses" />
+      <Parameter Name="Neg Pulse Count" Alias="Neg Pulse Count" ScpiValue="NPULses" />
+      <Parameter Name="Rise Edge Count" Alias="Rise Edge Count" ScpiValue="PEDGes" />
+      <Parameter Name="Fall Edge Count" Alias="Fall Edge Count" ScpiValue="NEDGes" />
+      <Parameter Name="Bit Rate" Alias="Bit Rate" ScpiValue="BRATe" Description="Hz" />
+    </MeasureParameters>
+
+    <TrendPlotTypes>
+      <!-- not supported on this model -->
+    </TrendPlotTypes>
+
+    <Commands>
+      <Command Name="TRIG:FORC" Alias="Force Trigger" Scpi="TRIG:FORC" Description="Forces a trigger event to occur." />
+      <Command Name="*RST" Alias="Reset" Scpi="*RST" Description="Reset to factory defaults" />
+      <Command Name="*CLS" Alias="Clear Status" Scpi="*CLS" Description="Clear status registers and error queue" />
+      <Command Name="SYST:PRES" Alias="Factory Defaults" Scpi="SYST:PRES" Description="Reset to the default setup" />
+      <Command Name="SYST:LOCK ON" Alias="Lock Front Panel" Scpi="SYST:LOCK ON" Description="Lock the front panel" />
+      <Command Name="SYST:LOCK OFF" Alias="Unlock Front Panel" Scpi="SYST:LOCK OFF" Description="Unlocks the front panel." />
+      <Command Name="RUN" Alias="Run" Scpi="RUN" Description="Start continuous acquisition" />
+      <Command Name="STOP" Alias="Stop" Scpi="STOP" Description="Stop acquisition" />
+      <Command Name="SING" Alias="Single" Scpi="SING" Description="Single acquisition" />
+      <Command Name="AUT" Alias="Autoscale" Scpi="AUT" Description="Automatically set up vertical, horizontal and trigger (Keysight only)" />
+      <Command Name="DISP:CLE" Alias="Display Clear" Scpi="DISP:CLE" Description="Clear the display (Keysight only)" />
+      <Command Name="MEAS:CLE" Alias="Measure Clear" Scpi="MEAS:CLE" Description="Clear all measurements (Keysight only)" />
+      <Command Name="*WAI" Alias="Wait" Scpi="*WAI" Description="Wait for pending operations to complete" />
+      <Command Name="CHAN1:DISP ON" Alias="CH1 Display On" Scpi="CHAN1:DISP ON" Description="Enable display of CH1" />
+      <Command Name="CHAN1:DISP OFF" Alias="CH1 Display Off" Scpi="CHAN1:DISP OFF" Description="Disable display of CH1" />
+      <Command Name="CHAN2:DISP ON" Alias="CH2 Display On" Scpi="CHAN2:DISP ON" Description="Enable display of CH2" />
+      <Command Name="CHAN2:DISP OFF" Alias="CH2 Display Off" Scpi="CHAN2:DISP OFF" Description="Disable display of CH2" />
+      <Command Name="TRIG:SWE AUTO" Alias="Trigger Mode Auto" Scpi="TRIG:SWE AUTO" Description="Set trigger mode to Auto" />
+      <Command Name="TRIG:SWE NORM" Alias="Trigger Mode Normal" Scpi="TRIG:SWE NORM" Description="Set trigger mode to Normal" />
+      <Command Name="TRIG:EDGE:SLOP POS" Alias="Trigger Slope Rise" Scpi="TRIG:EDGE:SLOP POS" Description="Set trigger slope to Rise" />
+      <Command Name="TRIG:EDGE:SLOP NEG" Alias="Trigger Slope Fall" Scpi="TRIG:EDGE:SLOP NEG" Description="Set trigger slope to Fall" />
+    </Commands>
+
+    <CommandsWithParam>
+      <Command Name="Date" Alias="Date" Scpi="SYST:DATE {Value}" Description="Sets the oscilloscope date value." ParamLabel="Date (e.g. 2024,06,05 = year,month,day)" />
+      <Command Name="Time" Alias="Time" Scpi="SYST:TIME {Value}" Description="Sets the oscilloscope time value." ParamLabel="Time (e.g. 12,34,56 = hours,minutes,seconds)" />
+      <Command Name="VerticalScale" Alias="Vertical Scale" Scpi="{Ch}:SCAL {Value}" Description="Set vertical scale (V/div) for a channel" ParamLabel="Channel:Scale (e.g. CH1:1)" />
+      <Command Name="HorizontalScale" Alias="Horizontal Scale" Scpi="TIM:SCAL {Value}" Description="Set horizontal timebase scale (s/div)" ParamLabel="Scale (s/div, e.g. 1E-3)" />
+      <Command Name="TriggerLevel" Alias="Trigger Level" Scpi="TRIG:EDGE:LEV {Value}" Description="Set edge trigger level (V)" ParamLabel="Level (V)" />
+      <Command Name="TriggerSource" Alias="Trigger Source" Scpi="TRIG:EDGE:SOUR {Value}" Description="Set edge trigger source (CHAN1, CHAN2, EXT, LINE)" ParamLabel="Source" />
+      <Command Name="Coupling" Alias="Channel Coupling" Scpi="{Ch}:COUP {Value}" Description="Set channel coupling (DC, AC)" ParamLabel="Channel:Coupling (e.g. CH1:DC)" />
+      <Command Name="MeasureSource" Alias="Measure Source" Scpi="MEAS:SOUR {Value}" Description="Set measurement source channel" ParamLabel="Channel (e.g. CHAN1)" />
+      <Command Name="ChannelOffset" Alias="Channel Offset" Scpi="{Ch}:OFFS {Value}" Description="Set vertical offset (V) for a channel (Keysight only)" ParamLabel="Channel:Offset (e.g. CH1:0.5)" />
+      <Command Name="ProbeAttenuation" Alias="Probe Attenuation" Scpi="{Ch}:PROB {Value}" Description="Set probe attenuation ratio 0.1 to 10000 (Keysight only)" ParamLabel="Channel:Ratio (e.g. CH1:10)" />
+      <Command Name="TriggerHoldoff" Alias="Trigger Holdoff" Scpi="TRIG:HOLD {Value}" Description="Set trigger holdoff, 60 ns to 10 s (Keysight only)" ParamLabel="Holdoff (s)" />
+      <Command Name="PulseWidthLess" Alias="Pulse Width Less Than" Scpi="TRIG:GLIT:LESS {Value}" Description="Pulse width &quot;less than&quot; time for the pulse (GLITch) trigger" ParamLabel="Time (s, e.g. 1E-6)" />
+      <Command Name="PulseWidthGreater" Alias="Pulse Width Greater Than" Scpi="TRIG:GLIT:GRE {Value}" Description="Pulse width &quot;greater than&quot; time for the pulse (GLITch) trigger" ParamLabel="Time (s, e.g. 1E-6)" />
+      <Command Name="FftSpan" Alias="FFT Span" Scpi="FFT:SPAN {Value}" Description="Set FFT frequency span (Hz)" ParamLabel="Span (Hz)" />
+      <Command Name="FftCenter" Alias="FFT Center" Scpi="FFT:CENT {Value}" Description="Set FFT center frequency (Hz)" ParamLabel="Frequency (Hz)" />
+      <Command Name="ZoomHorizontalScale" Alias="Zoom Horizontal Scale" Scpi="TIM:WIND:SCAL {Value}" Description="Set the zoom window time per division (s/div)" ParamLabel="Scale (s/div)" />
+      <Command Name="WaveformPoints" Alias="Waveform Points" Scpi="WAV:POIN {Value}" Description="Set the number of waveform points to transfer (100, 250, 500, 1000 in NORMal mode)" ParamLabel="Points" />
+    </CommandsWithParam>
+
+    <Queries>
+      <Query Name="*IDN?" Alias="Identification" Scpi="*IDN?" Description="Query instrument identification string" />
+      <Query Name="*TST?" Alias="Self Test" Scpi="*TST?" Description="Self-test — expect 0 for pass" />
+      <Query Name="*OPC?" Alias="Operation Complete" Scpi="*OPC?" Description="Operation complete — expect 1" />
+      <Query Name="*ESR?" Alias="Event Status" Scpi="*ESR?" Description="Event Status Register — expect 0" />
+      <Query Name="*STB?" Alias="Status Byte" Scpi="*STB?" Description="Status Byte Register" />
+      <Query Name="SYST:DATE?" Alias="Date" Scpi="SYST:DATE?" Description="Query the oscilloscope date value (year,month,day)" />
+      <Query Name="SYST:TIME?" Alias="Time" Scpi="SYST:TIME?" Description="Query the oscilloscope time value (hours,minutes,seconds)" />
+      <Query Name="SYST:ERR?" Alias="Error Query" Scpi="SYST:ERR?" Description="Query error queue — expect 0,&quot;No error&quot;" />
+      <Query Name="SYST:LOCK?" Alias="Front Panel Lock" Scpi="SYST:LOCK?" Description="Query if the front panel is locked" />
+      <Query Name="SER?" Alias="Serial Number" Scpi="SER?" Description="Query the serial number (Keysight only)" />
+      <Query Name="OPER:COND?" Alias="Acquisition State" Scpi="OPER:COND?" Description="Operation condition register — bit 3 (value 8) set = running" />
+      <Query Name="TER?" Alias="Trigger Event" Scpi="TER?" Description="Trigger event register — 1 if a trigger occurred since the last read (Keysight only)" />
+      <Query Name="ACQ:POIN?" Alias="Record Length" Scpi="ACQ:POIN?" Description="Query the number of acquisition data points." />
+      <Query Name="ACQ:SRAT?" Alias="Sample Rate" Scpi="ACQ:SRAT?" Description="Query the acquisition sample rate (Keysight only)" />
+      <Query Name="ACQ:TYPE?" Alias="Acquire Mode" Scpi="ACQ:TYPE?" Description="Query acquisition type (Keysight only)" />
+      <Query Name="TIM:MODE?" Alias="Timebase Mode" Scpi="TIM:MODE?" Description="Query timebase mode: MAIN, WIND, XY or ROLL (Keysight only)" />
+      <Query Name="TRIG:MODE?" Alias="Trigger Type" Scpi="TRIG:MODE?" Description="Query trigger type (Keysight only)" />
+      <Query Name="TRIG:SWE?" Alias="Trigger Mode" Scpi="TRIG:SWE?" Description="Query trigger mode" />
+      <Query Name="TRIG:EDGE:SOUR?" Alias="Trigger Source" Scpi="TRIG:EDGE:SOUR?" Description="Query trigger source" />
+      <Query Name="TRIG:EDGE:SLOP?" Alias="Trigger Slope" Scpi="TRIG:EDGE:SLOP?" Description="Query trigger slope" />
+      <Query Name="TRIG:EDGE:LEV?" Alias="Trigger Level" Scpi="TRIG:EDGE:LEV?" Description="Query trigger level (V)" />
+      <Query Name="CHAN1:SCAL?" Alias="CH1 Scale" Scpi="CHAN1:SCAL?" Description="Query CH1 vertical scale (V/div)" />
+      <Query Name="CHAN2:SCAL?" Alias="CH2 Scale" Scpi="CHAN2:SCAL?" Description="Query CH2 vertical scale (V/div)" />
+      <Query Name="CHAN1:COUP?" Alias="CH1 Coupling" Scpi="CHAN1:COUP?" Description="Query CH1 coupling mode" />
+      <Query Name="CHAN2:COUP?" Alias="CH2 Coupling" Scpi="CHAN2:COUP?" Description="Query CH2 coupling mode" />
+      <Query Name="CHAN1:DISP?" Alias="CH1 Display" Scpi="CHAN1:DISP?" Description="Query CH1 display state (0=OFF, 1=ON)" />
+      <Query Name="CHAN2:DISP?" Alias="CH2 Display" Scpi="CHAN2:DISP?" Description="Query CH2 display state (0=OFF, 1=ON)" />
+      <Query Name="MEAS:SOUR?" Alias="Measure Source" Scpi="MEAS:SOUR?" Description="Query measurement source (Keysight only)" />
+      <Query Name="WAV:PRE?" Alias="Waveform Preamble" Scpi="WAV:PRE?" Description="Query the waveform preamble (Keysight only)" />
+      <Query Name="MARK:MODE?" Alias="Cursor Mode" Scpi="MARK:MODE?" Description="Query cursor mode (Keysight only)" />
+      <Query Name="FUNC:OPER?" Alias="Math Operation" Scpi="FUNC:OPER?" Description="Query the math function operation (Keysight only)" />
+    </Queries>
+
+  </Scope>
+</ScopeModels>

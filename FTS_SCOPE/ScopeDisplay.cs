@@ -164,8 +164,7 @@ namespace FTS_SCOPE
             if (DisplayType.IsEnabled && !string.IsNullOrEmpty(DisplayType.Value)
      && !string.IsNullOrEmpty(cc.DisplayTypeCommand))
             {
-                var item = ScopeScpiRepository.GetDisplayTypes(Scope.Model)
-                    .FirstOrDefault(i => i.Name == DisplayType.Value);
+                var item = FindItem(ScopeScpiRepository.GetDisplayTypes(Scope.Model), DisplayType.Value);
 
                 string scpiValue = item?.ScpiValue ?? DisplayType.Value;
                 string queryValue = !string.IsNullOrEmpty(item?.QueryValue)
@@ -188,8 +187,7 @@ namespace FTS_SCOPE
             if (Persist.IsEnabled && !string.IsNullOrEmpty(Persist.Value)
                 && !string.IsNullOrEmpty(cc.DisplayPersistCommand))
             {
-                var item = ScopeScpiRepository.GetDisplayPersists(Scope.Model)
-                    .FirstOrDefault(i => i.Name == Persist.Value);
+                var item = FindItem(ScopeScpiRepository.GetDisplayPersists(Scope.Model), Persist.Value);
 
                 string scpiValue = item?.ScpiValue ?? Persist.Value;
 
@@ -216,8 +214,7 @@ namespace FTS_SCOPE
             if (Format.IsEnabled && !string.IsNullOrEmpty(Format.Value)
     && !string.IsNullOrEmpty(cc.DisplayFormatCommand))
             {
-                var item = ScopeScpiRepository.GetDisplayFormats(Scope.Model)
-                    .FirstOrDefault(i => i.Name == Format.Value);
+                var item = FindItem(ScopeScpiRepository.GetDisplayFormats(Scope.Model), Format.Value);
 
                 string scpiValue = item?.ScpiValue ?? Format.Value;
                 string queryValue = !string.IsNullOrEmpty(item?.QueryValue)

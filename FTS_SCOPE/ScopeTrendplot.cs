@@ -366,7 +366,7 @@ namespace FTS_SCOPE
         {
             var cc = def.CommonCommands;
 
-            var chDef = def.TrendPlotChannels.FirstOrDefault(c => c.Name == TrendPlotChannel)
+            var chDef = FindItem(def.TrendPlotChannels, TrendPlotChannel)
                 ?? throw new Exception(
                     $"Trend plot channel '{TrendPlotChannel}' not found in XML. " +
                     $"Available: {string.Join(", ", def.TrendPlotChannels.Select(c => c.Name))}");
@@ -377,7 +377,7 @@ namespace FTS_SCOPE
             // ── Set State ─────────────────────────────────────────────────────
             if (State.IsEnabled)
             {
-                var stateDef = def.TrendPlotStates.FirstOrDefault(s => s.Name == State.Value)
+                var stateDef = FindItem(def.TrendPlotStates, State.Value)
                     ?? throw new Exception($"Trend plot state '{State.Value}' not found in XML.");
 
                 ok &= Scope.ScpiCommandValidated(
@@ -391,7 +391,7 @@ namespace FTS_SCOPE
             // ── Set Source ────────────────────────────────────────────────────
             if (Source.IsEnabled)
             {
-                var srcDef = def.TrendPlotSources.FirstOrDefault(s => s.Name == Source.Value)
+                var srcDef = FindItem(def.TrendPlotSources, Source.Value)
                     ?? throw new Exception($"Trend plot source '{Source.Value}' not found in XML.");
 
                 ok &= Scope.ScpiCommandValidated(
@@ -405,7 +405,7 @@ namespace FTS_SCOPE
             // ── Set Measurement Type ──────────────────────────────────────────
             if (MeasurementType.IsEnabled)
             {
-                var typeDef = def.TrendPlotTypes.FirstOrDefault(t => t.Name == MeasurementType.Value)
+                var typeDef = FindItem(def.TrendPlotTypes, MeasurementType.Value)
                     ?? throw new Exception($"Trend plot type '{MeasurementType.Value}' not found in XML.");
 
                 ok &= Scope.ScpiCommandValidated(
@@ -432,7 +432,7 @@ namespace FTS_SCOPE
 
             int? decimals = cc.NbDecimalAfterPoint;
 
-            var chDef = def.TrendPlotChannels.FirstOrDefault(c => c.Name == TrendPlotChannel)
+            var chDef = FindItem(def.TrendPlotChannels, TrendPlotChannel)
                 ?? throw new Exception(
                     $"Trend plot channel '{TrendPlotChannel}' not found in XML. " +
                     $"Available: {string.Join(", ", def.TrendPlotChannels.Select(c => c.Name))}");
@@ -483,7 +483,7 @@ namespace FTS_SCOPE
               .Trim().Trim('"');
             else
             {
-                var typeDef = def.TrendPlotTypes.FirstOrDefault(t => t.Name == MeasurementType.Value);
+                var typeDef = FindItem(def.TrendPlotTypes, MeasurementType.Value);
                 MeasuredUnit = typeDef?.Description ?? "";
             }
 
@@ -525,7 +525,7 @@ namespace FTS_SCOPE
                 if (cc == null || string.IsNullOrEmpty(cc.TrendPlotStateCommand))
                     return;
 
-                var stopDef = def.TrendPlotStates.FirstOrDefault(s => s.Name == "Stop");
+                var stopDef = FindItem(def.TrendPlotStates, "Stop");
                 if (stopDef == null)
                 {
                     Log.Warning("TrendPlotStates 'Stop' not found in XML — PostPlanRun cleanup skipped.");

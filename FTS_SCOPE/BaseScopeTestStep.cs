@@ -9,6 +9,34 @@ namespace FTS_SCOPE
     public abstract class BaseScopeTestStep : TestStep
     {
         // ══════════════════════════════════════════════════════════════════════
+        // ALIAS RESOLUTION
+        // The TapPlan stores the ALIAS of each selected XML item (standard,
+        // instrument-independent name). Each model's XML maps that alias to its
+        // own ScpiValue. Plans saved before aliases existed stored the item Name:
+        // they are still found (Name fallback).
+        // ══════════════════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// Finds the XML item matching a value stored in a TapPlan: by Alias first,
+        /// then by Name (plans saved before aliases). Null when this model has no such item.
+        /// </summary>
+        protected static T FindItem<T>(IEnumerable<T> items, string selected) where T : class, IScopeAliased
+        {
+            if (items == null || string.IsNullOrEmpty(selected)) return null;
+            var list = items as IList<T> ?? items.ToList();
+            return list.FirstOrDefault(i => string.Equals(i.Alias, selected, StringComparison.Ordinal))
+                ?? list.FirstOrDefault(i => string.Equals(i.Name, selected, StringComparison.Ordinal));
+        }
+
+        /// <summary>The TapPlan stores the alias; the editor shows the XML term (Name) of the current model.</summary>
+        protected static string NameOfAlias<T>(IEnumerable<T> items, string alias) where T : class, IScopeAliased
+            => FindItem(items, alias)?.Name ?? alias;
+
+        /// <summary>Alias to store in the TapPlan for the XML term (Name) picked in the editor.</summary>
+        protected static string AliasOfName<T>(IEnumerable<T> items, string name) where T : class, IScopeAliased
+            => FindItem(items, name)?.Alias ?? name;
+
+        // ══════════════════════════════════════════════════════════════════════
         // RESULT PUBLISHING
         // ══════════════════════════════════════════════════════════════════════
 
@@ -90,9 +118,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TimebaseScaleCommand)) return true;
 
-            var division = def.TimebaseDivisions
-                .FirstOrDefault(d => d.Name == divisionName)
-                ?? throw new Exception($"Timebase division '{divisionName}' not found.");
+            var division = FindItem(def.TimebaseDivisions, divisionName)
+                ?? throw new Exception($"Timebase division '{divisionName}' is not available on {scope.Model}.");
 
             string cmd = cc.TimebaseScaleCommand.Replace("{Value}", division.ScpiValue);
             bool ok = scope.ScpiCommandValidated(cmd, cc.TimebaseScaleQuery, division.ScpiValue);
@@ -142,9 +169,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.VerticalScaleCommand)) return true;
 
-            var division = def.VoltageDivisions
-                .FirstOrDefault(d => d.Name == divisionName)
-                ?? throw new Exception($"Voltage division '{divisionName}' not found.");
+            var division = FindItem(def.VoltageDivisions, divisionName)
+                ?? throw new Exception($"Voltage division '{divisionName}' is not available on {scope.Model}.");
 
             string cmd = cc.VerticalScaleCommand
                 .Replace("{Ch}", ch.ScpiValue)
@@ -202,9 +228,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.CouplingCommand)) return true;
 
-            var mode = def.CouplingModes
-                .FirstOrDefault(m => m.Name == couplingName)
-                ?? throw new Exception($"Coupling mode '{couplingName}' not found.");
+            var mode = FindItem(def.CouplingModes, couplingName)
+                ?? throw new Exception($"Coupling mode '{couplingName}' is not available on {scope.Model}.");
 
             string cmd = cc.CouplingCommand
                 .Replace("{Ch}", ch.ScpiValue)
@@ -230,9 +255,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.ChannelProbeCommand)) return true;
 
-            var item = ScopeScpiRepository.GetProbeAttenuation(scope.Model)
-                .FirstOrDefault(a => a.Name == attenuationName)
-                ?? throw new Exception($"Probe attenuation '{attenuationName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetProbeAttenuation(scope.Model), attenuationName)
+                ?? throw new Exception($"Probe attenuation '{attenuationName}' is not available on {scope.Model}.");
 
             string cmd = cc.ChannelProbeCommand
                 .Replace("{Ch}", ch.ScpiValue)
@@ -259,9 +283,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.ChannelBandwidthCommand)) return true;
 
-            var item = ScopeScpiRepository.GetChannelBandwidthStates(scope.Model)
-                .FirstOrDefault(i => i.Name == bandwidthName)
-                ?? throw new Exception($"Bandwidth state '{bandwidthName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetChannelBandwidthStates(scope.Model), bandwidthName)
+                ?? throw new Exception($"Bandwidth state '{bandwidthName}' is not available on {scope.Model}.");
 
             string cmd = cc.ChannelBandwidthCommand
                 .Replace("{Ch}", ch.ScpiValue)
@@ -288,9 +311,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.ChannelInvertCommand)) return true;
 
-            var item = ScopeScpiRepository.GetChannelInvertStates(scope.Model)
-                .FirstOrDefault(i => i.Name == invertName)
-                ?? throw new Exception($"Invert state '{invertName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetChannelInvertStates(scope.Model), invertName)
+                ?? throw new Exception($"Invert state '{invertName}' is not available on {scope.Model}.");
 
             string cmd = cc.ChannelInvertCommand
                 .Replace("{Ch}", ch.ScpiValue)
@@ -317,9 +339,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.ChannelDisplayCommand)) return true;
 
-            var item = ScopeScpiRepository.GetChannelStates(scope.Model)
-                .FirstOrDefault(i => i.Name == stateName)
-                ?? throw new Exception($"Channel state '{stateName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetChannelStates(scope.Model), stateName)
+                ?? throw new Exception($"Channel state '{stateName}' is not available on {scope.Model}.");
 
             string cmd = cc.ChannelDisplayCommand
                 .Replace("{Ch}", ch.ScpiValue)
@@ -345,9 +366,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerTypeCommand)) return true;
 
-            var item = ScopeScpiRepository.GetTriggerTypes(scope.Model)
-                .FirstOrDefault(i => i.Name == triggerTypeName)
-                ?? throw new Exception($"Trigger type '{triggerTypeName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetTriggerTypes(scope.Model), triggerTypeName)
+                ?? throw new Exception($"Trigger type '{triggerTypeName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -371,9 +391,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerSourceCommand)) return true;
 
-            var item = ScopeScpiRepository.GetTriggerSources(scope.Model)
-                .FirstOrDefault(i => i.Name == triggerSourceName)
-                ?? throw new Exception($"Trigger source '{triggerSourceName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetTriggerSources(scope.Model), triggerSourceName)
+                ?? throw new Exception($"Trigger source '{triggerSourceName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -421,9 +440,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerSlopeCommand)) return true;
 
-            var item = ScopeScpiRepository.GetTriggerSlopes(scope.Model)
-                .FirstOrDefault(i => i.Name == triggerSlopeName)
-                ?? throw new Exception($"Trigger slope '{triggerSlopeName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetTriggerSlopes(scope.Model), triggerSlopeName)
+                ?? throw new Exception($"Trigger slope '{triggerSlopeName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -447,9 +465,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerModeCommand)) return true;
 
-            var item = ScopeScpiRepository.GetTriggerModes(scope.Model)
-                .FirstOrDefault(i => i.Name == triggerModeName)
-                ?? throw new Exception($"Trigger mode '{triggerModeName}' not found.");
+            var item = FindItem(ScopeScpiRepository.GetTriggerModes(scope.Model), triggerModeName)
+                ?? throw new Exception($"Trigger mode '{triggerModeName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -473,9 +490,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerCouplingCommand)) return true;
 
-            var item = def.TriggerCouplings
-                .FirstOrDefault(c => c.Name == couplingName)
-                ?? throw new Exception($"Trigger coupling '{couplingName}' not found.");
+            var item = FindItem(def.TriggerCouplings, couplingName)
+                ?? throw new Exception($"Trigger coupling '{couplingName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -523,9 +539,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerPulsePolarityCommand)) return true;
 
-            var item = def.PulseTriggerPolarities
-                .FirstOrDefault(p => p.Name == polarityName)
-                ?? throw new Exception($"Pulse polarity '{polarityName}' not found.");
+            var item = FindItem(def.PulseTriggerPolarities, polarityName)
+                ?? throw new Exception($"Pulse polarity '{polarityName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -549,12 +564,11 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerPulseWhenCommand)) return true;
 
-            var item = def.PulseTriggerWhens
-                .FirstOrDefault(w => w.Name == whenName);
+            var item = FindItem(def.PulseTriggerWhens, whenName);
 
             if (item == null)
             {
-                Log.Warning($"Pulse when '{whenName}' not found — skipped.");
+                Log.Warning($"Pulse when '{whenName}' is not available on {scope.Model} — skipped.");
                 return true;
             }
 
@@ -575,7 +589,8 @@ namespace FTS_SCOPE
         protected bool ApplyPulseWidth(
             GenericScope scope,
             ScopeDefinition def,
-            double widthSeconds)
+            double widthSeconds,
+            string whenName = null)
         {
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerPulseWidthCommand)) return true;
@@ -583,10 +598,26 @@ namespace FTS_SCOPE
             string val = widthSeconds.ToString("G",
                 System.Globalization.CultureInfo.InvariantCulture);
 
-            bool ok = scope.ScpiCommandValidated(
-                cc.TriggerPulseWidthCommand.Replace("{Value}", val),
-                cc.TriggerPulseWidthQuery,
-                val);
+            string cmd = cc.TriggerPulseWidthCommand.Replace("{Value}", val);
+            string qry = cc.TriggerPulseWidthQuery;
+
+            // Some models have one width command per qualifier (Keysight: LESSthan / GREaterthan):
+            // the XML template carries {When}, replaced by the ScpiValue of the selected "When".
+            if (cmd.Contains("{When}") || (qry?.Contains("{When}") ?? false))
+            {
+                var when = FindItem(def.PulseTriggerWhens, whenName) ?? def.PulseTriggerWhens.FirstOrDefault();
+                if (when == null)
+                {
+                    Log.Warning($"Pulse width needs a Pulse When on {scope.Model} — skipped.");
+                    return true;
+                }
+                if (FindItem(def.PulseTriggerWhens, whenName) == null)
+                    Log.Warning($"No Pulse When selected: width sent for '{when.Alias}'.");
+                cmd = cmd.Replace("{When}", when.ScpiValue);
+                qry = qry?.Replace("{When}", when.ScpiValue);
+            }
+
+            bool ok = scope.ScpiCommandValidated(cmd, qry, val);
 
             Log.Info($"Pulse Width → {val} s  (verified: {ok})");
             if (!ok) Log.Warning("Pulse Width verification failed.");
@@ -604,9 +635,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerVideoStandardCommand)) return true;
 
-            var item = def.VideoStandards
-                .FirstOrDefault(s => s.Name == standardName)
-                ?? throw new Exception($"Video standard '{standardName}' not found.");
+            var item = FindItem(def.VideoStandards, standardName)
+                ?? throw new Exception($"Video standard '{standardName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -630,9 +660,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerVideoPolarityCommand)) return true;
 
-            var item = def.VideoTriggerPolarities
-                .FirstOrDefault(p => p.Name == polarityName)
-                ?? throw new Exception($"Video polarity '{polarityName}' not found.");
+            var item = FindItem(def.VideoTriggerPolarities, polarityName)
+                ?? throw new Exception($"Video polarity '{polarityName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -656,9 +685,8 @@ namespace FTS_SCOPE
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.TriggerVideoSyncCommand)) return true;
 
-            var item = def.VideoTriggerSyncs
-                .FirstOrDefault(s => s.Name == syncName)
-                ?? throw new Exception($"Video sync '{syncName}' not found.");
+            var item = FindItem(def.VideoTriggerSyncs, syncName)
+                ?? throw new Exception($"Video sync '{syncName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -708,9 +736,8 @@ protected bool ApplyMathDisplay(
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.MathDisplayCommand)) return true;
 
-            var item = def.MathDisplayStates
-                .FirstOrDefault(d => d.Name == displayStateName)
-                ?? throw new Exception($"Math display state '{displayStateName}' not found.");
+            var item = FindItem(def.MathDisplayStates, displayStateName)
+                ?? throw new Exception($"Math display state '{displayStateName}' is not available on {scope.Model}.");
 
             string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
@@ -734,14 +761,14 @@ protected bool ApplyMathDisplay(
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.MathDefineCommand)) return true;
 
-            var item = def.MathDefinitions
-                .FirstOrDefault(d => d.Name == definitionName)
-                ?? throw new Exception($"Math definition '{definitionName}' not found.");
+            var item = FindItem(def.MathDefinitions, definitionName)
+                ?? throw new Exception($"Math definition '{definitionName}' is not available on {scope.Model}.");
 
+            string queryValue = !string.IsNullOrEmpty(item.QueryValue) ? item.QueryValue : item.ScpiValue;
             bool ok = scope.ScpiCommandValidated(
-                cc.MathDefineCommand.Replace("{Value}", $"\"{item.ScpiValue}\""),
+                cc.MathDefineCommand.Replace("{Value}", item.ScpiValue),
                 cc.MathDefineQuery,
-                item.ScpiValue);
+                queryValue);
 
             Log.Info($"Math Define → {definitionName}  (verified: {ok})");
             if (!ok) Log.Warning("Math Define verification failed.");
@@ -760,9 +787,8 @@ protected bool ApplyMathDisplay(
             var cc = def.CommonCommands;
             if (string.IsNullOrEmpty(cc.MathVerticalScaleCommand)) return true;
 
-            var division = def.MathDivisions
-                .FirstOrDefault(d => d.Name == divisionName)
-                ?? throw new Exception($"Math division '{divisionName}' not found.");
+            var division = FindItem(def.MathDivisions, divisionName)
+                ?? throw new Exception($"Math division '{divisionName}' is not available on {scope.Model}.");
 
             bool ok = scope.ScpiCommandValidated(
                 cc.MathVerticalScaleCommand.Replace("{Value}", division.ScpiValue),

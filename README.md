@@ -1,4 +1,4 @@
-# FTS_SCOPE
+# FTS_SCOPE OpenTAP Plugin 800-1120-xxx
 
 An [OpenTAP](https://www.opentap.io/) plugin providing test steps and instrument definitions for SCPI Digital Storage Oscilloscopes. Designed for automated waveform acquisition, measurement, and validation in production test plans.
 
@@ -6,29 +6,17 @@ An [OpenTAP](https://www.opentap.io/) plugin providing test steps and instrument
 
 ## Supported Instruments
 
-| Model | Interface | Bandwidth | Sample Rate | XML Definition |
-|---|---|---|---|---|
-| Tektronix TBS1052B | USB / RS-232 (USBTMC) | 50 MHz | 1 GS/s | `Tektronix_TBS1052B.xml` |
+| Model | Interface | Bandwidth | Sample Rate | XML Definition | Validated |
+|---|---|---|---|---|---|
+| Tektronix TBS1052B | USB / RS-232 (USBTMC) | 50 MHz | 1 GS/s | `Tektronix_TBS1052B.xml` | Yes |
 
 Adding support for a new model requires only a new XML definition file — no C# code changes.
 
 ---
 
-## Features
+## Test Steps
 
-All Test Steps required to control a supported oscilloscope have been grouped under the **FTS_SCOPE** group in the OpenTAP Editor:
-
-- **FTS_SCOPE**: Group of Test Steps to configure vertical, horizontal, trigger, acquire, math, FFT, cursor, and zoom settings; perform measurements, counter readings, trend plots, limit tests, and waveform transfer/comparison; save and recall instrument setups; and send or query any SCPI command directly.
-- **Validation**: An included OpenTAP test plan (`Tektronix_TBS1052B_Validation.TapPlan`) exercises every test step against a real TBS1052B across 256 steps — see [Validation](#validation).
-- **Pre-built Package**: Released `.TapPackage` files are published on the GitHub Releases page, ready to install without building from source — see [Build](#build).
-
----
-
-## Test Steps Reference
-
-### FTS_SCOPE
-
-A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to configure channel and timebase settings, followed by **Scope Trigger** and **Scope Acquire** to capture a waveform, then **Scope Measure** or **Scope Query** to read back and validate results. Specialized steps cover cursors, math, FFT, counters, trend plots, limit testing, waveform transfer/comparison, save/recall, and direct SCPI access.
+The plugin exposes twenty test steps in the **FTS_SCOPE** group within the OpenTAP Editor. A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to configure channel and timebase settings, followed by **Scope Trigger** and **Scope Acquire** to capture a waveform, then **Scope Measure** or **Scope Query** to read back and validate results. Specialized steps cover cursors, math, FFT, counters, trend plots, limit testing, waveform transfer/comparison, save/recall, and direct SCPI access.
 
 | Step Name | Description |
 |-----------|-------------|
@@ -55,7 +43,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Vertical — Parameters
+### Scope Vertical — Parameters
 
 **Resources**
 
@@ -82,7 +70,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Horizontal — Parameters
+### Scope Horizontal — Parameters
 
 **Resources**
 
@@ -105,7 +93,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Trigger — Parameters
+### Scope Trigger — Parameters
 
 **Resources**
 
@@ -139,7 +127,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Acquire — Parameters
+### Scope Acquire — Parameters
 
 **Resources**
 
@@ -158,7 +146,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Measure — Parameters
+### Scope Measure — Parameters
 
 **Resources**
 
@@ -184,7 +172,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Query — Parameters
+### Scope Query — Parameters
 
 **Resources**
 
@@ -218,7 +206,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Command — Parameters
+### Scope Command — Parameters
 
 **Resources**
 
@@ -243,7 +231,7 @@ A typical sequence starts with **Scope Vertical** and **Scope Horizontal** to co
 
 ---
 
-#### Scope Cursor — Parameters
+### Scope Cursor — Parameters
 
 **Hardware**
 
@@ -297,7 +285,7 @@ All numeric outputs are rounded per the XML's `NbDecimalAfterPoint` setting.
 
 ---
 
-#### Scope Math — Parameters
+### Scope Math — Parameters
 
 **Resources**
 
@@ -316,7 +304,7 @@ All numeric outputs are rounded per the XML's `NbDecimalAfterPoint` setting.
 
 ---
 
-#### Scope FFT — Parameters
+### Scope FFT — Parameters
 
 **Hardware**
 
@@ -348,7 +336,7 @@ All numeric outputs are rounded per the XML's `NbDecimalAfterPoint` setting.
 
 ---
 
-#### Scope Zoom — Parameters
+### Scope Zoom — Parameters
 
 Zoom operates in time-domain (YT) mode only.
 
@@ -380,7 +368,7 @@ Zoom operates in time-domain (YT) mode only.
 
 ---
 
-#### Scope Counter — Parameters
+### Scope Counter — Parameters
 
 **Resources**
 
@@ -406,7 +394,7 @@ Zoom operates in time-domain (YT) mode only.
 
 ---
 
-#### Scope Trend Plot — Parameters
+### Scope Trend Plot — Parameters
 
 **Resources**
 
@@ -434,7 +422,7 @@ Zoom operates in time-domain (YT) mode only.
 
 ---
 
-#### Scope Limit Test — Parameters
+### Scope Limit Test — Parameters
 
 **Hardware**
 
@@ -460,7 +448,7 @@ Zoom operates in time-domain (YT) mode only.
 
 ---
 
-#### Scope Waveform Read/Write — Parameters
+### Scope Waveform Read/Write — Parameters
 
 **Hardware**
 
@@ -493,7 +481,7 @@ Zoom operates in time-domain (YT) mode only.
 
 ---
 
-#### Scope Waveform Compare — Parameters
+### Scope Waveform Compare — Parameters
 
 **Hardware**
 
@@ -542,7 +530,7 @@ Zoom operates in time-domain (YT) mode only.
 
 ---
 
-#### Scope Save/Recall — Parameters
+### Scope Save/Recall — Parameters
 
 **Hardware**
 
@@ -562,7 +550,7 @@ Zoom operates in time-domain (YT) mode only.
 
 ---
 
-#### Scope Quick Setup — Parameters
+### Scope Quick Setup — Parameters
 
 Combines Horizontal, Vertical, and Trigger configuration into a single step, with each parameter individually enableable.
 
@@ -603,7 +591,7 @@ Combines Horizontal, Vertical, and Trigger configuration into a single step, wit
 
 ---
 
-#### Scope Display Control — Parameters
+### Scope Display Control — Parameters
 
 **Hardware**
 
@@ -627,7 +615,7 @@ Combines Horizontal, Vertical, and Trigger configuration into a single step, wit
 
 ---
 
-## Instrument Driver — Generic Scope
+### Instrument Driver — Generic Scope
 
 The `Generic Scope` instrument driver is the SCPI communication layer shared by all test steps.
 
@@ -639,7 +627,7 @@ The `Generic Scope` instrument driver is the SCPI communication layer shared by 
 
 ---
 
-## Result Publishing
+### Result Publishing
 
 All test steps publish results to the `TestResults` table via the shared `PublishResult`/`PublishDouble`/`PublishString` helpers in `BaseScopeTestStep`. Published columns include `StepName`, `Parameter`, `Value`, `LowerLimit`, `UpperLimit`, `Units`, and `Status`, along with any configured metadata (`SerialNumber`, `ProductName`, `ProductNumber`, `FixtureName`, `FixtureNumber`, `FixtureSerial`, `ID`).
 
@@ -647,165 +635,102 @@ Numeric values are automatically rounded according to the `NbDecimalAfterPoint` 
 
 ---
 
-## Project Structure
+## Installation
 
-```
-FTS_SCOPE/
-├── FTS_SCOPE.csproj
-├── ScopeDataModels.cs         — Data model classes (ScopeDefinition, ScopeChannel, ScopeCommonCommands, etc.)
-├── ScopeScpiRepository.cs     — XML loader — parses instrument definitions at runtime
-├── BaseScopeTestStep.cs       — Base class with result publishing helpers and shared SCPI execution methods
-├── GenericScope.cs            — Instrument driver (ScpiInstrument)
-├── ScopeVertical.cs           — Configure channel vertical scale, position, coupling, bandwidth, invert, probe
-├── ScopeHorizontal.cs         — Configure horizontal timebase scale and position
-├── ScopeTrigger.cs            — Configure trigger type, source, slope, level, mode, coupling, holdoff
-├── ScopeAcquire.cs            — Control acquisition state, stop-after mode, and averaging
-├── ScopeSelectSource.cs       — Enable/disable display of channels, math, FFT, or reference sources
-├── ScopeMeasure.cs            — Read back immediate measurement parameter with Low/High limits check
-├── ScopeQuery.cs              — Send any SCPI query with String or Regex response validation
-├── ScopeCommand.cs            — Send any SCPI command (predefined, custom, or parameterized)
-├── ScopeCursor.cs             — Configure and read back cursor (VBars/HBars) measurements
-├── ScopeMath.cs                — Configure math waveform display, definition, scale, and position
-├── ScopeFft.cs                 — Configure FFT display, source, window, scale, and position
-├── ScopeZoom.cs                — Configure zoom window state, mode, factor, and position
-├── ScopeCounter.cs             — Configure and read back frequency counter measurements
-├── ScopeTrendplot.cs           — Configure and read back trend plot statistics
-├── ScopeLimitTest.cs           — Configure and read back mask/limit test results
-├── ScopeWaveformRW.cs          — Save/download/upload waveforms to/from REF slots or PC files (ASCII/Binary)
-├── ScopeWaveformCompare.cs     — Compare DUT waveform against a golden CSV/binary reference (RMS error, peak deviation, correlation)
-├── ScopeSaveRecall.cs          — Save/recall instrument setup (internal memory or USB)
-├── ScopeQuickSetup.cs          — Apply predefined combinations of common settings
-├── ScopeDisplay.cs             — Configure display type, persistence, and format
-├── ScpiHelper.cs               — Low-level SCPI command/query helper utilities
-├── WaveformTransferHelper.cs   — Shared waveform encoding/decoding utilities
-└── ScopeModels/
-    └── Tektronix_TBS1052B.xml — Tektronix TBS1052B instrument definition
-```
+To install the `FTS_SCOPE` plugin, two methods are available: download the TapPackage from the **Releases** section of this repository, or, if modifications are required, clone the repository and build it.
 
----
+### Method 1: Download from Releases
 
-## XML Instrument Definition
+1. **Download the Package**:
+    - Go to the [Releases](https://github.com/FirstTestStation/FTS-OpenTAP-SCOPE-Plugin/releases) section of the repository.
+    - Download the latest `FTS_SCOPE.<version>.TapPackage` file from the **Assets** list.
 
-Each instrument is defined in a single XML file placed in the `ScopeModels/` folder. The driver loads all XML files at runtime — no hardcoded paths.
+2. **Install the Package using the OpenTAP Package Manager**:
+    - Launch the OpenTAP Package Manager.
+    - Click on the **`+`** button to open the file explorer, navigate to the downloaded file, and select the **TapPackage** to install.
+    - Once the installation is complete, close the Package Manager.
 
-### Structure Overview
+### Method 2: Clone and Build
 
-```xml
-<ScopeModels>
-  <Scope Model="TBS1052B">
+1. **Clone the Repository**:
+    ```sh
+    git clone https://github.com/FirstTestStation/FTS-OpenTAP-SCOPE-Plugin.git
+    ```
 
-    <CommunicationSettings>
-      <SuccessPrompt></SuccessPrompt>
-      <CommandErrorPrompt></CommandErrorPrompt>
-      <ExecutionErrorPrompt></ExecutionErrorPrompt>
-      <UseOpcSync>true</UseOpcSync>
-    </CommunicationSettings>
+2. **Build and Pack** the project in Visual Studio (see the *Build* section).
 
-    <CommonCommands>
-      <WaitCommand>*OPC?</WaitCommand>
-      <ValidationTolerance>0.05</ValidationTolerance>
-      <NbDecimalAfterPoint>3</NbDecimalAfterPoint>  <!-- Global rounding for all numeric results -->
-
-      <VerticalScaleCommand>{Ch}:SCA {Value}</VerticalScaleCommand>
-      <VerticalScaleQuery>{Ch}:SCA?</VerticalScaleQuery>
-      <TimebaseScaleCommand>HOR:SCA {Value}</TimebaseScaleCommand>
-      <TimebaseScaleQuery>HOR:SCA?</TimebaseScaleQuery>
-      <TriggerLevelCommand>TRIG:MAIN:LEV {Value}</TriggerLevelCommand>
-      <TriggerLevelQuery>TRIG:MAIN:LEV?</TriggerLevelQuery>
-      <MeasureValueQuery>MEASU:IMM:VAL?</MeasureValueQuery>
-      <MeasureUnitsQuery>MEASU:IMM:UNI?</MeasureUnitsQuery>
-      <!-- ...additional command/query pairs for acquire, trigger, math, FFT, cursor, limit test, trend plot, etc. -->
-    </CommonCommands>
-
-    <Channels>
-      <Channel Name="CH1" ScpiValue="CH1" Description="Channel name for vertical setup"/>
-      <Channel Name="CH2" ScpiValue="CH2" Description="Channel name for vertical setup"/>
-    </Channels>
-
-    <TimebaseDivisions>
-      <Division Name="1 ms/div" ScpiValue="1E-3" Description="1 millisecond per division" />
-      <!-- ... -->
-    </TimebaseDivisions>
-
-    <VoltageDivisions>
-      <Division Name="1 V/div" ScpiValue="1" Description="1 volt per division. Range +/- 50 divs" />
-      <!-- ... -->
-    </VoltageDivisions>
-
-    <MeasureParameters>
-      <Parameter Name="Frequency" ScpiValue="FREQuency" Description="Hz"/>
-      <Parameter Name="Period"    ScpiValue="PERIod"    Description="s"/>
-      <!-- ... -->
-    </MeasureParameters>
-
-    <Commands>
-      <Command Name="*RST" Scpi="*RST" Description="Reset to factory defaults" />
-      <!-- ... -->
-    </Commands>
-
-    <CommandsWithParam>
-      <Command Name="HorizontalScale" Scpi="HOR:SCA {Value}"
-               Description="Set horizontal timebase scale (s/div)" ParamLabel="Scale (s/div, e.g. 1E-3)" />
-      <!-- ... -->
-    </CommandsWithParam>
-
-    <Queries>
-      <Query Name="HOR:SCA?" Scpi="HOR:SCA?" Description="Query horizontal scale" Units="s/div" DecimalPlaces="6" />
-      <!-- ... -->
-    </Queries>
-
-  </Scope>
-</ScopeModels>
-```
-
----
-
-## Build
-
-### Pre-built Package
-
-Released versions (e.g. `FTS_SCOPE.1.0.0.TapPackage`) are published on this repository's [GitHub Releases](../../releases) page. Download the `.TapPackage` file for the version you need and skip straight to [Install](#install) — no build required.
-
-### Prerequisites
-- .NET 6+
-- OpenTAP 9.x
-
-### Build the Plugin
-
-```bash
-dotnet build -c Release
-```
-
-### Create the OpenTAP Package
-
-```bash
-tap package create package.xml
-```
-
-### Install
-
-```bash
-tap package install FTS_SCOPE.TapPackage
-```
+3. **Install the Package using the OpenTAP Package Manager**:
+    - Launch the OpenTAP Package Manager.
+    - Click on the **`+`** button to open the file explorer, navigate to the cloned directory (`bin/release/*.TapPackage`), and select the **TapPackage** to install.
+    - Once the installation is complete, close the Package Manager.
 
 ---
 
 ## Validation
 
-A full validation [`Tektronix_TBS1052B_Validation.TapPlan`](Tektronix_TBS1052B_Validation.TapPlan) is included to exercise every test step in this package against a real TBS1052B.
+The OpenTAP plugin test steps have been verified by running a validation TapPlan, [`Tektronix_TBS1052B_Validation.TapPlan`](Tektronix_TBS1052B_Validation.TapPlan), against a real TBS1052B. It is installed under `Packages/FTS_SCOPE/Validation/`.
 
 The plan is organized into 19 sequences — Reset, Preparation, Acquire, Vertical, Horizontal, Trigger, Display, Measure, Select Source, Math, FFT, Zoom, Cursor, Counter, Waveform RW, Save and Recall, Limit Test, Trend Plot, and Final Reset — totaling 256 steps. Within each sequence, every parameter of the corresponding test step is swept across its full range of supported values (every vertical scale, every timebase division, every probe attenuation factor, every trigger type and acquire mode, etc.) and checked either against the instrument's own readback or against a known reference signal.
 
-**Required test setup:** connect a 5 V peak-to-peak, 1 kHz square wave to CH1 (CH2 may be left open or tied to the same source). The plan prompts for this at startup via a dialog step, and uses it as the reference for the amplitude, frequency, and trend-plot checks throughout the rest of the run.
-
-**Running the plan**
-- **OpenTAP Editor / GUI** — open the `.TapPlan` file, assign the `Scope` instrument reference to your connected `Generic Scope` instrument, and click Run.
-- **CLI**:
-  ```bash
-  tap run Tektronix_TBS1052B_Validation.TapPlan
-  ```
+The validation of the test steps does not verify the functionality of the instrument; it only verifies that the test steps execute the commands and provide the expected answers. The validation TapPlan must not be considered a selftest of the instrument.
 
 Use this plan as a regression check after modifying the plugin, after upgrading OpenTAP, or as a template for how each test step's parameters are typically configured in practice.
+
+> **Note:** A physical or simulated oscilloscope needs to be present to run the validation plan. With a simulated instrument, a **PASS** on each test step is not guaranteed.
+
+### Preparation
+
+Before running the validation plan, the instrument must be defined in **Keysight Connection Expert**:
+
+1. Connect the oscilloscope to the computer (USB or RS-232).
+2. Open **Keysight Connection Expert** and check that the instrument is detected under *Devices and Interfaces*, with its communication settings matching the instrument configuration.
+3. Define the alias **`Oscilloscope`** for the instrument address. This is the address name already selected in the imported `Scope.TapSettings`, so the plans work without any change in the instrument settings. In Keysight Connection Expert, the alias is set in the instrument properties as the VISA alias.
+4. Test the communication with **Interactive IO**: send the `*IDN?` query and check that the instrument returns its identification string.
+5. Connect a jumper wire between **probe Comp** (5 V peak-to-peak, 1 kHz) and CH1 (CH2 may be left open or tied to the same source). The plan prompts for this at startup via a dialog step, and uses it as the reference for the amplitude, frequency, and trend-plot checks throughout the rest of the run.
+
+> **Note:** Connection Expert is used here as an example. Any other tool that can define the resource and test the communication can be used instead, such as NI-MAX or a Python script (for example with PyVISA).
+
+If the instrument is not defined, or if its alias differs from the one selected in the instrument settings, the plugin cannot open the connection and the validation plan will fail on the first step.
+
+### Using them
+
+1. In the Bench Settings window (*Settings → Bench*), add a `Scope` instrument, select the model (`TBS1052B`) and the alias defined in Keysight Connection Expert.
+2. Load the validation plan in the OpenTAP Editor: select **File → Open** (or `Ctrl+O`), go to the `Packages/FTS_SCOPE/Validation/` folder of the OpenTAP installation, and open `Tektronix_TBS1052B_Validation.TapPlan`.
+3. Assign the `Scope` instrument reference of the steps to your `Generic Scope` instrument. If a step shows a warning icon, the instrument was not found in the bench settings (see step 1).
+4. Click **Run** to start the plan and check that every step ends with a **PASS** verdict.
+
+---
+
+## XML Instrument Definition
+
+Each instrument is described by one XML file in the `ScopeModels/` folder. The driver loads all XML files at runtime, so the instrument behaviour is **configurable without touching the C# code**: edit the XML, rebuild the package, and the change is available in the test steps.
+
+An XML file can define:
+
+- **Model:** the exact model string, matched against the **Scope Model** property of the instrument driver.
+- **Communication:** the success, command-error and execution-error prompts returned by the instrument (left empty if the model uses none), and whether `*OPC?` synchronization is used.
+- **Common commands:** the wait command, the validation tolerance, the global rounding of numeric results (`NbDecimalAfterPoint`), and the SCPI command and query pairs used by the specialized steps (vertical, timebase, trigger, measure, acquire, math, FFT, cursor, limit test, trend plot, and so on).
+- **Channels, timebase divisions and voltage divisions:** the values offered in `Scope Vertical`, `Scope Horizontal` and the other steps.
+- **Measure parameters:** the measurements offered in `Scope Measure` (Frequency, Period, Rise Time, and so on), each with its SCPI value and unit.
+- **Commands, parameterized commands and queries:** any SCPI command or query of the instrument can be added to the XML. They then appear in the predefined lists of `Scope Command` and `Scope Query`, so new SCPI commands can be exposed without writing code. Queries can also carry their own units and number of decimal places.
+
+Common commands use the placeholders `{Ch}` and `{Value}`; parameterized commands use `{Value}`, `{Value1}` and `{Value2}` in their SCPI string. In `Scope Command`, one input field appears per placeholder.
+
+---
+
+## Build
+
+### Prerequisites
+- Visual Studio 2022 or later with the .NET 9 SDK (`net9.0-windows`)
+- OpenTAP 9.x (restored automatically through the `OpenTAP` NuGet package)
+
+### Build and Pack (Visual Studio)
+
+1. Set the package version in `package.xml` (`Version` attribute of the `<Package>` element); it is also applied to the DLL.
+2. Set the configuration to **Release** (the package is only created in Release).
+3. In Solution Explorer, right-click the project and select **Pack**.
+
+This builds the plugin and produces `FTS_SCOPE.<version>.TapPackage` containing the DLL, the XML definition files (`ScopeModels/`) and the validation plan.
 
 ---
 
@@ -815,7 +740,8 @@ Use this plan as a regression check after modifying the plugin, after upgrading 
 2. Set the `Model` attribute on the `<Scope>` element to the exact model string.
 3. Define `CommonCommands`, `Channels`, `TimebaseDivisions`, `VoltageDivisions`, `MeasureParameters`, `Commands`, `CommandsWithParam`, and `Queries`, along with any of the trigger, math, FFT, cursor, limit test, or trend plot sections relevant to the instrument's capabilities.
 4. Optionally set `NbDecimalAfterPoint` for global result rounding, and per-query `Units` / `DecimalPlaces` for finer control.
-5. Add the file to `package.xml` under `<Files>`.
+5. Add the file to `package.xml` under `<Files>` if it is not already covered by a wildcard.
+6. Optionally add a validation plan.
 
 No C# code changes required.
 

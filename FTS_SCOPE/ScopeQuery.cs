@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
+using System.Xml.Serialization;
 using System.Text.RegularExpressions;
 
 namespace FTS_SCOPE
@@ -52,6 +53,8 @@ namespace FTS_SCOPE
             Description: "Reference to the oscilloscope instrument to query.")]
         public GenericScope Scope { get; set; }
 
+        private ScopeDefinition Def => ScopeScpiRepository.GetDefinition(Scope?.Model);
+
         // =====================================================================
         // GROUP: Command
         // =====================================================================
@@ -61,12 +64,40 @@ namespace FTS_SCOPE
                 "Select a predefined query from the instrument XML definition.\n" +
                 "Auto-fills the SCPI Query field.")]
         [AvailableValues(nameof(AvailableQueries))]
+        [Browsable(true)]   // still set by plans saved before aliases
+        [XmlIgnore]
         public string SelectedQuery
         {
-            get => _selectedQuery;
-            set { _selectedQuery = value; SyncQueryFromSelection(); }
+            get
+            {
+                var item = FindItem(Def?.Queries, _selectedQueryAlias);
+                return item != null ? $"{item.Scpi} — {item.Description}" : _selectedQueryAlias;
+            }
+            set
+            {
+                _selectedQueryAlias = QueryAliasOf(value);
+                SyncQueryFromSelection();
+            }
         }
-        private string _selectedQuery = "";
+        private string _selectedQueryAlias = "";
+
+        // Saved in the TapPlan: the alias of the predefined query (standard name).
+        [Browsable(false)]
+        public string SelectedQueryAlias
+        {
+            get => _selectedQueryAlias;
+            set => _selectedQueryAlias = value;
+        }
+
+        private string QueryAliasOf(string display)
+        {
+            if (string.IsNullOrWhiteSpace(display)) return "";
+            string scpi = display.Contains(" — ")
+                ? display.Split(new[] { " — " }, StringSplitOptions.None)[0].Trim()
+                : display.Trim();
+            var item = Def?.Queries?.FirstOrDefault(q => q.Scpi == scpi);
+            return item != null ? item.Alias : display.Trim();
+        }
 
         [Display("SCPI Query", Group: "Command", Order: 2.2,
             Description:
@@ -187,7 +218,11 @@ namespace FTS_SCOPE
             if (Scope == null)
                 throw new ArgumentNullException(nameof(Scope), "Scope instrument not assigned.");
 
-            if (string.IsNullOrWhiteSpace(ScpiQuery))
+            // A predefined query is stored as its alias: send this model's SCPI for it (portable between
+            // instruments). Clear the predefined selection to send a custom query.
+            string scpi = FindItem(Def?.Queries, _selectedQueryAlias)?.Scpi ?? ScpiQuery;
+
+            if (string.IsNullOrWhiteSpace(scpi))
             {
                 Log.Warning("No SCPI query specified — step skipped.");
                 UpgradeVerdict(Verdict.Pass);
@@ -195,7 +230,7 @@ namespace FTS_SCOPE
             }
 
             // ── Send query ─────────────────────────────────────────────────
-            string raw = Scope.ExecuteCommand(ScpiQuery, expectQuery: true) ?? "";
+            string raw = Scope.ExecuteCommand(scpi, expectQuery: true) ?? "";
             Response = raw.Trim();
             NumericValue = TryParseDouble(Response);
 
@@ -205,7 +240,7 @@ namespace FTS_SCOPE
             if (decimals.HasValue && !double.IsNaN(NumericValue))
                 NumericValue = Math.Round(NumericValue, decimals.Value);
 
-            Log.Info($"Query    : {ScpiQuery}");
+            Log.Info($"Query    : {scpi}");
             Log.Info($"Response : '{Response}'");
             if (!double.IsNaN(NumericValue))
             {
@@ -255,7 +290,7 @@ namespace FTS_SCOPE
 
             // Publie les vraies unités
             PublishString(
-                ScpiQuery,
+                scpi,
                 Response,
                 expectedValue,
                 Units,
