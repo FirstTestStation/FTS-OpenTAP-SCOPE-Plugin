@@ -1,0 +1,4366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="34a5edd2-2f40-4a3c-93af-cd5582909124" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">1 - Reset</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeCommand" Id="00000002-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias />
+          <QueryAlias />
+          <ScpiCommand>*RST</ScpiCommand>
+          <ParameterValue />
+          <ParameterValue2 />
+          <Validate>false</Validate>
+          <ValidationQuery />
+          <ExpectedResponse />
+          <Name Metadata="Step Name">1.1 - Command: *RST - factory reset (Default Setup)</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="3115016c-db8b-4782-8884-34d17c6a5c95" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">2 - Preparation</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="00000001-0000-0000-0000-000000000001">
+          <Message>Connect probe to CH1: 5 V peak-to-peak, 1 kHz square wave.
+CH2 can be left open or connected to the same source.
+Click OK to begin the exhaustive validation.</Message>
+          <Title>Preparation - 5 V @ 1 kHz on CH1</Title>
+          <Buttons>OkCancel</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Fail</NegativeAnswer>
+          <UseTimeout>true</UseTimeout>
+          <Timeout>30</Timeout>
+          <DefaultAnswer>Aborted</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource />
+          <PictureDescription />
+          <Name Metadata="Step Name">2.1 - Dialog: Connect 5 V @ 1 kHz to CH1 (real instrument only, disabled for the simulator)</Name>
+          <ChildTestSteps />
+          <Enabled>false</Enabled>
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeVertical" Id="b75c0971-a90e-4bb5-b2a4-7e097e9c058b">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ChannelName>CH1</ChannelName>
+          <ChannelStateSetting>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </ChannelStateSetting>
+          <Scale>
+            <Value>2 V/div</Value>
+            <IsEnabled>true</IsEnabled>
+          </Scale>
+          <PositionSetting>
+            <Value>-1</Value>
+            <IsEnabled>true</IsEnabled>
+          </PositionSetting>
+          <Coupling>
+            <Value>DC</Value>
+            <IsEnabled>true</IsEnabled>
+          </Coupling>
+          <Bandwidth>
+            <Value>Off</Value>
+            <IsEnabled>false</IsEnabled>
+          </Bandwidth>
+          <Invert>
+            <Value>Off</Value>
+            <IsEnabled>false</IsEnabled>
+          </Invert>
+          <Probe>
+            <Value>X1</Value>
+            <IsEnabled>true</IsEnabled>
+          </Probe>
+          <Name Metadata="Step Name">2.2 - Setup CH1 Vertical</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeQuery" Id="2600e1bd-7e9f-43ae-b65f-b7aeada7d9b1">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedQueryAlias>Trigger Mode</SelectedQueryAlias>
+          <ScpiQuery>TRIG:SWE?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <CheckMode>String</CheckMode>
+          <StringMatch>Contains</StringMatch>
+          <ExpectedString>AUTO</ExpectedString>
+          <Units />
+          <RegexPattern />
+          <CaseSensitive>false</CaseSensitive>
+          <Name Metadata="Step Name">2.3 - Trigger Mode Check = Auto</Name>
+          <ChildTestSteps />
+          <BreakConditions>BreakOnError, BreakOnFail</BreakConditions>
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeMeasure" Id="d08cc635-d726-40da-80c4-4a0a17b821fc">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ChannelName>CH1</ChannelName>
+          <MeasureParameter>Amplitude</MeasureParameter>
+          <LowLimit>4.95</LowLimit>
+          <HighLimit>5.05</HighLimit>
+          <Name Metadata="Step Name">2.4 - Check if 5Vpp is present</Name>
+          <ChildTestSteps />
+          <BreakConditions>BreakOnError, BreakOnFail</BreakConditions>
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeTrigger" Id="19c5d180-dda5-4942-a49a-9c634a06d67b">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <TriggerType>
+            <Value>Edge</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerType>
+          <TriggerSource>
+            <Value>CH1</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerSource>
+          <TriggerMode>
+            <Value>Auto</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerMode>
+          <TriggerLevel>
+            <Value>1.5</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerLevel>
+          <TriggerHoldoff>
+            <Value>2E-08</Value>
+            <IsEnabled>false</IsEnabled>
+          </TriggerHoldoff>
+          <TriggerSlope>
+            <Value>Rise</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerSlope>
+          <TriggerCoupling>
+            <Value>DC</Value>
+            <IsEnabled>false</IsEnabled>
+          </TriggerCoupling>
+          <PulseCoupling>
+            <Value>DC</Value>
+            <IsEnabled>false</IsEnabled>
+          </PulseCoupling>
+          <PulsePolarity>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </PulsePolarity>
+          <PulseWhen>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </PulseWhen>
+          <PulseWidth>
+            <Value>0.001</Value>
+            <IsEnabled>false</IsEnabled>
+          </PulseWidth>
+          <VideoStandard>
+            <Value>NTSC</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoStandard>
+          <VideoPolarity>
+            <Value>Normal</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoPolarity>
+          <VideoSync>
+            <Value>All Lines</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoSync>
+          <VideoLineNumber>
+            <Value>1</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoLineNumber>
+          <Name Metadata="Step Name">2.5 - Set Trigger Level to 1.5V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeQuery" Id="cd7f2bb7-db9f-4fa6-b710-9eb338a69d32">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedQueryAlias>Trigger Event</SelectedQueryAlias>
+          <ScpiQuery>TER?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <CheckMode>String</CheckMode>
+          <StringMatch>Contains</StringMatch>
+          <ExpectedString>1</ExpectedString>
+          <Units />
+          <RegexPattern />
+          <CaseSensitive>false</CaseSensitive>
+          <Name Metadata="Step Name">2.6 - Trigger Event Check = Triggered</Name>
+          <ChildTestSteps />
+          <BreakConditions>BreakOnError, BreakOnFail</BreakConditions>
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="3cacbe2e-527f-4a39-94b7-c8a242f28387" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">3 - Acquire</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Sample</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>4</Value>
+            <IsEnabled>false</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.1 - Acquire: Run - Sample</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Peak Detect</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>4</Value>
+            <IsEnabled>false</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.2 - Acquire: Run - Peak Detect</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000003">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Average</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>4</Value>
+            <IsEnabled>true</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.3 - Acquire: Run - Average x4</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000004">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Average</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>16</Value>
+            <IsEnabled>true</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.4 - Acquire: Run - Average x16</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000005">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Average</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>64</Value>
+            <IsEnabled>true</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.5 - Acquire: Run - Average x64</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000006">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Average</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>128</Value>
+            <IsEnabled>true</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.6 - Acquire: Run - Average x128</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000007">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Sample</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>4</Value>
+            <IsEnabled>false</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.7 - Acquire: Run - restore Sample before Single</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000008">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>Sequence</Value>
+            <IsEnabled>true</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Sample</Value>
+            <IsEnabled>false</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>4</Value>
+            <IsEnabled>false</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.8 - Acquire: Single</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeCommand" Id="00000003-0000-0000-0000-000000000009">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CommandAlias>Force Trigger</CommandAlias>
+          <ParamCommandAlias />
+          <QueryAlias />
+          <ScpiCommand>TRIG:FORC</ScpiCommand>
+          <ParameterValue />
+          <ParameterValue2 />
+          <Validate>false</Validate>
+          <ValidationQuery />
+          <ExpectedResponse />
+          <Name Metadata="Step Name">3.9 - Command: TRIG:FORC - complete Single acquisition</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeAcquire" Id="00000003-0000-0000-0000-000000000010">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <AcquireState>
+            <Value>Run</Value>
+            <IsEnabled>true</IsEnabled>
+          </AcquireState>
+          <StopAfter>
+            <Value>RunStop</Value>
+            <IsEnabled>false</IsEnabled>
+          </StopAfter>
+          <AcquireMode>
+            <Value>Sample</Value>
+            <IsEnabled>false</IsEnabled>
+          </AcquireMode>
+          <NumAverage>
+            <Value>4</Value>
+            <IsEnabled>false</IsEnabled>
+          </NumAverage>
+          <Name Metadata="Step Name">3.10 - Acquire: Run - restore Sample for rest of plan</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="64ca4ba5-c223-46cb-ab2b-74485c155e9b" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">4 - Vertical</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="f6479566-607f-4cc1-b00f-187491c1d592" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">4.1 - CH1 Coupling</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000001">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>2 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.1.1 - Vertical CH1: On, 2 V/div, DC, BW Off, X1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000002">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>AC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.1.2 - Vertical CH1: Coupling -&gt; AC</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000004">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.1.3 - Vertical CH1: Coupling -&gt; DC (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="7d159c22-797b-41cc-8c1d-7323724da202">
+          <Name Metadata="Step Name">4.2 - CH1 Bandwidth and Invert</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000005">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.2.1 - Vertical CH1: BW -&gt; On (20 MHz)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000006">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.2.2 - Vertical CH1: BW -&gt; Off (full)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000007">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.2.3 - Vertical CH1: Invert -&gt; On</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000008">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.2.4 - Vertical CH1: Invert -&gt; Off</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="2041913a-9899-4939-8598-25f3c94e5520" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">4.3 - CH1 Probe Attenuation</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000009">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.3.1 - Vertical CH1: Probe -&gt; X1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000010">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X20</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.3.2 - Vertical CH1: Probe -&gt; X20</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000011">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X50</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.3.3 - Vertical CH1: Probe -&gt; X50</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000012">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X100</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.3.4 - Vertical CH1: Probe -&gt; X100</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000013">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X500</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.3.5 - Vertical CH1: Probe -&gt; X500</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000014">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1000</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.3.6 - Vertical CH1: Probe -&gt; X1000</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000015">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.3.7 - Vertical CH1: Probe -&gt; X1 (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="922fd097-1ff5-49de-a723-974615a8db3c" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">4.4 - CH1 Scale</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000016">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>2 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.1 - Vertical CH1: Scale -&gt; 2 mV/div, X1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000017">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>5 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.2 - Vertical CH1: Scale -&gt; 5 mV/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000018">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>10 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.3 - Vertical CH1: Scale -&gt; 10 mV/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000019">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>20 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.4 - Vertical CH1: Scale -&gt; 20 mV/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000020">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>50 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.5 - Vertical CH1: Scale -&gt; 50 mV/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000021">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>100 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.6 - Vertical CH1: Scale -&gt; 100 mV/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000022">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>200 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.7 - Vertical CH1: Scale -&gt; 200 mV/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000023">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>500 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.8 - Vertical CH1: Scale -&gt; 500 mV/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000024">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>2 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.9 - Vertical CH1: Scale -&gt; 2 V/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000025">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>false</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>5 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.10 - Vertical CH1: Scale -&gt; 5 V/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000026">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>2 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.4.11 - Vertical CH1: RESTORE - 2 V/div, DC, X1</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="8d287f8a-d3ed-4759-ae04-104d20dedf05" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">4.5 - CH1 Channel State</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000027">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.5.1 - Vertical CH1: State -&gt; Off</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000028">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>1 V/div</Value>
+                <IsEnabled>false</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>false</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X10</Value>
+                <IsEnabled>false</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.5.2 - Vertical CH1: State -&gt; On</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="a5469a1b-b0f1-4e33-b742-be975b36e5b9" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">4.6 - CH2 Setup</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeVertical" Id="00000004-0000-0000-0000-000000000029">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH2</ChannelName>
+              <ChannelStateSetting>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </ChannelStateSetting>
+              <Scale>
+                <Value>2 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </Scale>
+              <PositionSetting>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </PositionSetting>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Bandwidth>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Bandwidth>
+              <Invert>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Invert>
+              <Probe>
+                <Value>X1</Value>
+                <IsEnabled>true</IsEnabled>
+              </Probe>
+              <Name Metadata="Step Name">4.6.1 - Vertical CH2: On, 2 V/div, DC, BW Off, X1</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="5a3dd417-5c66-4a00-a4e9-77547c92fcf7" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">5 - Horizontal</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="7ad0af64-66d2-411d-8ec7-3049e94fbba9" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">5.1 - Nanoseconds</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000001">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>5 ns/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.1.1 - Horizontal: 5 ns/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000002">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>10 ns/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.1.2 - Horizontal: 10 ns/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000003">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>20 ns-25 ns/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.1.3 - Horizontal: 25 ns/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000004">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>50 ns/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.1.4 - Horizontal: 50 ns/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000005">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>100 ns/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.1.5 - Horizontal: 100 ns/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000006">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>200 ns-250 ns/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.1.6 - Horizontal: 250 ns/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000007">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>500 ns/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.1.7 - Horizontal: 500 ns/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="3aee852b-f4ef-4504-9b5b-9cae2640a5eb" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">5.2 - Microseconds</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000008">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>1 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.1 - Horizontal: 1 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000009">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>2 us-2.5 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.2 - Horizontal: 2.5 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000010">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>5 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.3 - Horizontal: 5 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000011">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>10 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.4 - Horizontal: 10 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000012">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>20 us-25 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.5 - Horizontal: 25 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000013">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>50 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.6 - Horizontal: 50 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000014">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>100 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.7 - Horizontal: 100 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000015">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.8 - Horizontal: 250 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000016">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>500 us/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.2.9 - Horizontal: 500 us/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="8234f5a1-ab64-4876-8f13-de0a9fa706c2" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">5.3 - Milliseconds</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000017">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.1 - Horizontal: 1 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000018">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>2 ms-2.5 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.2 - Horizontal: 2.5 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000019">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>5 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.3 - Horizontal: 5 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000020">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>10 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.4 - Horizontal: 10 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000021">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>20 ms-25 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.5 - Horizontal: 25 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000022">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>50 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.6 - Horizontal: 50 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000023">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>100 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.7 - Horizontal: 100 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000024">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>200 ms-250 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.8 - Horizontal: 250 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000025">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>500 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.3.9 - Horizontal: 500 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="3da9e85f-57c6-4d23-843b-027b46bb3525" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">5.4 - Seconds</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000026">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>1 s/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.4.1 - Horizontal: 1 s/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000027">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>2 s-2.5 s/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.4.2 - Horizontal: 2.5 s/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000028">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>5 s/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.4.3 - Horizontal: 5 s/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000029">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>10 s/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.4.4 - Horizontal: 10 s/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000030">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>20 s-25 s/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.4.5 - Horizontal: 25 s/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000031">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>50 s/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.4.6 - Horizontal: 50 s/div (max)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="00000005-0000-0000-0000-000000000032">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <Name Metadata="Step Name">5.4.7 - Horizontal: RESTORE - 1 ms/div</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="bb8dfa3d-3bba-4019-b722-9a8678d762d2" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">6 - Trigger</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="a7058fbe-e581-4a04-8ee2-e29d5822af85" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">6.1 - Edge: Sources</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000001">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Edge</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value>CH1</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value>Auto</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value>Rise</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.1.1 - Trigger: Edge, CH1, Rise, 0 V, Auto, DC</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000002">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value>CH2</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.1.2 - Trigger: source -&gt; CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000003">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value>EXT</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.1.3 - Trigger: source -&gt; EXT</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000005">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value>AC LINE</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.1.4 - Trigger: source -&gt; AC LINE</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000006">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value>CH1</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.1.5 - Trigger: source -&gt; CH1 (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="e84a3a24-588d-4020-9101-4472d1c09fb1" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">6.2 - Edge: Slopes and Modes</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000007">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Edge</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value>CH1</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value>Fall</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.2.1 - Trigger: slope -&gt; Fall</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000008">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Edge</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value>Rise</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.2.2 - Trigger: slope -&gt; Rise (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000009">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.2.3 - Trigger: mode -&gt; Normal</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000010">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value>Auto</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.2.4 - Trigger: mode -&gt; Auto (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="04105075-c048-4caf-b7eb-10a8d9418398" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">6.3 - Edge: Couplings</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000011">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Edge</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value>AC</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.3.1 - Trigger: coupling -&gt; AC</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000013">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Edge</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value>LF Rej</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.3.2 - Trigger: coupling -&gt; LF Rej</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000015">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Edge</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.3.3 - Trigger: coupling -&gt; DC (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="8bab49f0-e9bb-4e71-a4cc-9f4e95b95072" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">6.4 - Pulse Trigger</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000016">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Pulse</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value>Positive</Value>
+                <IsEnabled>true</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value>Less Than</Value>
+                <IsEnabled>true</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.0005</Value>
+                <IsEnabled>true</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.4.1 - Trigger: Pulse, Positive, Less Than 500 us</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000017">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Pulse</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value>Negative</Value>
+                <IsEnabled>true</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value>Greater Than</Value>
+                <IsEnabled>true</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.4.2 - Trigger: Pulse, Negative, Greater Than</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="0b2665f2-e8fc-4730-8019-926da2d0402f" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">6.5 - Video Trigger</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000020">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Video</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value>CH1</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>NTSC</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Normal</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.5.1 - Trigger: Video, NTSC, Normal, All Lines</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000021">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Video</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Fields</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.5.2 - Trigger: Video sync -&gt; All Fields</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000022">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Video</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>Odd Field</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.5.3 - Trigger: Video sync -&gt; Odd Field</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000023">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Video</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>Even Field</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.5.4 - Trigger: Video sync -&gt; Even Field</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000024">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <TriggerType>
+                <Value>Video</Value>
+                <IsEnabled>true</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerMode>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerHoldoff>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerHoldoff>
+              <TriggerSlope>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerCoupling>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </TriggerCoupling>
+              <PulseCoupling>
+                <Value>DC</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseCoupling>
+              <PulsePolarity>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulsePolarity>
+              <PulseWhen>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </PulseWhen>
+              <PulseWidth>
+                <Value>0.001</Value>
+                <IsEnabled>false</IsEnabled>
+              </PulseWidth>
+              <VideoStandard>
+                <Value>PAL</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoStandard>
+              <VideoPolarity>
+                <Value>Inverted</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoPolarity>
+              <VideoSync>
+                <Value>All Lines</Value>
+                <IsEnabled>true</IsEnabled>
+              </VideoSync>
+              <VideoLineNumber>
+                <Value>1</Value>
+                <IsEnabled>false</IsEnabled>
+              </VideoLineNumber>
+              <Name Metadata="Step Name">6.5.5 - Trigger: Video, PAL, Inverted, All Lines</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeTrigger" Id="00000006-0000-0000-0000-000000000025">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <TriggerType>
+            <Value>Edge</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerType>
+          <TriggerSource>
+            <Value>CH1</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerSource>
+          <TriggerMode>
+            <Value>Auto</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerMode>
+          <TriggerLevel>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </TriggerLevel>
+          <TriggerHoldoff>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </TriggerHoldoff>
+          <TriggerSlope>
+            <Value>Rise</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerSlope>
+          <TriggerCoupling>
+            <Value>DC</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerCoupling>
+          <PulseCoupling>
+            <Value>DC</Value>
+            <IsEnabled>false</IsEnabled>
+          </PulseCoupling>
+          <PulsePolarity>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </PulsePolarity>
+          <PulseWhen>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </PulseWhen>
+          <PulseWidth>
+            <Value>0.001</Value>
+            <IsEnabled>false</IsEnabled>
+          </PulseWidth>
+          <VideoStandard>
+            <Value>NTSC</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoStandard>
+          <VideoPolarity>
+            <Value>Normal</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoPolarity>
+          <VideoSync>
+            <Value>All Lines</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoSync>
+          <VideoLineNumber>
+            <Value>1</Value>
+            <IsEnabled>true</IsEnabled>
+          </VideoLineNumber>
+          <Name Metadata="Step Name">6.6 - Trigger: RESTORE - Edge, CH1, Rise, Auto, DC</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="44eadda3-e85c-4579-9264-3b867da495af" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">7 - Display</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="f0f288c8-3b1c-4c1c-aae3-b3c9dbd8529c" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">7.1 - Display Setup</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000001">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Persist>
+              <Format>
+                <Value>YT</Value>
+                <IsEnabled>true</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.1.1 - Display: Persist Off, YT</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="4e5d6b8d-4d80-4b01-b016-6e692f2d7b6c" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">7.2 - Persistence</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000004">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value>1 sec</Value>
+                <IsEnabled>true</IsEnabled>
+              </Persist>
+              <Format>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.2.1 - Display: Persist -&gt; 1 sec</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000005">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value>2 sec</Value>
+                <IsEnabled>true</IsEnabled>
+              </Persist>
+              <Format>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.2.2 - Display: Persist -&gt; 2 sec</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000006">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value>5 sec</Value>
+                <IsEnabled>true</IsEnabled>
+              </Persist>
+              <Format>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.2.3 - Display: Persist -&gt; 5 sec</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000007">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value>Infinite</Value>
+                <IsEnabled>true</IsEnabled>
+              </Persist>
+              <Format>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.2.4 - Display: Persist -&gt; Infinite</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000008">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value>Off</Value>
+                <IsEnabled>true</IsEnabled>
+              </Persist>
+              <Format>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.2.5 - Display: Persist -&gt; Off (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="a02f5266-55b8-4203-a869-e7e6e41c5360" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">7.3 - Format</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000009">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </Persist>
+              <Format>
+                <Value>XY</Value>
+                <IsEnabled>true</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.3.1 - Display: Format -&gt; XY</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeDisplayControl" Id="00000007-0000-0000-0000-000000000010">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <DisplayType>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </DisplayType>
+              <Persist>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </Persist>
+              <Format>
+                <Value>YT</Value>
+                <IsEnabled>true</IsEnabled>
+              </Format>
+              <Name Metadata="Step Name">7.3.2 - Display: Format -&gt; YT (restore)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="8a18a03e-692b-4316-9bc4-e0feea461b0f" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">8 - Measure</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="403c7ac0-3bf5-4945-91d5-8c5fbf389848" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">8.1 - Time Parameters</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000001">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Frequency</MeasureParameter>
+              <LowLimit>950</LowLimit>
+              <HighLimit>1050</HighLimit>
+              <Name Metadata="Step Name">8.1.1 - Measure: CH1 Frequency - 950-1050 Hz</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000002">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Period</MeasureParameter>
+              <LowLimit>0.00095</LowLimit>
+              <HighLimit>0.00105</HighLimit>
+              <Name Metadata="Step Name">8.1.2 - Measure: CH1 Period - 0.95-1.05 ms</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000003">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Rise Time</MeasureParameter>
+              <LowLimit>0</LowLimit>
+              <HighLimit>0.001</HighLimit>
+              <Name Metadata="Step Name">8.1.3 - Measure: CH1 Rise Time - 0-1 ms</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000004">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Fall Time</MeasureParameter>
+              <LowLimit>0</LowLimit>
+              <HighLimit>0.001</HighLimit>
+              <Name Metadata="Step Name">8.1.4 - Measure: CH1 Fall Time - 0-1 ms</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000005">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Pos Width</MeasureParameter>
+              <LowLimit>0.00045</LowLimit>
+              <HighLimit>0.00055</HighLimit>
+              <Name Metadata="Step Name">8.1.5 - Measure: CH1 Pos Width - ~500 us</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000006">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Neg Width</MeasureParameter>
+              <LowLimit>0.00045</LowLimit>
+              <HighLimit>0.00055</HighLimit>
+              <Name Metadata="Step Name">8.1.6 - Measure: CH1 Neg Width - ~500 us</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000007">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Pos Duty Cycle</MeasureParameter>
+              <LowLimit>45</LowLimit>
+              <HighLimit>55</HighLimit>
+              <Name Metadata="Step Name">8.1.7 - Measure: CH1 Pos Duty Cycle - 45-55 %</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000008">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Neg Duty Cycle</MeasureParameter>
+              <LowLimit>45</LowLimit>
+              <HighLimit>55</HighLimit>
+              <Name Metadata="Step Name">8.1.8 - Measure: CH1 Neg Duty Cycle - 45-55 %</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="6a858e9b-3a6f-4f38-aed9-fea65dafb5b7" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">8.2 - Voltage Parameters</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000010">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Peak-Peak</MeasureParameter>
+              <LowLimit>4.5</LowLimit>
+              <HighLimit>5.5</HighLimit>
+              <Name Metadata="Step Name">8.2.1 - Measure: CH1 Peak-Peak - 4.5-5.5 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000011">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Amplitude</MeasureParameter>
+              <LowLimit>4.5</LowLimit>
+              <HighLimit>5.5</HighLimit>
+              <Name Metadata="Step Name">8.2.2 - Measure: CH1 Amplitude - 4.5-5.5 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000012">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>High</MeasureParameter>
+              <LowLimit>4.5</LowLimit>
+              <HighLimit>5.5</HighLimit>
+              <Name Metadata="Step Name">8.2.3 - Measure: CH1 High - 4.5-5.5 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000013">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Low</MeasureParameter>
+              <LowLimit>-0.5</LowLimit>
+              <HighLimit>0.5</HighLimit>
+              <Name Metadata="Step Name">8.2.4 - Measure: CH1 Low - -0.5 to 0.6 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000014">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Max</MeasureParameter>
+              <LowLimit>4.5</LowLimit>
+              <HighLimit>5.5</HighLimit>
+              <Name Metadata="Step Name">8.2.5 - Measure: CH1 Max - 4.5-5.5 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000015">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Min</MeasureParameter>
+              <LowLimit>-0.5</LowLimit>
+              <HighLimit>0.5</HighLimit>
+              <Name Metadata="Step Name">8.2.6 - Measure: CH1 Min - -0.5 to 0.5 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000016">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Mean</MeasureParameter>
+              <LowLimit>2.25</LowLimit>
+              <HighLimit>2.75</HighLimit>
+              <Name Metadata="Step Name">8.2.7 - Measure: CH1 Mean - 2.5V +/-.25 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000018">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>RMS</MeasureParameter>
+              <LowLimit>3.3</LowLimit>
+              <HighLimit>3.9</HighLimit>
+              <Name Metadata="Step Name">8.2.8 - Measure: CH1 RMS - 3.3-3.9 V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000020">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Pos Overshoot</MeasureParameter>
+              <LowLimit>0</LowLimit>
+              <HighLimit>10</HighLimit>
+              <Name Metadata="Step Name">8.2.9 - Measure: CH1 Pos Overshoot - read</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="bbcde56c-0762-4828-97a1-65eb959b00e2" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">8.3 - Area and Edge Counts</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000024">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Rise Edge Count</MeasureParameter>
+              <LowLimit>0</LowLimit>
+              <HighLimit>100</HighLimit>
+              <Name Metadata="Step Name">8.3.1 - Measure: CH1 Rise Edge Count - read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000025">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Fall Edge Count</MeasureParameter>
+              <LowLimit>0</LowLimit>
+              <HighLimit>100</HighLimit>
+              <Name Metadata="Step Name">8.3.2 - Measure: CH1 Fall Edge Count - read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000026">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Pos Pulse Count</MeasureParameter>
+              <LowLimit>0</LowLimit>
+              <HighLimit>100</HighLimit>
+              <Name Metadata="Step Name">8.3.3 - Measure: CH1 Pos Pulse Count - read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="00000008-0000-0000-0000-000000000027">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Neg Pulse Count</MeasureParameter>
+              <LowLimit>0</LowLimit>
+              <HighLimit>100</HighLimit>
+              <Name Metadata="Step Name">8.3.4 - Measure: CH1 Neg Pulse Count - read</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="117089ac-46da-4730-b208-c40dd5bf7226" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">9 - Select Source</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeSelectSource" Id="00000009-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedSources>
+            <String>Ch1</String>
+            <String>Ch2</String>
+          </SelectedSources>
+          <SetState>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetState>
+          <Name Metadata="Step Name">9.1 - Select Source: CH1 + CH2 On</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSelectSource" Id="00000009-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedSources>
+            <String>Ch1</String>
+          </SelectedSources>
+          <SetState>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetState>
+          <Name Metadata="Step Name">9.2 - Select Source: CH1 only</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSelectSource" Id="00000009-0000-0000-0000-000000000003">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedSources>
+            <String>Ch1</String>
+            <String>Ch2</String>
+          </SelectedSources>
+          <SetState>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetState>
+          <Name Metadata="Step Name">9.3 - Select Source: CH1 + CH2 restore</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="d7e63b07-3a18-4397-859c-9fcf6c58d8aa" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">10 - Math</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeMath" Id="00000010-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetMathDisplay>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDisplay>
+          <SetMathDefine>
+            <Value>CH1 + CH2</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDefine>
+          <SetMathVerticalScale>
+            <Value>1 V/div</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathVerticalScale>
+          <SetMathVerticalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </SetMathVerticalPosition>
+          <Name Metadata="Step Name">10.1 - Math: CH1 + CH2, 1 V/div, On</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeMath" Id="00000010-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetMathDisplay>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDisplay>
+          <SetMathDefine>
+            <Value>CH1 - CH2</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDefine>
+          <SetMathVerticalScale>
+            <Value>2 V/div</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathVerticalScale>
+          <SetMathVerticalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </SetMathVerticalPosition>
+          <Name Metadata="Step Name">10.2 - Math: CH1 - CH2, 2 V/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeMath" Id="00000010-0000-0000-0000-000000000003">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetMathDisplay>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDisplay>
+          <SetMathDefine>
+            <Value>CH2 - CH1</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDefine>
+          <SetMathVerticalScale>
+            <Value>500 mV/div</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathVerticalScale>
+          <SetMathVerticalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </SetMathVerticalPosition>
+          <Name Metadata="Step Name">10.3 - Math: CH2 - CH1, 500 mV/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeMath" Id="00000010-0000-0000-0000-000000000004">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetMathDisplay>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDisplay>
+          <SetMathDefine>
+            <Value>CH1 x CH2</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDefine>
+          <SetMathVerticalScale>
+            <Value>5 V/div</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathVerticalScale>
+          <SetMathVerticalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </SetMathVerticalPosition>
+          <Name Metadata="Step Name">10.4 - Math: CH1 x CH2, 5 V/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeMath" Id="00000010-0000-0000-0000-000000000005">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetMathDisplay>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetMathDisplay>
+          <SetMathDefine>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </SetMathDefine>
+          <SetMathVerticalScale>
+            <Value>100 mV/div</Value>
+            <IsEnabled>false</IsEnabled>
+          </SetMathVerticalScale>
+          <SetMathVerticalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </SetMathVerticalPosition>
+          <Name Metadata="Step Name">10.5 - Math: display Off</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="3a17f38a-6a5c-41e0-9345-54bdad06d559" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">11 - FFT</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="efc9f735-85b2-4745-a216-7e3c17f6f632" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">11.1 - Windows</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeFft" Id="00000011-0000-0000-0000-000000000001">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetFftDisplay>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </SetFftDisplay>
+              <FftSource>
+                <Value>CH1</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftSource>
+              <FftSourceWaveform>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSourceWaveform>
+              <FftWindow>
+                <Value>Rectangular</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftWindow>
+              <FftVerticalUnit>
+                <Value>dBV RMS</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftVerticalUnit>
+              <FftZoomHScale>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHScale>
+              <FftZoomHPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHPosition>
+              <FftZoomVScale>
+                <Value>1x</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVScale>
+              <FftZoomVPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVPosition>
+              <Name Metadata="Step Name">11.1.1 - FFT: CH1, Rectangular</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeFft" Id="00000011-0000-0000-0000-000000000002">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetFftDisplay>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </SetFftDisplay>
+              <FftSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSource>
+              <FftSourceWaveform>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSourceWaveform>
+              <FftWindow>
+                <Value>Hanning</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftWindow>
+              <FftVerticalUnit>
+                <Value>dBV RMS</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftVerticalUnit>
+              <FftZoomHScale>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHScale>
+              <FftZoomHPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHPosition>
+              <FftZoomVScale>
+                <Value>1x</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVScale>
+              <FftZoomVPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVPosition>
+              <Name Metadata="Step Name">11.1.2 - FFT: window -&gt; Hanning</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeFft" Id="00000011-0000-0000-0000-000000000003">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetFftDisplay>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </SetFftDisplay>
+              <FftSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSource>
+              <FftSourceWaveform>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSourceWaveform>
+              <FftWindow>
+                <Value>Flattop</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftWindow>
+              <FftVerticalUnit>
+                <Value>dBV RMS</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftVerticalUnit>
+              <FftZoomHScale>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHScale>
+              <FftZoomHPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHPosition>
+              <FftZoomVScale>
+                <Value>1x</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVScale>
+              <FftZoomVPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVPosition>
+              <Name Metadata="Step Name">11.1.3 - FFT: window -&gt; Flattop</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9730c889-69bd-4561-9c4d-257b5c8de22a">
+          <Name Metadata="Step Name">11.2 - Source</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_SCOPE.ScopeFft" Id="00000011-0000-0000-0000-000000000004">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetFftDisplay>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </SetFftDisplay>
+              <FftSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSource>
+              <FftSourceWaveform>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSourceWaveform>
+              <FftWindow>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftWindow>
+              <FftVerticalUnit>
+                <Value>dBV RMS</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftVerticalUnit>
+              <FftZoomHScale>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHScale>
+              <FftZoomHPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHPosition>
+              <FftZoomVScale>
+                <Value>1x</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVScale>
+              <FftZoomVPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVPosition>
+              <Name Metadata="Step Name">11.2.1 - FFT: source -&gt; Ch2, SrcWfm Off</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeFft" Id="00000011-0000-0000-0000-000000000008">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetFftDisplay>
+                <Value>On</Value>
+                <IsEnabled>true</IsEnabled>
+              </SetFftDisplay>
+              <FftSource>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSource>
+              <FftSourceWaveform>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftSourceWaveform>
+              <FftWindow>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftWindow>
+              <FftVerticalUnit>
+                <Value>dBV RMS</Value>
+                <IsEnabled>true</IsEnabled>
+              </FftVerticalUnit>
+              <FftZoomHScale>
+                <Value />
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHScale>
+              <FftZoomHPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomHPosition>
+              <FftZoomVScale>
+                <Value>1x</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVScale>
+              <FftZoomVPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </FftZoomVPosition>
+              <Name Metadata="Step Name">11.2.2 - FFT: display Off</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="427e060c-08e4-4535-8870-3bc21a3e2aea" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">12 - Zoom</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeSelectSource" Id="bf8b76f7-a453-45bb-b453-391fca1aeda8">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedSources>
+            <String>Ch1</String>
+          </SelectedSources>
+          <SetState>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </SetState>
+          <Name Metadata="Step Name">12.1 - Select Source CH1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeZoom" Id="00000012-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ZoomState>
+            <Value>On</Value>
+            <IsEnabled>true</IsEnabled>
+          </ZoomState>
+          <ZoomMode>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomMode>
+          <ZoomFactor>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomFactor>
+          <ZoomHorizontalPosition>
+            <Value>10</Value>
+            <IsEnabled>true</IsEnabled>
+          </ZoomHorizontalPosition>
+          <ZoomHorizontalScale>0.00025</ZoomHorizontalScale>
+          <Name Metadata="Step Name">12.2 - Zoom: On, Position 10</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeZoom" Id="00000012-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ZoomState>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomState>
+          <ZoomMode>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomMode>
+          <ZoomFactor>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomFactor>
+          <ZoomHorizontalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </ZoomHorizontalPosition>
+          <ZoomHorizontalScale>0.000125</ZoomHorizontalScale>
+          <Name Metadata="Step Name">12.3 - Zoom: scale -&gt; 125 us/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeZoom" Id="00000012-0000-0000-0000-000000000003">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ZoomState>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomState>
+          <ZoomMode>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomMode>
+          <ZoomFactor>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomFactor>
+          <ZoomHorizontalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </ZoomHorizontalPosition>
+          <ZoomHorizontalScale>5E-05</ZoomHorizontalScale>
+          <Name Metadata="Step Name">12.4 - Zoom: scale -&gt; 50 us/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeZoom" Id="00000012-0000-0000-0000-000000000004">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ZoomState>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomState>
+          <ZoomMode>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomMode>
+          <ZoomFactor>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomFactor>
+          <ZoomHorizontalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </ZoomHorizontalPosition>
+          <ZoomHorizontalScale>2.5E-05</ZoomHorizontalScale>
+          <Name Metadata="Step Name">12.5 - Zoom: scale -&gt; 25 us/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeZoom" Id="00000012-0000-0000-0000-000000000006">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ZoomState>
+            <Value>Off</Value>
+            <IsEnabled>true</IsEnabled>
+          </ZoomState>
+          <ZoomMode>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomMode>
+          <ZoomFactor>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </ZoomFactor>
+          <ZoomHorizontalPosition>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </ZoomHorizontalPosition>
+          <ZoomHorizontalScale>NaN</ZoomHorizontalScale>
+          <Name Metadata="Step Name">12.6 - Zoom: Off</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9b488641-5bc7-4d12-a235-badf52653c4c" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">13 - Cursor</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="ec4314a0-eb2c-4419-ad5d-dee7eda1245f">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetTimebaseScale>true</SetTimebaseScale>
+          <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
+          <Position>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </Position>
+          <ChannelName>CH1</ChannelName>
+          <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
+          <VertScale>
+            <Value>2 V/div</Value>
+            <IsEnabled>true</IsEnabled>
+          </VertScale>
+          <VertPosition>
+            <Value>-1</Value>
+            <IsEnabled>true</IsEnabled>
+          </VertPosition>
+          <Coupling>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </Coupling>
+          <Attenuation>
+            <Value>X1</Value>
+            <IsEnabled>true</IsEnabled>
+          </Attenuation>
+          <Bandwidth>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </Bandwidth>
+          <TriggerType>
+            <Value>Edge</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerType>
+          <TriggerSource>
+            <Value>CH1</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerSource>
+          <TriggerLevel>
+            <Value>2</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerLevel>
+          <TriggerSlope>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </TriggerSlope>
+          <TriggerMode>
+            <Value>Normal</Value>
+            <IsEnabled>true</IsEnabled>
+          </TriggerMode>
+          <Name Metadata="Step Name">13.1 - Quick Setup Cursor</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeCursor" Id="00000013-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CursorFunction>VBars</CursorFunction>
+          <CursorSource>
+            <Value>Ch1</Value>
+            <IsEnabled>true</IsEnabled>
+          </CursorSource>
+          <VBarUnits>
+            <Value>Seconds</Value>
+            <IsEnabled>true</IsEnabled>
+          </VBarUnits>
+          <SetVBarPositions>true</SetVBarPositions>
+          <VBar1Position>-0.0005</VBar1Position>
+          <VBar2Position>0.0005</VBar2Position>
+          <ReadVBarsResult>true</ReadVBarsResult>
+          <SetHBarPositions>false</SetHBarPositions>
+          <HBar1Position>-1</HBar1Position>
+          <HBar2Position>1</HBar2Position>
+          <ReadHBarsResult>false</ReadHBarsResult>
+          <ValidateDeltaTime>true</ValidateDeltaTime>
+          <DeltaTimeLow>0.0009</DeltaTimeLow>
+          <DeltaTimeHigh>0.0011</DeltaTimeHigh>
+          <ValidateAmp1>false</ValidateAmp1>
+          <Amp1Low>-80</Amp1Low>
+          <Amp1High>0</Amp1High>
+          <ValidateAmp2>false</ValidateAmp2>
+          <Amp2Low>-80</Amp2Low>
+          <Amp2High>0</Amp2High>
+          <ValidateDeltaV>false</ValidateDeltaV>
+          <DeltaVLow>0</DeltaVLow>
+          <DeltaVHigh>5</DeltaVHigh>
+          <Name Metadata="Step Name">13.2 - Cursor: VBars, CH1 - 1 ms +/- 10%</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeCursor" Id="00000013-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CursorFunction>VBars</CursorFunction>
+          <CursorSource>
+            <Value>Ch2</Value>
+            <IsEnabled>true</IsEnabled>
+          </CursorSource>
+          <VBarUnits>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </VBarUnits>
+          <SetVBarPositions>false</SetVBarPositions>
+          <VBar1Position>-0.0005</VBar1Position>
+          <VBar2Position>0.0005</VBar2Position>
+          <ReadVBarsResult>false</ReadVBarsResult>
+          <SetHBarPositions>false</SetHBarPositions>
+          <HBar1Position>-1</HBar1Position>
+          <HBar2Position>1</HBar2Position>
+          <ReadHBarsResult>false</ReadHBarsResult>
+          <ValidateDeltaTime>false</ValidateDeltaTime>
+          <DeltaTimeLow>0</DeltaTimeLow>
+          <DeltaTimeHigh>1</DeltaTimeHigh>
+          <ValidateAmp1>false</ValidateAmp1>
+          <Amp1Low>-80</Amp1Low>
+          <Amp1High>0</Amp1High>
+          <ValidateAmp2>false</ValidateAmp2>
+          <Amp2Low>-80</Amp2Low>
+          <Amp2High>0</Amp2High>
+          <ValidateDeltaV>false</ValidateDeltaV>
+          <DeltaVLow>0</DeltaVLow>
+          <DeltaVHigh>5</DeltaVHigh>
+          <Name Metadata="Step Name">13.3 - Cursor: VBars, source -&gt; Ch2</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeCursor" Id="00000013-0000-0000-0000-000000000003">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CursorFunction>HBars</CursorFunction>
+          <CursorSource>
+            <Value>Ch1</Value>
+            <IsEnabled>true</IsEnabled>
+          </CursorSource>
+          <VBarUnits>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </VBarUnits>
+          <SetVBarPositions>false</SetVBarPositions>
+          <VBar1Position>-0.0005</VBar1Position>
+          <VBar2Position>0.0005</VBar2Position>
+          <ReadVBarsResult>false</ReadVBarsResult>
+          <SetHBarPositions>true</SetHBarPositions>
+          <HBar1Position>-2</HBar1Position>
+          <HBar2Position>2</HBar2Position>
+          <ReadHBarsResult>true</ReadHBarsResult>
+          <ValidateDeltaTime>false</ValidateDeltaTime>
+          <DeltaTimeLow>0</DeltaTimeLow>
+          <DeltaTimeHigh>1</DeltaTimeHigh>
+          <ValidateAmp1>false</ValidateAmp1>
+          <Amp1Low>-80</Amp1Low>
+          <Amp1High>0</Amp1High>
+          <ValidateAmp2>false</ValidateAmp2>
+          <Amp2Low>-80</Amp2Low>
+          <Amp2High>0</Amp2High>
+          <ValidateDeltaV>true</ValidateDeltaV>
+          <DeltaVLow>3</DeltaVLow>
+          <DeltaVHigh>5</DeltaVHigh>
+          <Name Metadata="Step Name">13.4 - Cursor: HBars, CH1 - V = 4 V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeCursor" Id="00000013-0000-0000-0000-000000000004">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CursorFunction>Off</CursorFunction>
+          <CursorSource>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </CursorSource>
+          <VBarUnits>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </VBarUnits>
+          <SetVBarPositions>false</SetVBarPositions>
+          <VBar1Position>-0.0005</VBar1Position>
+          <VBar2Position>0.0005</VBar2Position>
+          <ReadVBarsResult>false</ReadVBarsResult>
+          <SetHBarPositions>false</SetHBarPositions>
+          <HBar1Position>-1</HBar1Position>
+          <HBar2Position>1</HBar2Position>
+          <ReadHBarsResult>false</ReadHBarsResult>
+          <ValidateDeltaTime>false</ValidateDeltaTime>
+          <DeltaTimeLow>0</DeltaTimeLow>
+          <DeltaTimeHigh>1</DeltaTimeHigh>
+          <ValidateAmp1>false</ValidateAmp1>
+          <Amp1Low>-80</Amp1Low>
+          <Amp1High>0</Amp1High>
+          <ValidateAmp2>false</ValidateAmp2>
+          <Amp2Low>-80</Amp2Low>
+          <Amp2High>0</Amp2High>
+          <ValidateDeltaV>false</ValidateDeltaV>
+          <DeltaVLow>0</DeltaVLow>
+          <DeltaVHigh>5</DeltaVHigh>
+          <Name Metadata="Step Name">13.5 - Cursor: Off</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="4dda3140-eaa4-42e8-8ed1-0d6a38d60945" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">14 - Counter</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeCounter" Id="00000014-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CounterChannel>Ch1</CounterChannel>
+          <SetCounterDisplay>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </SetCounterDisplay>
+          <TriggerLevel>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </TriggerLevel>
+          <SettleTimeMs>500</SettleTimeMs>
+          <ReadFrequency>true</ReadFrequency>
+          <ValidateFrequency>true</ValidateFrequency>
+          <FrequencyLow>950</FrequencyLow>
+          <FrequencyHigh>1050</FrequencyHigh>
+          <Name Metadata="Step Name">14.1 - Counter: CH1 - validate 950-1050 Hz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeCounter" Id="00000014-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CounterChannel>Ch2</CounterChannel>
+          <SetCounterDisplay>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </SetCounterDisplay>
+          <TriggerLevel>
+            <Value />
+            <IsEnabled>false</IsEnabled>
+          </TriggerLevel>
+          <SettleTimeMs>500</SettleTimeMs>
+          <ReadFrequency>true</ReadFrequency>
+          <ValidateFrequency>true</ValidateFrequency>
+          <FrequencyLow>0</FrequencyLow>
+          <FrequencyHigh>10</FrequencyHigh>
+          <Name Metadata="Step Name">14.2 - Counter: CH2 - read frequency</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeCommand" Id="68f2af67-8093-477c-85b0-304601714132">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias />
+          <QueryAlias />
+          <ScpiCommand>*RST</ScpiCommand>
+          <ParameterValue />
+          <ParameterValue2 />
+          <Validate>false</Validate>
+          <ValidationQuery />
+          <ExpectedResponse />
+          <Name Metadata="Step Name">14.3 - Scope Default Setup after Counter</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="f1c2e727-8da5-4304-9e77-857c399a6ead" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">15 - Save and Recall</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="de82bcbb-36a2-4ea2-b83e-e6c12b70806c">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetTimebaseScale>true</SetTimebaseScale>
+          <TimebaseDivisionAlias>5 ms/div</TimebaseDivisionAlias>
+          <Position>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </Position>
+          <Name Metadata="Step Name">15.1 - Set Horizontal 5 ms/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSaveRecall" Id="00000016-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <Action>Save</Action>
+          <Target>InternalMemory</Target>
+          <MemorySlot>1</MemorySlot>
+          <FilePath>E:/SETUP1.SET</FilePath>
+          <PostActionDelayMs>300</PostActionDelayMs>
+          <Name Metadata="Step Name">15.2 - Save Recall: Save -&gt; slot 1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="f999a46a-34ef-44c1-9eba-958b862c23ab">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetTimebaseScale>true</SetTimebaseScale>
+          <TimebaseDivisionAlias>10 ms/div</TimebaseDivisionAlias>
+          <Position>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </Position>
+          <Name Metadata="Step Name">15.3 - Set Horizontal 10 ms/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSaveRecall" Id="00000016-0000-0000-0000-000000000003">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <Action>Save</Action>
+          <Target>InternalMemory</Target>
+          <MemorySlot>5</MemorySlot>
+          <FilePath>E:/SETUP1.SET</FilePath>
+          <PostActionDelayMs>300</PostActionDelayMs>
+          <Name Metadata="Step Name">15.4 - Save Recall: Save -&gt; slot 5</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeHorizontal" Id="3661b6f4-3c23-4878-9a60-aae1a3a0b6e8">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SetTimebaseScale>true</SetTimebaseScale>
+          <TimebaseDivisionAlias>1 ms/div</TimebaseDivisionAlias>
+          <Position>
+            <Value>0</Value>
+            <IsEnabled>false</IsEnabled>
+          </Position>
+          <Name Metadata="Step Name">15.5 - Set Horizontal 1 ms/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSaveRecall" Id="00000016-0000-0000-0000-000000000005">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <Action>Save</Action>
+          <Target>InternalMemory</Target>
+          <MemorySlot>9</MemorySlot>
+          <FilePath>E:/SETUP1.SET</FilePath>
+          <PostActionDelayMs>300</PostActionDelayMs>
+          <Name Metadata="Step Name">15.6 - Save Recall: Save -&gt; slot 9</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSaveRecall" Id="00000016-0000-0000-0000-000000000002">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <Action>Recall</Action>
+          <Target>InternalMemory</Target>
+          <MemorySlot>1</MemorySlot>
+          <FilePath>E:/SETUP1.SET</FilePath>
+          <PostActionDelayMs>300</PostActionDelayMs>
+          <Name Metadata="Step Name">15.7 - Save Recall: Recall &lt;- slot 1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeQuery" Id="01c33db6-5331-421f-abc1-8bf1cc718b8a">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedQueryAlias />
+          <ScpiQuery>TIM:SCAL?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <CheckMode>Regex</CheckMode>
+          <StringMatch>Contains</StringMatch>
+          <ExpectedString />
+          <Units>s/div</Units>
+          <RegexPattern>^\+?5(?:\.0+)?[Ee][-+]?0*3$</RegexPattern>
+          <CaseSensitive>false</CaseSensitive>
+          <Name Metadata="Step Name">15.8 - Scope Query Hor Scale = 5ms/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSaveRecall" Id="00000016-0000-0000-0000-000000000004">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <Action>Recall</Action>
+          <Target>InternalMemory</Target>
+          <MemorySlot>5</MemorySlot>
+          <FilePath>E:/SETUP1.SET</FilePath>
+          <PostActionDelayMs>300</PostActionDelayMs>
+          <Name Metadata="Step Name">15.9 - Save Recall: Recall &lt;- slot 5</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeQuery" Id="4f33a968-d7c0-4ebd-94c5-085bfb20da1e">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedQueryAlias />
+          <ScpiQuery>TIM:SCAL?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <CheckMode>Regex</CheckMode>
+          <StringMatch>Contains</StringMatch>
+          <ExpectedString />
+          <Units>s/div</Units>
+          <RegexPattern>^\+?1(?:\.0+)?[Ee][-+]?0*2$</RegexPattern>
+          <CaseSensitive>false</CaseSensitive>
+          <Name Metadata="Step Name">15.10 - Scope Query Hor Scale = 10ms/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeSaveRecall" Id="00000016-0000-0000-0000-000000000006">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <Action>Recall</Action>
+          <Target>InternalMemory</Target>
+          <MemorySlot>9</MemorySlot>
+          <FilePath>E:/SETUP1.SET</FilePath>
+          <PostActionDelayMs>300</PostActionDelayMs>
+          <Name Metadata="Step Name">15.11 - Save Recall: Recall &lt;- slot 9</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeQuery" Id="390b1916-b3bd-4adc-961b-158bd4db42ef">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <SelectedQueryAlias />
+          <ScpiQuery>TIM:SCAL?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <CheckMode>Regex</CheckMode>
+          <StringMatch>Contains</StringMatch>
+          <ExpectedString />
+          <Units>s/div</Units>
+          <RegexPattern>^\+?1(?:\.0+)?[Ee][-+]?0*3$</RegexPattern>
+          <CaseSensitive>false</CaseSensitive>
+          <Name Metadata="Step Name">15.12 - Scope Query Hor Scale = 1ms/div</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="74c37377-1044-483b-b447-f9a88ba3e27d">
+      <Name Metadata="Step Name">16 - Final Reset</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_SCOPE.ScopeCommand" Id="00000018-0000-0000-0000-000000000001">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias />
+          <QueryAlias />
+          <ScpiCommand />
+          <ParameterValue />
+          <ParameterValue2 />
+          <Validate>false</Validate>
+          <ValidationQuery />
+          <ExpectedResponse />
+          <Name Metadata="Step Name">16.1 - Command: *RST - final reset</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+  </Package.Dependencies>
+</TestPlan>

@@ -1,4 +1,4 @@
-﻿using OpenTap;
+using OpenTap;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -36,6 +36,8 @@ namespace FTS_SCOPE
                 OnPropertyChanged(nameof(AvailableCounterChannels));
                 OnPropertyChanged(nameof(AvailableCounterStates));
                 OnPropertyChanged(nameof(IsCounterSupported));
+                OnPropertyChanged(nameof(HasCounterState));
+                OnPropertyChanged(nameof(HasCounterLevel));
             }
         }
 
@@ -47,9 +49,20 @@ namespace FTS_SCOPE
 
         #region Visibility helpers
 
+        // The step is usable as soon as the frequency can be read (CounterValueQuery). Models where the
+        // counter is a plain measurement (e.g. Keysight EDUX1052A: MEAS:COUN?) have no on/off state
+        // and no counter trigger level, so those two are optional and checked separately below.
         [Browsable(false)]
         public bool IsCounterSupported =>
+            !string.IsNullOrEmpty(CC?.CounterValueQuery);
+
+        [Browsable(false)]
+        public bool HasCounterState =>
             !string.IsNullOrEmpty(CC?.CounterStateCommand);
+
+        [Browsable(false)]
+        public bool HasCounterLevel =>
+            !string.IsNullOrEmpty(CC?.CounterLevelCommand);
 
         [Browsable(false)]
         public IEnumerable<string> AvailableCounterChannels =>
@@ -79,14 +92,14 @@ namespace FTS_SCOPE
 
         [Display("Counter Display", Group: "Counter — Setup", Order: 1.0,
             Description: "Turn the counter on or off for the selected channel.")]
-        [EnabledIf(nameof(IsCounterSupported), true, HideIfDisabled = true)]
+        [EnabledIf(nameof(HasCounterState), true, HideIfDisabled = true)]
         [AvailableValues(nameof(AvailableCounterStates))]
         public Enabled<string> SetCounterDisplay { get; set; }
             = new Enabled<string> { IsEnabled = true, Value = "On" };
 
         [Display("Trigger Level (V)", Group: "Counter — Trigger Level", Order: 2.0,
             Description: "Enable and set counter trigger voltage level.")]
-        [EnabledIf(nameof(IsCounterSupported), true, HideIfDisabled = true)]
+        [EnabledIf(nameof(HasCounterLevel), true, HideIfDisabled = true)]
         [Unit("V")]
         public Enabled<double> TriggerLevel { get; set; }
             = new Enabled<double> { IsEnabled = false, Value = 0.0 };
@@ -140,7 +153,7 @@ namespace FTS_SCOPE
 
             if (!IsCounterSupported)
             {
-                Log.Error($"Counter commands not defined for model '{Scope.Model}'.");
+                Log.Error($"CounterValueQuery not defined for model '{Scope.Model}'.");
                 UpgradeVerdict(Verdict.Error);
                 return;
             }
@@ -154,19 +167,22 @@ namespace FTS_SCOPE
             bool ok = true;
 
             // ── 1. Counter State ───────────────────────────────────────────
-            if (SetCounterDisplay.IsEnabled && !string.IsNullOrEmpty(cc.CounterStateCommand))
+            if (SetCounterDisplay.IsEnabled)
             {
-                var stateDef = FindItem(def.CounterStates, SetCounterDisplay.Value)
-                    ?? throw new Exception($"Counter state '{SetCounterDisplay.Value}' not found.");
+                if (!string.IsNullOrEmpty(cc.CounterStateCommand))
+                {
+                    var stateDef = FindItem(def.CounterStates, SetCounterDisplay.Value)
+                        ?? throw new Exception($"Counter state '{SetCounterDisplay.Value}' not found.");
 
-                ok &= Scope.ScpiCommandValidated(
-                    Resolve(cc.CounterStateCommand, scpiValue, stateDef.ScpiValue),
-                    Resolve(cc.CounterStateQuery, scpiValue),
-                    stateDef.QueryValue);
-                Log.Info($"{CounterChannel} counter → {stateDef.ScpiValue}.");
+                    ok &= Scope.ScpiCommandValidated(
+                        Resolve(cc.CounterStateCommand, scpiValue, stateDef.ScpiValue),
+                        Resolve(cc.CounterStateQuery, scpiValue),
+                        stateDef.QueryValue);
+                    Log.Info($"{CounterChannel} counter → {stateDef.ScpiValue}.");
+                }
+                else
+                    Log.Warning("CounterStateCommand not defined in XML — state skipped.");
             }
-            else
-                Log.Warning("CounterStateCommand not defined in XML — state skipped.");
 
             // ── 2. Trigger Level ───────────────────────────────────────────
             if (TriggerLevel.IsEnabled)

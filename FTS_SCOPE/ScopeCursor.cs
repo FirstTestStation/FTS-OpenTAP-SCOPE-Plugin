@@ -1,4 +1,4 @@
-﻿using OpenTap;
+using OpenTap;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -69,6 +69,15 @@ namespace FTS_SCOPE
         [Browsable(false)] public bool IsCursorQuerySupported => !string.IsNullOrEmpty(CC?.CursorQuery);
         [Browsable(false)] public bool IsVBarsQuerySupported => !string.IsNullOrEmpty(CC?.CursorVBarsQuery);
         [Browsable(false)] public bool IsHBarsQuerySupported => !string.IsNullOrEmpty(CC?.CursorHBarsQuery);
+
+        // Readback is possible with the compound query (Tektronix: CURSor:VBArs?) or, when the model has none
+        // (Keysight), by assembling the same fields from the individual position queries.
+        [Browsable(false)]
+        public bool IsVBarsReadSupported => IsVBarsQuerySupported ||
+            (!string.IsNullOrEmpty(CC?.CursorVBar1PositionQuery) && !string.IsNullOrEmpty(CC?.CursorVBar2PositionQuery));
+        [Browsable(false)]
+        public bool IsHBarsReadSupported => IsHBarsQuerySupported ||
+            (!string.IsNullOrEmpty(CC?.CursorHBar1PositionQuery) && !string.IsNullOrEmpty(CC?.CursorHBar2PositionQuery));
 
         // Resolved against the XML CursorFunctions ScpiValue so the check is
         // model-generic — no hardcoded "VBars" / "HBars" strings here.
@@ -182,10 +191,12 @@ namespace FTS_SCOPE
                 "ΔT   = pos2 − pos1  (unit = s or Hz from field[0])\n" +
                 "1/ΔT = 1 / |ΔT|    (reciprocal unit)\n\n" +
                 "Both values are written to the ΔT and 1/ΔT output fields.\n" +
-                "Only shown if CursorVBarsQuery is present in the XML.")]
+                "Models without this compound query (Keysight) get the same three fields from\n" +
+                "CursorVBarUnitsQuery, CursorVBar1PositionQuery and CursorVBar2PositionQuery.\n" +
+                "Only shown if CursorVBarsQuery or the two VBar position queries are in the XML.")]
         [EnabledIf(nameof(IsCursorSupported), true, HideIfDisabled = true)]
         [EnabledIf(nameof(IsVBarMode), true, HideIfDisabled = true)]
-        [EnabledIf(nameof(IsVBarsQuerySupported), true, HideIfDisabled = true)]
+        [EnabledIf(nameof(IsVBarsReadSupported), true, HideIfDisabled = true)]
         public bool ReadVBarsResult { get; set; } = true;
 
         // =====================================================================
@@ -225,13 +236,15 @@ namespace FTS_SCOPE
                 "HBar Units  = field[0]  (VOLTS → V, DECIBELS → dB, DIVS → div, AMPS → A …)\n" +
                 "Amplitude 1 = field[1]  — amplitude at cursor 1 position\n" +
                 "Amplitude 2 = field[2]  — amplitude at cursor 2 position\n" +
-                "ΔV          = amp@c1 − amp@c2\n\n" +
+                "ΔV          = |amp@c1 − amp@c2|  (magnitude: independent of which cursor is higher)\n\n" +
                 "Available in both VBars and HBars modes:\n" +
                 "  VBars / FFT  : reads spectral amplitude at each frequency cursor.\n" +
                 "  HBars        : reads amplitude at each horizontal bar position.\n" +
-                "Only shown if CursorHBarsQuery is present in the XML.")]
+                "Models without this compound query (Keysight) get the same three fields from\n" +
+                "CursorHBarUnitsQuery, CursorHBar1PositionQuery and CursorHBar2PositionQuery.\n" +
+                "Only shown if CursorHBarsQuery or the two HBar position queries are in the XML.")]
         [EnabledIf(nameof(IsCursorSupported), true, HideIfDisabled = true)]
-        [EnabledIf(nameof(IsHBarsQuerySupported), true, HideIfDisabled = true)]
+        [EnabledIf(nameof(IsHBarsReadSupported), true, HideIfDisabled = true)]
         public bool ReadHBarsResult { get; set; } = false;
 
         // =====================================================================
@@ -311,7 +324,7 @@ namespace FTS_SCOPE
 
         [Display("Validate ΔV / ΔAmplitude", Group: "Limits", Order: 11.2,
             Description:
-                "Validate ΔV = Amp@C1 − Amp@C2 (computed from CURSor:HBArs? fields).\n" +
+                "Validate ΔV = |Amp@C1 − Amp@C2| (computed from the HBars readback fields).\n" +
                 "Unit is derived from field[0] of that response at runtime.\n" +
                 "Requires ReadHBarsResult to be enabled — hidden otherwise.")]
         [EnabledIf(nameof(ReadHBarsResult), true, HideIfDisabled = true)]
@@ -360,7 +373,7 @@ namespace FTS_SCOPE
         [Output]
         [Display("ΔV / ΔAmplitude", Group: "Output", Order: 20.4,
             Description:
-                "Amp@C1 − Amp@C2 computed from CURSor:HBArs? fields.\n" +
+                "|Amp@C1 − Amp@C2| computed from the HBars readback fields.\n" +
                 "NaN if ReadHBarsResult is disabled.")]
         public double DeltaV { get; private set; } = double.NaN;
 
@@ -521,14 +534,16 @@ namespace FTS_SCOPE
             // or validated. `decimals` only affects the formatted log string.
             if (ReadVBarsResult && IsVBarMode)
             {
-                if (string.IsNullOrEmpty(cc.CursorVBarsQuery))
+                string raw = ReadCompound(cc.CursorVBarsQuery, cc.CursorVBarUnitsQuery,
+                    cc.CursorVBar1PositionQuery, cc.CursorVBar2PositionQuery, NormaliseVBarUnit);
+
+                if (raw.Length == 0)
                 {
-                    Log.Warning("CursorVBarsQuery not defined in XML — VBar readback skipped.");
+                    Log.Warning("CursorVBarsQuery and the VBar position queries are not defined in XML — VBar readback skipped.");
                 }
                 else
                 {
-                    string raw = Scope.ScpiQuery(cc.CursorVBarsQuery).Trim();
-                    Log.Info($"CURSor:VBArs? → '{raw}'");
+                    Log.Info($"VBars readback → '{raw}'");
 
                     var f = raw.Split(';');
                     if (f.Length >= 3)
@@ -560,14 +575,16 @@ namespace FTS_SCOPE
             // Amplitudes/ΔV kept at full precision — same rationale as step 6.
             if (ReadHBarsResult)
             {
-                if (string.IsNullOrEmpty(cc.CursorHBarsQuery))
+                string raw = ReadCompound(cc.CursorHBarsQuery, cc.CursorHBarUnitsQuery,
+                    cc.CursorHBar1PositionQuery, cc.CursorHBar2PositionQuery, u => u);
+
+                if (raw.Length == 0)
                 {
-                    Log.Warning("CursorHBarsQuery not defined in XML — HBar readback skipped.");
+                    Log.Warning("CursorHBarsQuery and the HBar position queries are not defined in XML — HBar readback skipped.");
                 }
                 else
                 {
-                    string raw = Scope.ScpiQuery(cc.CursorHBarsQuery).Trim();
-                    Log.Info($"CURSor:HBArs? → '{raw}'");
+                    Log.Info($"HBars readback → '{raw}'");
 
                     var f = raw.Split(';');
                     if (f.Length >= 3)
@@ -579,7 +596,9 @@ namespace FTS_SCOPE
                         {
                             Amplitude1 = amp1;
                             Amplitude2 = amp2;
-                            DeltaV = amp1 - amp2;
+                            // Magnitude: the sign only says which cursor sits higher. With a signed amp1 − amp2, HBar1 = −2 /
+                            // HBar2 = +2 (the step defaults and the plan) gave −4 V and failed the limits [3, 5].
+                            DeltaV = Math.Abs(amp1 - amp2);
 
                             Log.Info(
                                 $"HBar units={HBarUnitsReadback}  " +
@@ -627,6 +646,36 @@ namespace FTS_SCOPE
         // =====================================================================
         // Helpers
         // =====================================================================
+
+        /// <summary>
+        /// Returns the compound readback "{units};{value1};{value2}" that the parsing code expects.
+        /// Tektronix answers it with one query (CURSor:VBArs? / CURSor:HBArs?). Keysight has no such query
+        /// (one value per :MARKer query), so the same three fields are assembled from the individual
+        /// units / position queries. Returns "" when neither form is defined in the XML.
+        /// </summary>
+        private string ReadCompound(string compoundQuery, string unitsQuery, string query1, string query2,
+            Func<string, string> normaliseUnits)
+        {
+            if (!string.IsNullOrEmpty(compoundQuery))
+                return Scope.ScpiQuery(compoundQuery).Trim();
+
+            if (string.IsNullOrEmpty(query1) || string.IsNullOrEmpty(query2))
+                return string.Empty;
+
+            string units = string.IsNullOrEmpty(unitsQuery)
+                ? string.Empty
+                : normaliseUnits(Scope.ScpiQuery(unitsQuery).Trim());
+            string v1 = Scope.ScpiQuery(query1).Trim();
+            string v2 = Scope.ScpiQuery(query2).Trim();
+            return $"{units};{v1};{v2}";
+        }
+
+        /// <summary>Keysight answers MARK:XUN? with SEC / HERT, Tektronix with SECONDS / HERTZ:
+        /// the readback code only knows the long forms.</summary>
+        private static string NormaliseVBarUnit(string raw) =>
+            raw.StartsWith("HERT", StringComparison.OrdinalIgnoreCase) ? "HERTZ" :
+            raw.StartsWith("SEC", StringComparison.OrdinalIgnoreCase) ? "SECONDS" :
+            raw.ToUpperInvariant();
 
         private static bool TryParseDouble(string s, out double value) =>
             double.TryParse(s.Trim(), NumberStyles.Float,
@@ -701,10 +750,10 @@ namespace FTS_SCOPE
             string.IsNullOrEmpty(raw) ? string.Empty :
             raw.ToUpperInvariant() switch
             {
-                "VOLTS" => "V",
+                "VOLTS" or "VOLT" => "V",
                 "DIVS" => "div",
                 "DECIBELS" => "dB",
-                "AMPS" => "A",
+                "AMPS" or "AMP" => "A",
                 "VOLTSSQUARED" => "V²",
                 "AMPSSQUARED" => "A²",
                 "VOLTSAMPS" => "VA",

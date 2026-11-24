@@ -89,6 +89,16 @@ Click OK to begin the exhaustive validation.</Message>
           <ChildTestSteps />
           <BreakConditions>BreakOnError, BreakOnFail</BreakConditions>
         </TestStep>
+        <TestStep type="FTS_SCOPE.ScopeMeasure" Id="d08cc635-d726-40da-80c4-4a0a17b821fc">
+          <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+          <ChannelName>CH1</ChannelName>
+          <MeasureParameter>Amplitude</MeasureParameter>
+          <LowLimit>4.9</LowLimit>
+          <HighLimit>5.2</HighLimit>
+          <Name Metadata="Step Name">2.4- Check if 5Vpp is present</Name>
+          <ChildTestSteps />
+          <BreakConditions>BreakOnError, BreakOnFail</BreakConditions>
+        </TestStep>
         <TestStep type="FTS_SCOPE.ScopeTrigger" Id="19c5d180-dda5-4942-a49a-9c634a06d67b">
           <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
           <TriggerType>
@@ -4683,8 +4693,8 @@ Click OK to begin the exhaustive validation.</Message>
           <Amp2Low>-80</Amp2Low>
           <Amp2High>0</Amp2High>
           <ValidateDeltaV>true</ValidateDeltaV>
-          <DeltaVLow>-5</DeltaVLow>
-          <DeltaVHigh>-3</DeltaVHigh>
+          <DeltaVLow>3</DeltaVLow>
+          <DeltaVHigh>5</DeltaVHigh>
           <Name Metadata="Step Name">13.4 - Cursor: HBars, CH1 - V = 4 V</Name>
           <ChildTestSteps />
         </TestStep>

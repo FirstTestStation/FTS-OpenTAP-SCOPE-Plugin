@@ -21,20 +21,11 @@
     <CreateOpenTapPackage>true</CreateOpenTapPackage>
   </PropertyGroup>
 
-  <!-- Source files: copy to bin output directory -->
+  <!-- Source files: copy to the bin output directory.
+       Update (not Include): SDK projects already list these files as None items.
+       Any file added to ScopeModels\ (*.xml) or Validation\ (TapPlans, TapSettings, data, README) is picked up automatically. -->
   <ItemGroup>
-    <!-- Instrument XML definitions -->
-    <None Include="ScopeModels\*.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-
-    <!-- Validation TapPlan -->
-    <None Include="Validation\*_Validation.TapPlan">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-
-    <!-- Validation TapSettings -->
-    <None Include="Validation\Scope.TapSettings">
+    <None Update="ScopeModels\*.xml;Validation\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
@@ -43,25 +34,22 @@
   <Target Name="StagePackageFiles" AfterTargets="Build">
     <ItemGroup>
       <ScopeModelFiles Include="$(OutDir)ScopeModels\*.xml" />
-      <ValidationFiles Include="$(OutDir)Validation\*.TapPlan" />
-      <ValidationFiles Include="$(OutDir)Validation\*.TapSettings" />
+      <ValidationFiles Include="$(OutDir)Validation\*.*" />
+      <!-- Hardware validation logs, taken straight from the project folder -->
+      <ValidationLogFiles Include="$(MSBuildProjectDirectory)\Validation\Logs\*.txt" />
     </ItemGroup>
 
     <MakeDir Directories="$(OutDir)Packages\FTS_SCOPE\ScopeModels" />
     <MakeDir Directories="$(OutDir)Packages\FTS_SCOPE\Validation" />
+    <MakeDir Directories="$(OutDir)Packages\FTS_SCOPE\Validation\Logs" />
 
     <Copy SourceFiles="@(ScopeModelFiles)" DestinationFolder="$(OutDir)Packages\FTS_SCOPE\ScopeModels\" />
     <Copy SourceFiles="@(ValidationFiles)" DestinationFolder="$(OutDir)Packages\FTS_SCOPE\Validation\" />
+    <Copy SourceFiles="@(ValidationLogFiles)" DestinationFolder="$(OutDir)Packages\FTS_SCOPE\Validation\Logs\" />
   </Target>
 
   <ItemGroup>
     <PackageReference Include="OpenTAP" Version="9.32.3" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Update="ScopeModels\Tektronix_TBS1052B.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
 
 </Project>

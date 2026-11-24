@@ -17,8 +17,8 @@ namespace FTS_SCOPE
         #endregion
 
         #region Active state (shared with test steps)
-        [Browsable(false)] public string ActiveChannel   { get; set; } = "CH1";
-        [Browsable(false)] public double ActiveTimebase  { get; set; } = 1e-3;
+        [Browsable(false)] public string ActiveChannel { get; set; } = "CH1";
+        [Browsable(false)] public double ActiveTimebase { get; set; } = 1e-3;
         [Browsable(false)] public double ActiveVoltScale { get; set; } = 1.0;
         #endregion
 
@@ -100,6 +100,10 @@ namespace FTS_SCOPE
                     ExecuteCommand(cmd, expectQuery: false);
                 }
             }
+
+            // Diagnostic: shows which commands are sent without *OPC? (empty list = NoOpc attribute not read from the XML).
+            Log.Debug("[Open] NoOpc commands for '{0}': {1}", Model,
+                definition.NoOpcCommands.Any() ? string.Join(" | ", definition.NoOpcCommands) : "(none)");
 
             Log.Info($"[Open] Scope '{Model}' ready.");
         }
@@ -188,7 +192,7 @@ namespace FTS_SCOPE
         }
 
 
-      
+
 
         public void ExecuteCommandWithoutSync(string command)
         {
@@ -256,8 +260,22 @@ namespace FTS_SCOPE
             var definition = ScopeScpiRepository.GetDefinition(Model);
             if (definition == null) return false;
 
-            return definition.NoOpcCommands.Any(
-                noOpc => scpi.TrimStart().StartsWith(noOpc, StringComparison.OrdinalIgnoreCase));
+            string sent = scpi.TrimStart();
+
+            return definition.NoOpcCommands.Any(noOpc =>
+            {
+                if (string.IsNullOrWhiteSpace(noOpc)) return false;
+
+                // The XML lists the command TEMPLATE ("ACQ:STATE {Mode}", "ACQ:STOPA {Value}"), while the command
+                // actually sent has the placeholder replaced ("ACQ:STATE ON"). Compare only the fixed part
+                // before the first placeholder, otherwise a template never matches what was sent.
+                string template = noOpc.Trim();
+                int brace = template.IndexOf('{');
+                string prefix = (brace >= 0 ? template.Substring(0, brace) : template).Trim();
+                if (prefix.Length == 0) return false;
+
+                return sent.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+            });
         }
 
         #endregion

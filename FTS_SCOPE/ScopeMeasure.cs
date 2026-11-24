@@ -129,7 +129,7 @@ namespace FTS_SCOPE
 
             int? decimals = cc.NbDecimalAfterPoint;
             if (decimals.HasValue)
-                MeasuredValue = Math.Round(MeasuredValue, decimals.Value);
+                MeasuredValue = RoundKeepingSmallValues(MeasuredValue, decimals.Value);
 
             // Read unit if supported
             if (!string.IsNullOrEmpty(cc.MeasureUnitsQuery))
@@ -137,12 +137,25 @@ namespace FTS_SCOPE
             else
                 MeasuredUnit = param.Description ?? "";
 
-            bool    isPass  = val >= LowLimit && val <= HighLimit;
+            bool isPass = val >= LowLimit && val <= HighLimit;
             Verdict verdict = isPass ? Verdict.Pass : Verdict.Fail;
             UpgradeVerdict(verdict);
 
             PublishDouble(MeasureParameter, MeasuredValue, LowLimit, HighLimit, MeasuredUnit, verdict);
         }
         #endregion
+
+        /// <summary>
+        /// Rounds to at least <paramref name="decimals"/> decimals, but never wipes out a small value:
+        /// a plain Math.Round(5E-4, 3) gives 0 (a 500 us pulse width read in seconds), so values below 1
+        /// keep <paramref name="decimals"/> significant digits instead.
+        /// </summary>
+        private static double RoundKeepingSmallValues(double value, int decimals)
+        {
+            if (value == 0 || double.IsNaN(value) || double.IsInfinity(value)) return value;
+            int magnitude = (int)Math.Floor(Math.Log10(Math.Abs(value)));
+            int digits = Math.Max(decimals, decimals - magnitude);
+            return Math.Round(value, Math.Min(digits, 15));
+        }
     }
 }

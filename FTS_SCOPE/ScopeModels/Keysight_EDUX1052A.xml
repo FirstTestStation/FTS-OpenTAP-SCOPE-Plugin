@@ -679,6 +679,8 @@
       <Query Name="ACQ:POIN?" Alias="Record Length" Scpi="ACQ:POIN?" Description="Query the number of acquisition data points." />
       <Query Name="ACQ:SRAT?" Alias="Sample Rate" Scpi="ACQ:SRAT?" Description="Query the acquisition sample rate (Keysight only)" />
       <Query Name="ACQ:TYPE?" Alias="Acquire Mode" Scpi="ACQ:TYPE?" Description="Query acquisition type (Keysight only)" />
+      <Query Name="TIM:SCAL?" Alias="Horizontal Scale" Scpi="TIM:SCAL?" Description="Query horizontal timebase scale (s/div)" />
+      <Query Name="TIM:POS?" Alias="Horizontal Position" Scpi="TIM:POS?" Description="Query horizontal timebase position (s)" />
       <Query Name="TIM:MODE?" Alias="Timebase Mode" Scpi="TIM:MODE?" Description="Query timebase mode: MAIN, WIND, XY or ROLL (Keysight only)" />
       <Query Name="TRIG:MODE?" Alias="Trigger Type" Scpi="TRIG:MODE?" Description="Query trigger type (Keysight only)" />
       <Query Name="TRIG:SWE?" Alias="Trigger Mode" Scpi="TRIG:SWE?" Description="Query trigger mode" />
