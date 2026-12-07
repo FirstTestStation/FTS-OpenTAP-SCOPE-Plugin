@@ -16,21 +16,23 @@
   <Owner>FirstTestStation</Owner>
 
   <Files>
-
-    <!-- Main Plugin DLL -->
+    <!-- Main plugin DLL -->
     <File Path="Packages/FTS_SCOPE/FTS_SCOPE.dll" SourcePath="FTS_SCOPE.dll">
       <SetAssemblyInfo Attributes="Version"/>
     </File>
 
+    <!-- Third-party runtime dependencies (add what your plugin actually uses) -->
+    <!-- <File Path="Packages/FTS_SCOPE/System.IO.Ports.dll" SourcePath="System.IO.Ports.dll"/> -->
+
     <!-- Instrument XML definitions -->
-    <File Path="Packages/FTS_SCOPE/ScopeModels/*.xml" />
+    <File Path="Packages/FTS_SCOPE/ScopeModels/*.xml"/>
 
-    <!-- Validation TapPlans -->
-    <File Path="Packages/FTS_SCOPE/Validation/*.TapPlan" />
+    <!-- Validation plans and settings -->
+    <File Path="Packages/FTS_SCOPE/Validation/*.TapPlan"/>
+    <File Path="Packages/FTS_SCOPE/Validation/*.TapSettings"/>
 
-    <!-- Validation TapSettings -->
-    <File Path="Packages/FTS_SCOPE/Validation/*.TapSettings" />
-
+    <!-- License -->
+    <File Path="Packages/FTS_SCOPE/LICENSE.txt" SourcePath="..\..\..\LICENSE"/>
   </Files>
 
 </Package>
