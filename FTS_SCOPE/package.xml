@@ -2,37 +2,56 @@
 <Package Name="FTS_SCOPE"
          xmlns="http://opentap.io/schemas/package"
          InfoLink="https://firstteststation.github.io/FTS_Website/"
-         Version="1.0.0"
-         OS="Windows,Linux">
+         OS="Windows"
+         Version="$(GitVersion)"
+         Tags="Instrument Oscilloscope Scope SCPI XML">
 
   <Description>
-    FTS_SCOPE is a generic OpenTAP oscilloscope plugin that supports SCPI-based instruments
-    using XML-defined command sets. Test steps are fully generic (vertical, horizontal,
-    trigger, acquire, measure, direct command, direct query), and adding support for a
-    new oscilloscope requires only adding a new XML file — no code changes needed.
-    More information: https://firstteststation.github.io/FTS_Website/
+    FTS SCOPE is a generic OpenTAP oscilloscope plugin for SCPI-based
+    instruments using XML-defined command sets. Test steps are fully generic
+    (vertical, horizontal, trigger, acquire, measure, direct command, direct
+    query). Adding a new oscilloscope model only requires a new XML file, no
+    code changes.
+
+    Open source (MIT License).
+
+    Models are validated on real hardware or against FTS Simulator,
+    see the README for the status of each model.
+
+    Part of the First TestStation (FTS) project.
+
+    <Status>Released</Status>
+    <Hardware>Tektronix TBS1052B,Keysight EDUX1052A</Hardware>
+    <Links>
+      <Link Name="FTS Website" Url="https://firstteststation.github.io/FTS_Website/" />
+      <Link Name="GitHub" Url="https://github.com/FirstTestStation/FTS-OpenTAP-SCOPE-Plugin" />
+      <Link Name="FTS Simulator" Url="https://github.com/FirstTestStation/FTS_SIMULATOR" />
+    </Links>
   </Description>
 
   <Owner>FirstTestStation</Owner>
+  <SourceUrl>https://github.com/FirstTestStation/FTS-OpenTAP-SCOPE-Plugin</SourceUrl>
+  <SourceLicense>MIT</SourceLicense>
 
   <Files>
-    <!-- Main plugin DLL -->
+
+    <!-- Main plugin DLL, SourcePath is relative to the bin output dir -->
     <File Path="Packages/FTS_SCOPE/FTS_SCOPE.dll" SourcePath="FTS_SCOPE.dll">
       <SetAssemblyInfo Attributes="Version"/>
     </File>
 
-    <!-- Third-party runtime dependencies (add what your plugin actually uses) -->
-    <!-- <File Path="Packages/FTS_SCOPE/System.IO.Ports.dll" SourcePath="System.IO.Ports.dll"/> -->
-
     <!-- Instrument XML definitions -->
-    <File Path="Packages/FTS_SCOPE/ScopeModels/*.xml"/>
+    <File Path="Packages/FTS_SCOPE/ScopeModels/*.xml" />
 
-    <!-- Validation plans and settings -->
-    <File Path="Packages/FTS_SCOPE/Validation/*.TapPlan"/>
-    <File Path="Packages/FTS_SCOPE/Validation/*.TapSettings"/>
+    <!-- Validation files: TapPlans, TapSettings, README -->
+    <File Path="Packages/FTS_SCOPE/Validation/*.*" />
+
+    <File Path="Packages/FTS_SCOPE/Validation/Logs/*.txt"
+          SourcePath="Packages/FTS_SCOPE/Validation/Logs/*.txt" />
 
     <!-- License -->
-    <File Path="Packages/FTS_SCOPE/LICENSE.txt" SourcePath="..\..\..\LICENSE"/>
+    <File Path="Packages/FTS_SCOPE/LICENSE.txt" SourcePath="../../../LICENSE"/>
+
   </Files>
 
 </Package>
